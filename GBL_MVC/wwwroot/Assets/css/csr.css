@@ -259,7 +259,7 @@ CSR PAGE
   position: relative;
   z-index: 2;
   overflow: hidden;
-  aspect-ratio: 532 / 362;
+  aspect-ratio: 4.75 / 3;
 }
 .csr-focus-card__media img {
   display: block;
