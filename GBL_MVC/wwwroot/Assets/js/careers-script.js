@@ -232,7 +232,7 @@ function initPeopleOfSlider() {
   if (el && typeof Swiper !== "undefined") {
     new Swiper(el, {
       slidesPerView: 1.15,
-      spaceBetween: 16,
+      spaceBetween: 40,
       slidesOffsetBefore: peopleInset(),
       watchOverflow: true,
       speed: 500,
