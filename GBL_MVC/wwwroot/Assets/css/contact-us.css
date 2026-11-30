@@ -1501,3 +1501,17 @@ select.cf-field__control:valid ~ .cf-field__label {
 #submit-query {
   scroll-margin-top: calc(var(--header-bar-h, 88px) + 1rem);
 }
+
+
+
+/* 125% zoom */
+@media screen and (min-width: 1025px) and (-webkit-min-device-pixel-ratio:1.25),screen and (min-width:1025px) and (min-resolution:120dpi) {
+  .office-group__title {font-size: var(--text-p);}
+}
+
+
+@media (min-width: 1200px) and (max-width: 1366px) {
+.office-group__title {
+    font-size: 15px;
+  }
+}
