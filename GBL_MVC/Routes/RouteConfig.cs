@@ -73,7 +73,8 @@ namespace GBL_MVC.Routes
     app.MapControllerRoute(
                    name: "diversity-and-inclusion",
                    pattern: "careers/diversity-and-inclusion",
-                   defaults: new { controller = "Career", action = "LearningDevelopment", title = "careers/diversity-and-inclusion" }
+                      defaults: new { controller = "CSR", action = "Index", title = "diversity-and-inclusion"}
+               
            );
  app.MapControllerRoute(
                    name: "wellbeing-and-benefits",
@@ -372,6 +373,11 @@ app.MapControllerRoute(
                defaults: new { controller = "Media", action = "MediaCoverage", title = "media-coverage" }
           );
 
+            app.MapControllerRoute(
+               name: "stories-of-change",
+               pattern: "media/stories-of-change",
+               defaults: new { controller = "Media", action = "MediaCoverage", title = "stories-of-change" }
+          );
 
 
             app.MapControllerRoute(
@@ -388,6 +394,11 @@ app.MapControllerRoute(
 
 
             app.MapControllerRoute(
+                 name: "stories-inside",
+                 pattern: "media/stories-of-change/{title?}",
+                 defaults: new { controller = "Media", action = "PressReleasesInside" }
+            );
+            app.MapControllerRoute(
                     name: "careers",
                     pattern: "careers",
                     defaults: new { controller = "Careers", action = "Index", title = "careers" }
@@ -398,6 +409,30 @@ app.MapControllerRoute(
                 name: "LoadMoreSearch",
                 pattern: "Search/LoadMoreSearch",
                 defaults: new { controller = "Search", action = "LoadMoreSearch" }
+            );
+
+            app.MapControllerRoute(
+                name: "SearchSuggest",
+                pattern: "search/suggest",
+                defaults: new { controller = "Search", action = "Suggest" }
+            );
+
+            app.MapControllerRoute(
+                name: "SearchPopular",
+                pattern: "search/popular",
+                defaults: new { controller = "Search", action = "Popular" }
+            );
+
+            app.MapControllerRoute(
+                name: "SearchBrowse",
+                pattern: "search/browse",
+                defaults: new { controller = "Search", action = "Browse" }
+            );
+
+            app.MapControllerRoute(
+                name: "SearchTrack",
+                pattern: "search/track",
+                defaults: new { controller = "Search", action = "Track" }
             );
 
             app.MapControllerRoute(

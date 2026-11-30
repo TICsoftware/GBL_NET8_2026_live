@@ -9,7 +9,9 @@
     var sections = Array.prototype.map.call(document.querySelectorAll(".mk-jump__btn"), function (link) {
       var id = (link.getAttribute("href") || "").replace(/^#/, "");
       var section = id ? document.getElementById(id) : null;
-      return section ? { link: link, section: section } : null;
+      if (!section) return null;
+      var head = section.querySelector("h2") || section;
+      return { link: link, section: section, head: head };
     }).filter(Boolean);
 
     if (!bar || !sections.length) return;
@@ -25,7 +27,7 @@
     var nav = document.querySelector(".mk-jump__nav");
     var prev = document.querySelector(".mk-jump__arrow--prev");
     var next = document.querySelector(".mk-jump__arrow--next");
-    var mobileQuery = window.matchMedia("(max-width: 760px)");
+    var mobileQuery = window.matchMedia("(max-width: 1199px)");
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var activeSection = null;
 
@@ -55,7 +57,7 @@
         if (item.section === section) index = i;
       });
       prev.disabled = index <= 0;
-      next.disabled = index === sections.length - 1;
+      next.disabled = index < 0 || index === sections.length - 1;
     }
 
     function currentScroll() {
@@ -96,6 +98,7 @@
         if (item.section === activeSection) index = i;
       });
       if (index > 0) goTo(index - 1);
+      else if (index < 0) goTo(0);
     });
 
     if (next) next.addEventListener("click", function () {
@@ -103,7 +106,8 @@
       sections.forEach(function (item, i) {
         if (item.section === activeSection) index = i;
       });
-      if (index < sections.length - 1) goTo(index + 1);
+      if (index < 0) goTo(0);
+      else if (index < sections.length - 1) goTo(index + 1);
     });
 
     function setActive(section) {
@@ -118,8 +122,28 @@
       });
       if (!section && changed) centerLink(null);
       syncArrows(section);
+      moveThumb();
     }
 
+    // Green pill that slides under the active tab (same as .cg-jump__thumb)
+    function moveThumb() {
+      if (!nav) return;
+      var thumb = nav.querySelector(".mk-jump__thumb");
+      if (!thumb) return;
+      var link = nav.querySelector(".mk-jump__btn.is-active");
+      if (!link) {
+        thumb.style.opacity = "0";
+        nav.classList.remove("is-ready");
+        return;
+      }
+      nav.classList.add("is-ready");
+      thumb.style.opacity = "1";
+      thumb.style.width = link.offsetWidth + "px";
+      thumb.style.transform = "translateX(" + link.offsetLeft + "px)";
+    }
+
+    /* Scroll-spy (same rules as corporate governance): the first tab is active at the top;
+       a tab activates when its section heading reaches ~45% down the viewport. */
     var ticking = false;
     function update() {
       ticking = false;
@@ -127,20 +151,20 @@
         nav.style.paddingLeft = "";
         nav.style.paddingRight = "";
       }
-      var line = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 88) + bar.offsetHeight + 24;
+      var line = window.innerHeight * 0.45;
       var current = null;
       var doc = document.documentElement;
-      var atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 4;
+      var atBottom = window.innerHeight + currentScroll() >= doc.scrollHeight - 4;
 
       if (atBottom) {
         current = sections[sections.length - 1].section;
       } else {
         sections.forEach(function (item) {
-          if (item.section.getBoundingClientRect().top <= line) current = item.section;
+          if (item.head.getBoundingClientRect().top <= line) current = item.section;
         });
       }
 
-      setActive(current);
+      setActive(current || sections[0].section);
     }
 
     function onScroll() {
@@ -155,6 +179,127 @@
       window.lenis.on("scroll", onScroll);
     }
     update();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+/**
+ * Media kit cards — same row rise as the annual report cards
+ * (annual-reports.js). Each row scrubs in as it reaches the viewport,
+ * staggered left to right. Rows already on screen at load play once.
+ */
+(function () {
+  var CARD_RISE = {
+    y: 140,
+    duration: 0.85,
+    stagger: 0.1,
+    scrub: 0.85,
+    start: "top 90%",
+    end: "top 38%"
+  };
+  var triggerPrefix = "mk-card-rise-";
+
+  function init() {
+    var grids = Array.prototype.slice.call(document.querySelectorAll(".mk-grid"));
+    if (!grids.length) return;
+    if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    var stScroller = window.matchMedia("(max-width: 992px)").matches ? window : document.documentElement;
+    var played = false;
+
+    // Group a grid's cards into rows by where they sit, so the column count
+    // follows the CSS at every breakpoint.
+    function rowsOf(grid) {
+      var rows = [];
+      var lastTop = null;
+      Array.prototype.forEach.call(grid.children, function (card) {
+        if (card.offsetParent === null) return;
+        var top = card.offsetTop;
+        if (lastTop === null || Math.abs(top - lastTop) > 4) {
+          rows.push([]);
+          lastTop = top;
+        }
+        rows[rows.length - 1].push(card);
+      });
+      return rows;
+    }
+
+    function addRise(tl, row) {
+      row.forEach(function (card, i) {
+        tl.fromTo(
+          card,
+          { autoAlpha: 0, y: CARD_RISE.y },
+          { autoAlpha: 1, y: 0, duration: CARD_RISE.duration, immediateRender: true },
+          i * CARD_RISE.stagger
+        );
+      });
+    }
+
+    function setup() {
+      ScrollTrigger.getAll().forEach(function (st) {
+        var id = (st.vars && st.vars.id) || "";
+        if (String(id).indexOf(triggerPrefix) === 0) st.kill();
+      });
+
+      var all = [];
+      grids.forEach(function (grid) {
+        Array.prototype.forEach.call(grid.children, function (card) { all.push(card); });
+      });
+      gsap.killTweensOf(all);
+      gsap.set(all, { clearProps: "transform,opacity,visibility" });
+
+      grids.forEach(function (grid, g) {
+        rowsOf(grid).forEach(function (row, r) {
+          var onScreen = row[0].getBoundingClientRect().top < window.innerHeight * 0.98;
+          if (onScreen && !played) {
+            gsap.fromTo(row, { autoAlpha: 0, y: 36 }, {
+              autoAlpha: 1, y: 0, duration: 0.32, stagger: 0.04,
+              ease: "power2.out", force3D: true
+            });
+            return;
+          }
+          if (onScreen) return; // already revealed; leave it in place on rebuild
+
+          var tl = gsap.timeline({
+            defaults: { force3D: true, ease: "power2.out" },
+            scrollTrigger: {
+              id: triggerPrefix + g + "-" + r,
+              // The first card is translated, so the grid triggers the first row.
+              trigger: r === 0 ? grid : row[0],
+              scroller: stScroller,
+              start: CARD_RISE.start,
+              end: CARD_RISE.end,
+              scrub: CARD_RISE.scrub,
+              invalidateOnRefresh: true
+            }
+          });
+          addRise(tl, row);
+        });
+      });
+      played = true;
+      requestAnimationFrame(function () { ScrollTrigger.refresh(); });
+    }
+
+    setup();
+    window.addEventListener("load", function () { ScrollTrigger.refresh(); });
+
+    // Columns change at breakpoints, so regroup rows when the width changes.
+    var lastWidth = window.innerWidth;
+    var resizeTimer = null;
+    window.addEventListener("resize", function () {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(setup, 250);
+    });
   }
 
   if (document.readyState === "loading") {

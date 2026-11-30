@@ -24,7 +24,9 @@
   font-weight: 400;
 }
 .page-intro-outer--vision .page-intro-mantra__quote .page-intro-mantra__meaning {
-  font-size: var(--text-p);
+  /* font-size: var(--text-p); */
+  font-size: var(--text-intro);
+  font-family: var(--font-uniNeueBold);
 }
 .page-intro-outer--vision .page-intro-mantra__copy p {
   margin-bottom: 1.3em;
@@ -220,11 +222,12 @@
 }
 /* Glass cards: #edf1e9 at 80% so the background photo blurs through (text stays fully opaque) */
 .our-mission__list li {
-  padding: clamp(1.25rem, 1.8vw, 1.75rem);
-  background: rgba(237, 241, 233, 0.8);
-  -webkit-backdrop-filter: blur(6px);
+  /* padding: clamp(1.25rem, 1.8vw, 1.75rem); */
+  /* background: rgba(237, 241, 233, 0.8); */
+  /* -webkit-backdrop-filter: blur(6px); */
   backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  padding-top: 16px;
+border-top: 1px solid rgba(40, 43, 49, 0.30);
   font-size: var(--text-p);
   line-height: 1.45;
   color: var(--color-primary);
