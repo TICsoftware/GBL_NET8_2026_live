@@ -63,15 +63,16 @@
        <div class="container">
          <div class="page-intro-inner intro-lg text-center">
             @Html.Raw(content.Cont_intro)
+             @if (!string.IsNullOrWhiteSpace(content?.Content))
+            { 
+                @Html.Raw(content.Content)
+            } 
          </div>      
       </div>
    </section>
    <!--PAGE INTRO OUTER END-->
 }
-@if (!string.IsNullOrWhiteSpace(content?.Content))
-{ 
-    @Html.Raw(content.Content)
-}
+
 
 @foreach (var itemsection in sections)
 {
@@ -84,9 +85,15 @@
         <div class="container">
             @if( blocks.Count <=3)
            {
-        <div class="title-section">
-            <h2 class="text-h2">@Html.Raw(itemsection?.Title)</h2>
-         </div>
+        
+            <div class="ld-head">
+                <h2 class="text-h2">@Html.Raw(itemsection?.Title)</h2>
+                 
+                 @if (!string.IsNullOrWhiteSpace(itemsection?.Intro))
+                { 
+                   <div> @Html.Raw(itemsection.Intro)</div>
+                }              
+            </div>
          }
         @if(blocks != null && blocks.Count > 0)
         {
