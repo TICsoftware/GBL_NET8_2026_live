@@ -68,7 +68,10 @@
    </section>
    <!--PAGE INTRO OUTER END-->
 }
-
+@if (!string.IsNullOrWhiteSpace(content?.Content))
+{ 
+    @Html.Raw(content.Content)
+}
 
 @foreach (var itemsection in sections)
 {
