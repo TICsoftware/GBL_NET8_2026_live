@@ -458,10 +458,10 @@ height: clamp(25vw, 25vw, 560px);
   position: relative;
   z-index: 2;
   overflow: hidden;
-  aspect-ratio: 4 / 3.15;
+  aspect-ratio: 4.75 / 3;
 }
 
-.carbonCircularity-card__media {  aspect-ratio: 4 / 2.5;}
+.carbonCircularity-card__media {  aspect-ratio: 4.75 / 3;}
 
 .turningCommitment-card__media .parallax-img,
 .carbonCircularity-card__media .parallax-img {
