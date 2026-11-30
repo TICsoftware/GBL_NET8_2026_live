@@ -82,9 +82,12 @@
 
     <section class="carbonCircularity section-spacing">
         <div class="container">
+            @if( blocks.Count <=3)
+           {
         <div class="title-section">
             <h2 class="text-h2">@Html.Raw(itemsection?.Title)</h2>
          </div>
+         }
         @if(blocks != null && blocks.Count > 0)
         {
               if( blocks.Count <=3)
@@ -99,7 +102,7 @@
                         </div>
                         <div class="carbonCircularity-card__body">
                             <h3 class="text-h5">@Html.Raw(item.Title)</h3>
-                            <p>@Html.Raw(item.Intro)</p>
+                           @Html.Raw(item.Intro)
                             @if(!string.IsNullOrWhiteSpace(item.Url))
                             {
                             <a href="@item.Url"    class="site-btn site-btn--outline">
@@ -139,7 +142,7 @@
                         </div>
                         <div class="carbonCircularity-card__body">
                             <h3 class="text-h5">@Html.Raw(item.Title)</h3>
-                            <p>@Html.Raw(item.Intro)</p>
+                            @Html.Raw(item.Intro)
                             @if(!string.IsNullOrWhiteSpace(item.Url))
                             {
                             <a href="@item.Url"    class="site-btn site-btn--outline">
