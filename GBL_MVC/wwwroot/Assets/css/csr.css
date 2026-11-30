@@ -55,6 +55,7 @@ CSR PAGE
 }
 .csr-philosophy .page-intro-mantra__copy {
   color: var(--color-gray-dark);
+  
 }
 .csr-philosophy .page-intro-mantra__copy .csr-philosophy__lead {
   margin-bottom: 2.5rem;
@@ -450,6 +451,7 @@ CSR PAGE
   .csr-progress__copy p {
     color: #fff;
   }
+  .csr-philosophy .page-intro-mantra__copy{ margin-top: -3vw; }
 }
 
 @media (max-width: 1179px) {
