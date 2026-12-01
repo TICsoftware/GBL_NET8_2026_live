@@ -140,9 +140,10 @@ namespace GBL_BusinessLogic.BAL
                 // 1 Why Join, 2 Our People-Centric Culture, 3 People of Godavari,
                 // 4 Life at Godavari, 5 Career CTA
                 model.Why_Join_Godavari_Biorefineries_List = MapComponents(groupedData, 1);
-                model.People_Centric_Culture_List = MapComponents(groupedData, 2);
-                model.People_of_Godavari_List = MapComponents(groupedData, 3);
-                model.Life_at_Godavari_List = MapComponents(groupedData, 4);
+               
+                model.Life_at_Godavari_List = MapComponents(groupedData, 2);
+                 model.People_Centric_Culture_List = MapComponents(groupedData, 3);
+                model.People_of_Godavari_List = MapComponents(groupedData, 4);
                 model.Career_CTA_List = MapComponents(groupedData, 5);
             }
 
