@@ -79,6 +79,13 @@
    @await Html.PartialAsync("~/Views/CommonComponent/_why_join_godavari.cshtml", Model.Why_Join_Godavari_Biorefineries_List)
 }
 <!--Why Join END-->
+
+<!--Life at Godavari-->
+@if (Model?.Life_at_Godavari_List != null && Model.Life_at_Godavari_List.Any())
+{
+   @await Html.PartialAsync("~/Views/CommonComponent/_careers_left_right_image_intro.cshtml", Model.Life_at_Godavari_List)
+}
+<!--Life at Godavari END-->
 <!-- Our People-Centric Culture -->
 @if (Model?.People_Centric_Culture_List != null && Model.People_Centric_Culture_List.Any())
 {
@@ -209,13 +216,6 @@
       </div>
    </dialog>
 }
-
-<!--Life at Godavari-->
-@if (Model?.Life_at_Godavari_List != null && Model.Life_at_Godavari_List.Any())
-{
-   @await Html.PartialAsync("~/Views/CommonComponent/_careers_left_right_image_intro.cshtml", Model.Life_at_Godavari_List)
-}
-<!--Life at Godavari END-->
 
 <!--Ready to Shape the Future-->
 @if (Model?.Career_CTA_List != null && Model.Career_CTA_List.Any())
