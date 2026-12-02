@@ -391,6 +391,7 @@ public class ContentManager : Content_DAL
                 objcontent.window_title = ds.Tables[0].Rows[0]["cont_window_title"].ToString() ?? "";
                 objcontent.sequence = ds.Tables[0].Rows[0]["cont_sequence"] == DBNull.Value ? 0 : Convert.ToInt32(ds.Tables[0].Rows[0]["cont_sequence"].ToString());
                 objcontent.displaydate = ds.Tables[0].Rows[0]["cont_displaydate"] == DBNull.Value ? null : Convert.ToDateTime(ds.Tables[0].Rows[0]["cont_displaydate"].ToString());
+                objcontent.banner_title = ds.Tables[0].Rows[0]["banner_title"] == DBNull.Value ? "" : ds.Tables[0].Rows[0]["banner_title"].ToString();
                 objcontent.search_url = ds.Tables[0].Rows[0]["cont_search_url"].ToString() ?? "";
                 if (ds.Tables[0].Rows[0]["isSearch"] == DBNull.Value)
                 {
@@ -747,6 +748,7 @@ public class ContentManager : Content_DAL
                 objcontent.window_title = ds.Tables[0].Rows[0]["cont_window_title"].ToString() ?? "";
                 objcontent.sequence = ds.Tables[0].Rows[0]["cont_sequence"] == DBNull.Value ? 0 : Convert.ToInt32(ds.Tables[0].Rows[0]["cont_sequence"].ToString());
                 objcontent.displaydate = ds.Tables[0].Rows[0]["cont_displaydate"] == DBNull.Value ? null : Convert.ToDateTime(ds.Tables[0].Rows[0]["cont_displaydate"].ToString());
+                objcontent.banner_title = ds.Tables[0].Rows[0]["banner_title"] == DBNull.Value ? "" : ds.Tables[0].Rows[0]["banner_title"].ToString();
                 objcontent.search_url = ds.Tables[0].Rows[0]["cont_search_url"].ToString() ?? "";
                 if (ds.Tables[0].Rows[0]["isSearch"] == DBNull.Value)
                 {
