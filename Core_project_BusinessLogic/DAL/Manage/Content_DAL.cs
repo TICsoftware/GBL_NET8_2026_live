@@ -81,6 +81,7 @@ public class Content_DAL : DBHelper
             Sqlparam.Add(new SqlParameter("@search_url", content.search_url ?? (object)DBNull.Value));
             // Sqlparam.Add(new SqlParameter("@page_url", content.page_url ?? (object)DBNull.Value));
             Sqlparam.Add(new SqlParameter("@breadcrumb_title", content.breadcrumb_title ?? (object)DBNull.Value));
+            Sqlparam.Add(new SqlParameter("@banner_title", content.banner_title ?? (object)DBNull.Value));
 
             Sqlparam.Add(new SqlParameter("@Hmpg_thumbnail_Media_id", content.Thumb_image_id ?? (object)DBNull.Value));
             Sqlparam.Add(new SqlParameter("@Hmpg_thumbnail_alt_text", content.Thumb_image_alttext ?? (object)DBNull.Value));
@@ -275,6 +276,7 @@ public class Content_DAL : DBHelper
             Sqlparam.Add(new SqlParameter("@search_url", content.search_url ?? (object)DBNull.Value));
             // Sqlparam.Add(new SqlParameter("@page_url", content.page_url ?? (object)DBNull.Value));
             Sqlparam.Add(new SqlParameter("@breadcrumb_title", content.breadcrumb_title ?? (object)DBNull.Value));
+            Sqlparam.Add(new SqlParameter("@banner_title", content.banner_title ?? (object)DBNull.Value));
             Sqlparam.Add(new SqlParameter("@business_id", content.business_id ?? (object)DBNull.Value));
             Sqlparam.Add(new SqlParameter("@Hmpg_thumbnail_Media_id", content.Thumb_image_id ?? (object)DBNull.Value));
             Sqlparam.Add(new SqlParameter("@Hmpg_thumbnail_alt_text", content.Thumb_image_alttext ?? (object)DBNull.Value));
@@ -410,6 +412,7 @@ public class Content_DAL : DBHelper
             Sqlparam.Add(new SqlParameter("@search_url", content.search_url ?? (object)DBNull.Value));
             // Sqlparam.Add(new SqlParameter("@page_url", content.page_url ?? (object)DBNull.Value));
             Sqlparam.Add(new SqlParameter("@breadcrumb_title", content.breadcrumb_title ?? (object)DBNull.Value));
+            Sqlparam.Add(new SqlParameter("@banner_title", content.banner_title ?? (object)DBNull.Value));
             Sqlparam.Add(new SqlParameter("@business_id", content.business_id ?? (object)DBNull.Value));
             Sqlparam.Add(new SqlParameter("@Hmpg_thumbnail_Media_id", content.Thumb_image_id ?? (object)DBNull.Value));
             Sqlparam.Add(new SqlParameter("@Hmpg_thumbnail_alt_text", content.Thumb_image_alttext ?? (object)DBNull.Value));
@@ -518,6 +521,7 @@ public class Content_DAL : DBHelper
             Sqlparam.Add(new SqlParameter("@search_url", content.search_url ?? (object)DBNull.Value));
             // Sqlparam.Add(new SqlParameter("@page_url", content.page_url ?? (object)DBNull.Value));
             Sqlparam.Add(new SqlParameter("@breadcrumb_title", content.breadcrumb_title ?? (object)DBNull.Value));
+            Sqlparam.Add(new SqlParameter("@banner_title", content.banner_title ?? (object)DBNull.Value));
             Sqlparam.Add(new SqlParameter("@business_id", content.business_id ?? (object)DBNull.Value));
             Sqlparam.Add(new SqlParameter("@Hmpg_thumbnail_Media_id", content.Thumb_image_id ?? (object)DBNull.Value));
             Sqlparam.Add(new SqlParameter("@Hmpg_thumbnail_alt_text", content.Thumb_image_alttext ?? (object)DBNull.Value));

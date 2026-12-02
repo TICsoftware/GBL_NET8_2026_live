@@ -47,6 +47,9 @@ public class cms_Content
     public string? Hmpg_intro { get; set; }
 
     [ValidateNever]
+    public string? Banner_title { get; set; }
+
+    [ValidateNever]
     public string? Content { get; set; }
 
     [Required(ErrorMessage = "Page name is required.")]
