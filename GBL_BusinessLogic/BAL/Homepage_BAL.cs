@@ -218,6 +218,9 @@ namespace GBL_BusinessLogic.BAL
             {
                 ContId = row.Field<int?>("cont_id") ?? 0,
                 ContTitle = row.Field<string>("cont_title") ?? "",
+                BannerTitle = row.Table.Columns.Contains("banner_title") && row["banner_title"] != DBNull.Value
+                    ? row["banner_title"].ToString() ?? ""
+                    : "",
                 Cont_intro = row.Field<string>("cont_intro") ?? "",
                 Cont_hmpg_intro = row.Field<string>("cont_hmpg_intro") ?? "",
                 PageName = row.Field<string>("cont_pagename") ?? "",

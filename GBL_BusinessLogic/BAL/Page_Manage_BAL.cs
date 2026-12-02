@@ -44,6 +44,7 @@ namespace GBL_BusinessLogic.BAL
                 {
                     ContId = Convert.ToInt32(row["cont_id"]),
                     ContTitle = Convert.ToString(row["cont_title"]),
+                    BannerTitle = row.Table.Columns.Contains("banner_title") ? Convert.ToString(row["banner_title"]) ?? "" : "",
                     Cont_intro = Convert.ToString(row["cont_intro"]),
                     Cont_hmpg_intro = Convert.ToString(row["cont_hmpg_intro"]),
                     Content = Convert.ToString(row["content"]),

@@ -277,13 +277,7 @@
                                                         @Html.ValidationMessageFor(model => model.Displaydate, "", new { @class = "text-danger" })  
                                                     </div>
                                                 </div>
-                                                <div class="col-md-6 col-12">
-                                                    <div class="form-group mb-3">
-                                                        <label for="Banner_title" class="form-label">Banner Title</label>
-                                                        @Html.ValidationMessageFor(model => model.Banner_title, "", new { @class = "text-danger" })
-                                                        @Html.TextAreaFor(model => model.Banner_title, new { @class = "form-control editor-full" })
-                                                    </div>
-                                                </div>
+                                             
                                                 <div class="col-md-6 col-12">
                                                     <div class="form-group mb-3">
                                                         <label for="Search_url" class="form-label">Search URL by</label>
@@ -294,6 +288,13 @@
                                                             @Html.ValidationMessageFor(model => model.IsSearch, "", new { @class = "text-danger" })  
                                                             <label for="IsSearch">Enable Search</label>
                                                         </div>                                                   
+                                                    </div>
+                                                </div>
+                                                   <div class="col-md-6 col-12">
+                                                    <div class="form-group mb-3">
+                                                        <label for="Banner_title" class="form-label">Banner Title</label>
+                                                        @Html.ValidationMessageFor(model => model.Banner_title, "", new { @class = "text-danger" })
+                                                        @Html.TextAreaFor(model => model.Banner_title, new { @class = "form-control editor-full" })
                                                     </div>
                                                 </div>
                                              </div>

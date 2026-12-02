@@ -6,7 +6,8 @@
 @{
     var desktopImg = !string.IsNullOrWhiteSpace(Model?.MastheadImage) ? Model.MastheadImage : "/Assets/images/banners/news-press-release-banner.webp";
     var mobileImg = !string.IsNullOrWhiteSpace(Model?.MobileMastheadImage) ? Model.MobileMastheadImage : "/Assets/images/banners/news-press-release-banner.webp";
-    var title = !string.IsNullOrWhiteSpace(Model?.ContTitle) ? Model.ContTitle : "";
+    var contentTitle = !string.IsNullOrWhiteSpace(Model?.ContTitle) ? Model.ContTitle : "";
+    var title = !string.IsNullOrWhiteSpace(Model?.BannerTitle) ? Model.BannerTitle : contentTitle;
     var breadcrumbTitle = !string.IsNullOrWhiteSpace(Model?.BreadcrumbTitle) ? Model.BreadcrumbTitle : "";
     var crumb = !string.IsNullOrWhiteSpace(Model?.BreadcrumPath) ? Model.BreadcrumPath.CleanParagraphTags() : "";
     var alt = !string.IsNullOrWhiteSpace(Model?.Masthead_image_Alt_text) ? Model.Masthead_image_Alt_text : title;
@@ -20,7 +21,7 @@
     // Keep H1 title; keep Home / Media / Press Release (or Media Coverage).
     if (isMediaDetail && !string.IsNullOrWhiteSpace(crumb))
     {
-        crumb = RemoveContTitleFromBreadcrumb(crumb, title, breadcrumbTitle);
+        crumb = RemoveContTitleFromBreadcrumb(crumb, contentTitle, breadcrumbTitle);
     }
 
     var showTitle = !string.IsNullOrWhiteSpace(title);
