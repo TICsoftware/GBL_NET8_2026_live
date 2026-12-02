@@ -84,11 +84,12 @@
 .page-intro-mantra__sanskrit {
   margin: 0 0 0.65rem;
     font-family: "Noto Sans Devanagari", sans-serif;
-    font-weight: 400;
+    font-weight: 600;
     line-height: 1.37;
     color: var(--color-primary);
     overflow-wrap: normal;
   overflow-wrap: anywhere;
+   font-size: 3.25rem;
 }
 
 .page-intro-mantra__english {
@@ -378,8 +379,14 @@ height: clamp(25vw, 25vw, 560px);
   padding-bottom: 1.25rem;
 }
 
-.carbonCircularity.section-spacing + .section-spacing{ padding-top: 0 !important; }
+/* .carbonCircularity.section-spacing + .section-spacing{
+   padding-top: 0 !important; 
+   background: var(--color-gray, #f4f4f4);
+} */
 
+.carbonCircularity.section-spacing:nth-of-type(2n){
+   background: var(--color-gray, #f4f4f4);
+}
 
 @media (min-width: 768px) {
   .turningCommitment-cards-outer.swiper,
@@ -1196,4 +1203,17 @@ height: clamp(25vw, 25vw, 560px);
   }
 
   .social-principles__card{ min-height:inherit;}
+
+  .ld-head {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .ld-head .text-h2 {
+    max-width: none;
+  }
+
+  .ld-head p {
+    margin: 0;
+  }
 }

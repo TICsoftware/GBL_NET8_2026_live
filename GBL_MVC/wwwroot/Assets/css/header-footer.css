@@ -3063,6 +3063,10 @@ html.is-header-locked.is-header-lock-scroll .site-header{
 }
 
 @media all and (max-width: 767px) {
+  .site-footer p, .site-footer-contact li a {
+    font-size: 14px;
+  }
+
   .site-footer {
     padding: 2.5rem 0 1rem;
   }
