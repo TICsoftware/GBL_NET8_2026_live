@@ -16,6 +16,7 @@
             <thead class="table-dark">
                 <tr>
                     <th>Title</th>
+                    <th>Breadcrumb title</th>
                     <th>Parent title</th>
                     <th>Language</th>
                     <th>Created date</th>
@@ -30,6 +31,7 @@
                 {
                     <tr class="js-pagination-section-item">
                         <td>@Html.Raw(item.Title)</td>
+                        <td>@Html.Raw(item.Breadcrumb_title)</td>
                         <td>@Html.Raw(item.Parent_title)</td>
                         <td>@(item.Language)</td>
                         <td>@item.Created_date.ToString("dd-MMM-yyyy")</td>

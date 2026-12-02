@@ -312,7 +312,7 @@ public class Content_DAL : DBHelper
 
 
 
-    protected DataSet List_Published_DAL(int cont_id, string search, int language_id, int current_page, int Content_Type_ID = 1, int pagesize = 25)
+    protected DataSet List_Published_DAL(int cont_id, string search, int language_id, int current_page, int Content_Type_ID = 1, int pagesize = 25, string breadcrumbSearch = "")
     {
         DataSet ds = new();
         var Sqlparam = new List<SqlParameter>();
@@ -322,6 +322,7 @@ public class Content_DAL : DBHelper
             Sqlparam.Add(new SqlParameter("@language_id", language_id.ToString()));
             Sqlparam.Add(new SqlParameter("@Content_Type_ID", Content_Type_ID.ToString()));
             Sqlparam.Add(new SqlParameter("@searchquery", search));
+            Sqlparam.Add(new SqlParameter("@breadcrumbquery", breadcrumbSearch ?? ""));
             Sqlparam.Add(new SqlParameter("@current_page", current_page.ToString()));
             Sqlparam.Add(new SqlParameter("@PageSize", pagesize.ToString()));
             ds = GetDataSet("CMS_Published_List", Sqlparam.ToArray());
