@@ -114,7 +114,7 @@ font-weight: 400;
   overflow: hidden;
   height: var(--header-bar-h);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .site-header.is-compact .site-header__logo--gbl img{
@@ -126,6 +126,7 @@ font-weight: 400;
 }
 
 .site-header.is-compact .site-header__nav-wrap{
+  align-self: start;
   gap: 0.2rem;
 }
 
@@ -1365,6 +1366,21 @@ html.is-header-locked.is-header-lock-scroll .site-header{
     background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 100%);
   }
 
+  /* Blank and article templates have no dark photo behind the bar.
+     White nav (meant for photo banners) sits on light gray or white. */
+  body:has(.blank-template-banner) .site-header--inner:not(.is-compact) .site-header__bar,
+  body:has(.inner-without-banner-outer) .site-header--inner:not(.is-compact) .site-header__bar,
+  body:has(.blank-template-section) .site-header--inner:not(.is-compact) .site-header__bar{
+    color: var(--header-ink, #333333);
+    background: transparent;
+  }
+
+  body:has(.blank-template-banner) .site-header--inner:not(.is-compact) .site-header__nav,
+  body:has(.inner-without-banner-outer) .site-header--inner:not(.is-compact) .site-header__nav,
+  body:has(.blank-template-section) .site-header--inner:not(.is-compact) .site-header__nav{
+    border-top-color: var(--hd-line, rgba(40, 43, 49, 0.1));
+  }
+
   .site-header.is-dark .site-header__bar::before{
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -1550,7 +1566,7 @@ html.is-header-locked.is-header-lock-scroll .site-header{
   }
 
   .site-header.is-compact .site-header__nav{
-    padding-top: 3px;
+    padding-top: 6px;
   }
 
   /* Primary row */
@@ -1562,7 +1578,7 @@ html.is-header-locked.is-header-lock-scroll .site-header{
   }
 
   .site-header.is-compact .site-header__nav{
-    padding-bottom: 3px;
+    padding-bottom: 6px;
   }
 
   .site-header.is-light .site-header__nav{
@@ -1611,14 +1627,27 @@ html.is-header-locked.is-header-lock-scroll .site-header{
     padding: 6px 8px; */
   }
 
-  .site-header__logo--somaiya img,
+  .site-header__logo--somaiya img{
+    height: 80px;
+  }
+
+  /* Scrolled: both marks hang below the bar from the same top edge.
+     The left mark is 20% taller than Somaiya. */
+  .site-header.is-compact .site-header__logo--gbl,
+  .site-header.is-compact .site-header__logo--somaiya{
+    align-self: flex-start;
+    align-items: flex-start;
+    overflow: visible;
+    height: auto;
+    padding: 0;
+  }
+
   .site-header.is-compact .site-header__logo--somaiya img{
     height: 80px;
   }
 
-  .site-header.is-compact .site-header__logo--somaiya{
-    height: auto;
-    padding: 0;
+  .site-header.is-compact .site-header__logo--gbl img{
+    height: calc(80px * 1.2);
   }
 
   /* Mega menu panel */
@@ -2025,7 +2054,7 @@ html.is-header-locked.is-header-lock-scroll .site-header{
   }
 
   .site-header.is-compact .site-header__logo--gbl img{
-    height: 60px; /* +20% (was 50px); = compact bar height */
+    height: calc(44px * 1.2); /* 20% taller than the compact Somaiya logo */
   }
 
   .site-header.is-compact .site-header__logo--somaiya img{
@@ -2729,7 +2758,7 @@ html.is-header-locked.is-header-lock-scroll .site-header{
   }
 
   .site-header.is-compact .site-header__logo--gbl img{
-    height: 54px; /* ~+20% (was 46px), capped at the 54px compact bar so it isn't clipped */
+    height: calc(40px * 1.2); /* 20% taller than the compact Somaiya logo */
   }
 
   .site-header.is-compact .site-header__logo--somaiya img{

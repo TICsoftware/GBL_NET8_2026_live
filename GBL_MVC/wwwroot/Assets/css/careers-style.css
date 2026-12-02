@@ -50,11 +50,6 @@
   transition: clip-path 0.65s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
-.whyJoin-card.is-filled::before,
-.whyJoin-card:focus-within::before {
-  clip-path: circle(var(--hr, 150%) at var(--hx, 50%) var(--hy, 0px));
-}
-
 .whyJoin-card::after {
   content: "";
   position: absolute;
@@ -111,13 +106,6 @@
   transition: color 0.45s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
-.whyJoin-card.is-filled h3,
-.whyJoin-card:focus-within h3,
-.whyJoin-card.is-filled p,
-.whyJoin-card:focus-within p {
-  color: #fff;
-}
-
 .whyJoin-card a.site-btn {
   position: absolute;
   left: 20px;
@@ -126,21 +114,6 @@
   z-index: 2;
   margin: 0;
   max-width: calc(100% - 40px);
-  opacity: 0;
-  transform: translateY(calc(100% + 20px));
-  pointer-events: none;
-  transition: opacity 0.4s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
-              transform 0.4s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
-}
-
-.whyJoin-card:hover a.site-btn,
-.whyJoin-card:focus-within a.site-btn,
-.whyJoin-card.is-filled a.site-btn {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-  color: #fff;
-  border-color: #fff;
 }
 
 .whyJoin-card .site-btn.site-btn--outline:hover,

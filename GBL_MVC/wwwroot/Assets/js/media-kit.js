@@ -198,9 +198,9 @@
     y: 140,
     duration: 0.85,
     stagger: 0.1,
-    scrub: 0.85,
+    scrub: 0.4,
     start: "top 90%",
-    end: "top 38%"
+    end: "top 68%"
   };
   var triggerPrefix = "mk-card-rise-";
 

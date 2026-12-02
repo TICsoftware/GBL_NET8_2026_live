@@ -44,10 +44,11 @@
 .governance-copy ul li::before {
   content: "";
   position: absolute;
-  top: 0.5em;
+  top: 0.65em;
   left: 0;
-  width: 8px;
-  height: 8px;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
   background: var(--color-secondary, #67815a);
 }
 
@@ -293,12 +294,6 @@
   background: var(--card-fill);
   pointer-events: none;
   clip-path: circle(0px at var(--hx, 50%) var(--hy, 50%));
-  transition: clip-path 0.65s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
-}
-
-.cg-doc.is-filled::before,
-.cg-doc:focus-visible::before {
-  clip-path: circle(var(--hr, 150%) at var(--hx, 50%) var(--hy, 50%));
 }
 
 .cg-docs--muted {
@@ -307,17 +302,6 @@
 
 .cg-docs--muted .cg-doc {
   background: #fff;
-}
-
-.cg-docs__grid > .card-rise:hover,
-.cg-docs__grid > .card-rise:focus-within {
-  position: relative;
-  z-index: 1;
-}
-
-.cg-doc.is-filled,
-.cg-doc:focus-visible {
-  color: #fff;
 }
 
 .cg-doc:focus-visible {
@@ -340,11 +324,6 @@
   -webkit-mask: url("../images/investors/pdf-icon.svg") center / contain no-repeat;
   mask: url("../images/investors/pdf-icon.svg") center / contain no-repeat;
   transition: background-color 0.45s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
-}
-
-.cg-doc.is-filled .cg-doc__icon,
-.cg-doc:focus-visible .cg-doc__icon {
-  background-color: #fff;
 }
 
 .cg-committees {

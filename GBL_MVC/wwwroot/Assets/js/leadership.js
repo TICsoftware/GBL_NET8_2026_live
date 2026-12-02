@@ -1,8 +1,8 @@
 /**
  * Leadership page — director cards
- * Same hover fill and card rise as the CSR focus cards. The grid runs to several
- * rows, so each card has its own scroll trigger and appears as it reaches the
- * viewport, with cards further along a row starting slightly later.
+ * The grid runs to several rows, so each card has its own scroll trigger and
+ * appears as it reaches the viewport, with cards further along a row starting
+ * slightly later.
  */
 document.addEventListener("DOMContentLoaded", function () {
   var grid = document.querySelector(".board-grid");
@@ -10,35 +10,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var cards = Array.from(grid.querySelectorAll(".leader-card"));
   if (!cards.length) return;
-
-  function placeFill(card, e) {
-    var media = card.querySelector(".leader-card__media");
-    var cardRect = card.getBoundingClientRect();
-    var mediaRect = media ? media.getBoundingClientRect() : null;
-    var top = mediaRect ? Math.max(0, mediaRect.bottom - cardRect.top) : cardRect.height * 0.8;
-    var fillW = cardRect.width;
-    var fillH = Math.max(0, cardRect.height - top);
-    var x = e ? e.clientX - cardRect.left : fillW / 2;
-    var y = e ? e.clientY - cardRect.top - top : fillH / 2;
-    x = Math.min(Math.max(x, 0), fillW);
-    y = Math.min(Math.max(y, 0), fillH);
-    var radius = Math.ceil(Math.hypot(Math.max(x, fillW - x), Math.max(y, fillH - y))) + 16;
-    card.style.setProperty("--fill-top", top + "px");
-    card.style.setProperty("--hx", x + "px");
-    card.style.setProperty("--hy", y + "px");
-    card.style.setProperty("--hr", radius + "px");
-  }
-
-  cards.forEach(function (card) {
-    placeFill(card, null);
-    card.addEventListener("mouseenter", function (e) {
-      placeFill(card, e);
-      card.classList.add("is-filled");
-    });
-    card.addEventListener("mouseleave", function () {
-      card.classList.remove("is-filled");
-    });
-  });
 
   if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -48,7 +19,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var stScroller = window.matchMedia("(max-width: 992px)").matches
     ? window
     : document.documentElement;
-  var CARD_RISE = { y: 140, scrub: 0.85, start: 92, end: 58, columnDelay: 5 };
+  var CARD_RISE = { y: 140, scrub: 0.4, start: 92, end: 78, columnDelay: 5 };
 
   /** Position in the row, read on each refresh so it follows the responsive columns. */
   function columnOf(card) {

@@ -441,14 +441,6 @@ height: clamp(25vw, 25vw, 560px);
   background: var(--card-fill);
   pointer-events: none;
   clip-path: circle(0px at var(--hx, 50%) var(--hy, 0px));
-  transition: clip-path 0.65s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
-}
-
-.turningCommitment-cards-outer .swiper-slide.is-filled::before,
-.turningCommitment-cards-outer .swiper-slide:focus-within::before,
-.carbonCircularity-cards .swiper-slide.is-filled::before,
-.carbonCircularity-cards .swiper-slide:focus-within::before {
-  clip-path: circle(var(--hr, 150%) at var(--hx, 50%) var(--hy, 0px));
 }
 
 .carbonCircularity-card { background: var(--color-gray, #f4f4f4); }
@@ -502,22 +494,6 @@ height: clamp(25vw, 25vw, 560px);
   margin: 0;
   color: var(--color-gray-dark);
   font-size: var(--text-p);
-  transition: color 0.45s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
-}
-
-.turningCommitment-cards-outer .swiper-slide.is-filled h2,
-.turningCommitment-cards-outer .swiper-slide:focus-within h2,
-.turningCommitment-cards-outer .swiper-slide.is-filled h3,
-.turningCommitment-cards-outer .swiper-slide:focus-within h3,
-.turningCommitment-cards-outer .swiper-slide.is-filled p,
-.turningCommitment-cards-outer .swiper-slide:focus-within p,
-.carbonCircularity-cards .swiper-slide.is-filled h2,
-.carbonCircularity-cards .swiper-slide:focus-within h2,
-.carbonCircularity-cards .swiper-slide.is-filled h3,
-.carbonCircularity-cards .swiper-slide:focus-within h3,
-.carbonCircularity-cards .swiper-slide.is-filled p,
-.carbonCircularity-cards .swiper-slide:focus-within p {
-  color: #fff;
 }
 
 .turningCommitment-card__body p + p,
@@ -533,24 +509,6 @@ height: clamp(25vw, 25vw, 560px);
   top: auto;
   z-index: 2;
   margin: 0;
-  opacity: 0;
-  transform: translateY(calc(100% + 20px));
-  pointer-events: none;
-  transition: opacity 0.4s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
-              transform 0.4s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
-}
-
-.turningCommitment-card:hover a.site-btn,
-.turningCommitment-card:focus-within a.site-btn,
-.turningCommitment-card.is-filled a.site-btn,
-.carbonCircularity-card:hover a.site-btn,
-.carbonCircularity-card:focus-within a.site-btn,
-.carbonCircularity-card.is-filled a.site-btn {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-  color: #fff;
-  border-color: #fff;
 }
 
 .turningCommitment-card .site-btn.site-btn--outline:hover,

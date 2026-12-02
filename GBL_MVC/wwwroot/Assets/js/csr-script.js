@@ -7,95 +7,31 @@ document.addEventListener("DOMContentLoaded", function () {
   var items = stats.querySelectorAll(".csr-stat");
   if (!items.length) return;
 
-  function inlineIcon(img) {
-    return fetch(img.src)
-      .then(function (res) { return res.text(); })
-      .then(function (text) {
-        var holder = document.createElement("div");
-        holder.innerHTML = text.trim();
-        var svg = holder.querySelector("svg");
-        if (!svg) return;
-        svg.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
-        svg.classList.add("csr-stat__icon");
-        svg.setAttribute("aria-hidden", "true");
-        svg.setAttribute("focusable", "false");
-        img.replaceWith(svg);
-      })
-      .catch(function () {});
-  }
+  gsap.registerPlugin(ScrollTrigger);
+  var stScroller = window.matchMedia("(max-width: 992px)").matches
+    ? window
+    : document.documentElement;
 
-  Promise.all(Array.from(stats.querySelectorAll("img.csr-stat__icon")).map(inlineIcon)).then(function () {
-    gsap.registerPlugin(ScrollTrigger);
-    var stScroller = window.matchMedia("(max-width: 992px)").matches
-      ? window
-      : document.documentElement;
-
-    var tl = gsap.timeline({
-      defaults: { force3D: true, ease: "power2.out" },
-      scrollTrigger: {
-        id: "csr-impact-rise",
-        trigger: stats,
-        scroller: stScroller,
-        start: "top 90%",
-        end: "top 45%",
-        scrub: 1.15,
-        invalidateOnRefresh: true
-      }
-    });
-
-    items.forEach(function (item, i) {
-      tl.fromTo(
-        item,
-        { autoAlpha: 0, y: 80 },
-        { autoAlpha: 1, y: 0, duration: 1, immediateRender: true },
-        i * 0.16
-      );
-    });
-
-    // Line-draw of the icons. Desktop: one row, all icons draw together once the row is in view.
-    // Mobile: the stats stack into rows (taller than the screen), so each stat draws as it enters;
-    // a single "bottom 85%" trigger would fire only after the top row had scrolled away.
-    function buildIconTl(group) {
-      var iconTl = gsap.timeline({
-        paused: true,
-        defaults: { ease: "power1.inOut" }
-      });
-      group.forEach(function (item, i) {
-        var paths = item.querySelectorAll(".csr-stat__icon path");
-        paths.forEach(function (path, p) {
-          var len = path.getTotalLength();
-          if (!len) return;
-          gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
-          iconTl.fromTo(
-            path,
-            { strokeDashoffset: len },
-            { strokeDashoffset: 0, duration: 0.7 },
-            i * 0.12 + p * 0.08
-          );
-        });
-      });
-      return iconTl;
+  var tl = gsap.timeline({
+    defaults: { force3D: true, ease: "power2.out" },
+    scrollTrigger: {
+      id: "csr-impact-rise",
+      trigger: stats,
+      scroller: stScroller,
+      start: "top 90%",
+      end: "top 45%",
+      scrub: 1.15,
+      invalidateOnRefresh: true
     }
+  });
 
-    function triggerIcons(id, trigger, start, iconTl) {
-      ScrollTrigger.create({
-        id: id,
-        trigger: trigger,
-        scroller: stScroller,
-        start: start,
-        onEnter: function () { iconTl.restart(); },
-        onEnterBack: function () { iconTl.restart(); },
-        onLeaveBack: function () { iconTl.pause(0); }
-      });
-    }
-
-    if (window.matchMedia("(max-width: 767px)").matches) {
-      items.forEach(function (item, i) {
-        triggerIcons("csr-impact-icons-" + i, item, "top 85%", buildIconTl([item]));
-      });
-    } else {
-      triggerIcons("csr-impact-icons", stats, "bottom 85%", buildIconTl(Array.from(items)));
-    }
+  items.forEach(function (item, i) {
+    tl.fromTo(
+      item,
+      { autoAlpha: 0, y: 80 },
+      { autoAlpha: 1, y: 0, duration: 1, immediateRender: true },
+      i * 0.16
+    );
   });
 });
 
@@ -162,8 +98,8 @@ document.addEventListener("DOMContentLoaded", function () {
       trigger: grid,
       scroller: stScroller,
       start: "top 90%",
-      end: "top 38%",
-      scrub: 0.85,
+      end: "top 68%",
+      scrub: 0.4,
       invalidateOnRefresh: true
     }
   });
@@ -184,35 +120,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var cards = Array.from(grid.querySelectorAll(":scope > .csr-focus-card"));
   if (cards.length < 2) return;
-
-  function placeFill(card, e) {
-    var media = card.querySelector(".csr-focus-card__media");
-    var cardRect = card.getBoundingClientRect();
-    var mediaRect = media ? media.getBoundingClientRect() : null;
-    var top = mediaRect ? Math.max(0, mediaRect.bottom - cardRect.top) : cardRect.height * 0.46;
-    var fillW = cardRect.width;
-    var fillH = Math.max(0, cardRect.height - top);
-    var x = e ? e.clientX - cardRect.left : fillW / 2;
-    var y = e ? e.clientY - cardRect.top - top : fillH / 2;
-    x = Math.min(Math.max(x, 0), fillW);
-    y = Math.min(Math.max(y, 0), fillH);
-    var radius = Math.ceil(Math.hypot(Math.max(x, fillW - x), Math.max(y, fillH - y))) + 16;
-    card.style.setProperty("--fill-top", top + "px");
-    card.style.setProperty("--hx", x + "px");
-    card.style.setProperty("--hy", y + "px");
-    card.style.setProperty("--hr", radius + "px");
-  }
-
-  cards.forEach(function (card) {
-    placeFill(card, null);
-    card.addEventListener("mouseenter", function (e) {
-      placeFill(card, e);
-      card.classList.add("is-filled");
-    });
-    card.addEventListener("mouseleave", function () {
-      card.classList.remove("is-filled");
-    });
-  });
 
   var riseTl = null;
 
@@ -236,8 +143,8 @@ document.addEventListener("DOMContentLoaded", function () {
         trigger: grid,
         scroller: stScroller,
         start: "top 90%",
-        end: "top 38%",
-        scrub: 0.85,
+        end: "top 68%",
+        scrub: 0.4,
         invalidateOnRefresh: true
       }
     });
@@ -359,107 +266,5 @@ document.addEventListener("DOMContentLoaded", function () {
   window.addEventListener("resize", function () {
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(apply, 120);
-  });
-});
-
-/* "Three beliefs" icons: stroke draw then fill, same as the About Us guiding principles */
-document.addEventListener("DOMContentLoaded", function () {
-  var grid = document.querySelector(".csr-approach .csr-grid");
-  if (!grid) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
-
-  var cards = Array.from(grid.querySelectorAll(".csr-approach-card"));
-  if (!cards.length) return;
-  var ICON_COLOR = "#67815a";
-
-  function inlineIcon(img) {
-    return fetch(img.currentSrc || img.src)
-      .then(function (res) { return res.text(); })
-      .then(function (text) {
-        var holder = document.createElement("div");
-        holder.innerHTML = text.trim();
-        var svg = holder.querySelector("svg");
-        if (!svg) return;
-        svg.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
-        svg.querySelectorAll("[clip-path]").forEach(function (el) { el.removeAttribute("clip-path"); });
-        svg.setAttribute("class", img.getAttribute("class") || "csr-approach-card__icon");
-        svg.setAttribute("aria-hidden", "true");
-        svg.setAttribute("focusable", "false");
-        svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
-        img.replaceWith(svg);
-      })
-      .catch(function () {});
-  }
-
-  function createIconDraw(group, trigger, stScroller) {
-    var iconTl = gsap.timeline({ paused: true, defaults: { ease: "power1.inOut" } });
-    var allPaths = [];
-
-    group.forEach(function (card, i) {
-      card.querySelectorAll(".csr-approach-card__icon path").forEach(function (path, p) {
-        var len = path.getTotalLength();
-        if (!len) return;
-        var cs = window.getComputedStyle(path);
-        /* Line icons (stroked, no fill) keep their own stroke; filled outline icons get
-           a thin trace that is filled in at the end. */
-        var isLine = cs.fill === "none" && cs.stroke !== "none";
-        if (isLine) {
-          gsap.set(path, { strokeDasharray: len, strokeDashoffset: len, strokeOpacity: 0 });
-        } else {
-          allPaths.push(path);
-          gsap.set(path, {
-            stroke: ICON_COLOR,
-            strokeWidth: 1,
-            strokeLinecap: "round",
-            strokeLinejoin: "round",
-            strokeDasharray: len,
-            strokeDashoffset: len,
-            strokeOpacity: 0,
-            fillOpacity: 0
-          });
-        }
-        /* Round caps show as dots while the dash is hidden, so keep the stroke off until it draws. */
-        iconTl.set(path, { strokeOpacity: 1 }, i * 0.12 + p * 0.08);
-        iconTl.fromTo(
-          path,
-          { strokeDashoffset: len },
-          { strokeDashoffset: 0, duration: 0.7 },
-          i * 0.12 + p * 0.08
-        );
-      });
-    });
-
-    if (!iconTl.getChildren().length) return;
-
-    /* Outlined shapes: filling at the end turns the traced edges into solid lines. */
-    if (allPaths.length) {
-      iconTl.to(allPaths, { fillOpacity: 1, duration: 0.35, ease: "none" }, iconTl.duration() - 0.1);
-    }
-
-    ScrollTrigger.create({
-      trigger: trigger,
-      scroller: stScroller,
-      start: "top 70%",
-      onEnter: function () { iconTl.restart(); },
-      onEnterBack: function () { iconTl.restart(); },
-      onLeaveBack: function () { iconTl.pause(0); }
-    });
-  }
-
-  Promise.all(Array.from(grid.querySelectorAll("img.csr-approach-card__icon")).map(inlineIcon)).then(function () {
-    gsap.registerPlugin(ScrollTrigger);
-    var stScroller = window.matchMedia("(max-width: 992px)").matches
-      ? window
-      : document.documentElement;
-
-    /* Stacked on small screens: each icon draws as its own card arrives. */
-    if (window.matchMedia("(max-width: 767px)").matches) {
-      cards.forEach(function (card) { createIconDraw([card], card, stScroller); });
-    } else {
-      createIconDraw(cards, grid, stScroller);
-    }
-
-    ScrollTrigger.refresh();
   });
 });

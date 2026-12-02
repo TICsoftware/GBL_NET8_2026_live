@@ -148,8 +148,8 @@
                             <li class="about-benchmark card-rise">
                             @if (!string.IsNullOrWhiteSpace(itemblocks.ThumbnailImage))
                             {
-                            <div class="about-benchmark__media">
-                                <img src="@itemblocks.ThumbnailImage" alt="@itemblocks.ThumbnailAltText" loading="lazy" />
+                            <div class="about-benchmark__media parallax-wrap" data-parallax-travel="8">
+                                <img src="@itemblocks.ThumbnailImage" alt="@itemblocks.ThumbnailAltText" class="parallax-img" loading="lazy" />
                             </div>
                             }
                             @if (!string.IsNullOrWhiteSpace(itemblocks.Intro))

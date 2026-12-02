@@ -296,7 +296,7 @@ else
         <div class="container">
             <h2 id="shareholder-info-title" class="text-h2">Shareholder Information</h2>
             <div class="si-row">
-                <div class="si-media parallax-wrap parallax-sticky" data-parallax-travel="5">
+                <div class="si-media parallax-wrap" data-parallax="off">
                     <img src="@shareholderImg" alt="@(string.IsNullOrWhiteSpace(Model?.ShareholderImageAlt) ? "Shareholders reviewing company documents together" : Model.ShareholderImageAlt)" class="parallax-img">
                 </div>
                 <div class="si-links">
@@ -362,7 +362,7 @@ else
         <div class="container">
             <h2 id="subsidiaries-title" class="text-h2">Subsidiaries</h2>
             <div class="si-row reverse">
-                <div class="si-media parallax-wrap parallax-sticky" data-parallax-travel="5">
+                <div class="si-media parallax-wrap" data-parallax="off">
                     <img src="@subsidiariesImg" alt="@(string.IsNullOrWhiteSpace(Model?.SubsidiariesImageAlt) ? "Representatives meeting across Godavari Biorefineries subsidiaries" : Model.SubsidiariesImageAlt)" class="parallax-img">
                 </div>
                 <ul class="si-list sub-list">

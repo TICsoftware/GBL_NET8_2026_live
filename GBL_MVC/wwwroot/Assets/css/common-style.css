@@ -683,16 +683,6 @@ a:active > .site-btn--line::after {
   overflow: hidden;
   position: relative;
 }
-/* Sticks beside a taller sibling column, then releases when that column ends.
-   Add .parallax-sticky on the .parallax-wrap. Parent row must not use overflow:hidden. */
-@media (min-width: 992px) {
-  .parallax-wrap.parallax-sticky {
-    position: sticky;
-    top: calc(var(--header-h, 88px) + 1.5rem);
-    align-self: start;
-    z-index: 1;
-  }
-}
 .parallax-img {
   display: block;
   width: 100%;
@@ -702,6 +692,17 @@ a:active > .site-btn--line::after {
   will-change: transform;
   backface-visibility: hidden;
   transform: translate3d(0, 0, 0);
+}
+/* Split images that used to stick: fill the frame and do not shift */
+.parallax-wrap[data-parallax="off"] .parallax-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  transform: none;
+  will-change: auto;
 }
 .bg-parallax-section .parallax-wrap{
   position:absolute;

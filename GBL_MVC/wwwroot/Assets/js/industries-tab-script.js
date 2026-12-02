@@ -19,9 +19,9 @@ document.addEventListener("DOMContentLoaded", function () {
     y: 140,           /* start offset (px) below the rest position */
     duration: 0.85,   /* rise length on the scrub timeline */
     stagger: 0.1,    /* delay between cards in the same row */
-    scrub: 0.85,      /* catch-up so motion follows the scrollbar */
+    scrub: 0.4,      /* catch-up so motion follows the scrollbar */
     listStart: "top 90%",
-    listEnd: "top 38%"
+    listEnd: "top 68%"
   };
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -353,57 +353,4 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   bindMediaParallax(activeProductPanel());
-
-  function placeFill(card, e) {
-    var media = card.querySelector(".industry-product-card__media");
-    var cardRect = card.getBoundingClientRect();
-    var mediaRect = media ? media.getBoundingClientRect() : null;
-    var top = mediaRect ? Math.max(0, mediaRect.bottom - cardRect.top) : cardRect.height * 0.46;
-    var fillW = cardRect.width;
-    var fillH = Math.max(0, cardRect.height - top);
-    var x = e ? e.clientX - cardRect.left : fillW / 2;
-    var y = e ? e.clientY - cardRect.top - top : fillH / 2;
-    x = Math.min(Math.max(x, 0), fillW);
-    y = Math.min(Math.max(y, 0), fillH);
-    var radius = Math.ceil(Math.hypot(Math.max(x, fillW - x), Math.max(y, fillH - y))) + 16;
-    card.style.setProperty("--fill-top", top + "px");
-    card.style.setProperty("--hx", x + "px");
-    card.style.setProperty("--hy", y + "px");
-    card.style.setProperty("--hr", radius + "px");
-  }
-
-  function bindCardFill() {
-    document.querySelectorAll(".industry-product-card").forEach(function (card) {
-      if (card.dataset.fillBound) return;
-      card.dataset.fillBound = "1";
-      placeFill(card, null);
-      card.addEventListener("mouseenter", function (e) {
-        placeFill(card, e);
-        card.classList.add("is-filled");
-      });
-      card.addEventListener("mouseleave", function () {
-        card.classList.remove("is-filled");
-      });
-    });
-  }
-
-  function refreshCardFill(panel) {
-    var root = panel || document;
-    root.querySelectorAll(".industry-product-card").forEach(function (card) {
-      placeFill(card, null);
-    });
-  }
-
-  bindCardFill();
-  window.addEventListener("resize", function () {
-    refreshCardFill();
-  });
-
-  tabs.forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      requestAnimationFrame(function () {
-        refreshCardFill(activeProductPanel());
-      });
-    });
-  });
 });

@@ -50,6 +50,7 @@
   top: 0.85em;
   width: 6px;
   height: 6px;
+  border-radius: 50%;
 }
 
 .sitemap-block a {
@@ -175,6 +176,7 @@
 .sitemap-block > .list-icon > .list-icon li::before {
   width: 5px;
   height: 5px;
+  border-radius: 50%;
   background: transparent;
   border: 1.5px solid var(--color-secondary, #67815a);
 }

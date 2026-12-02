@@ -299,8 +299,6 @@ background: #ffffff;
     }
 }
 
-/* Hover fill - same green circle reveal as Press Release listing cards
-   (--hx / --hy / --hr are set in more-press-release.js) */
 .press-release-mini-card {
     --card-fill: var(--color-secondary, #67815a);
 }
@@ -318,35 +316,6 @@ background: #ffffff;
     background: var(--card-fill);
     pointer-events: none;
     clip-path: circle(0px at var(--hx, 50%) var(--hy, 0px));
-    transition: clip-path 0.65s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
-}
-
-.press-release-mini-card.is-filled::before,
-.press-release-mini-card:focus-within::before {
-    clip-path: circle(var(--hr, 150%) at var(--hx, 50%) var(--hy, 0px));
-}
-
-.press-release-mini-card__date,
-.press-release-mini-card__title {
-    transition: color 0.45s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
-}
-
-.press-release-mini-card.is-filled .press-release-mini-card__date,
-.press-release-mini-card.is-filled .press-release-mini-card__title,
-.press-release-mini-card:focus-within .press-release-mini-card__date,
-.press-release-mini-card:focus-within .press-release-mini-card__title {
-    color: #fff;
-}
-
-.press-release-mini-card.is-filled .site-btn--line,
-.press-release-mini-card:focus-within .site-btn--line {
-    color: #fff;
-    --btn-black: #fff;
-}
-
-.press-release-mini-card.is-filled .site-btn--line::after,
-.press-release-mini-card:focus-within .site-btn--line::after {
-    background: #fff;
 }
 
 /* Learn More pinned to card bottom so all cards line up */

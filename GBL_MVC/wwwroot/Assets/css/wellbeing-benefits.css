@@ -27,28 +27,25 @@
 
 .wb-split-section .ld-split__copy .list-icon li::before {
   content: "";
-  flex: 0 0 0.55rem;
-  width: 0.55rem;
-  height: 0.55rem;
+  flex: 0 0 0.35rem;
+  width: 0.35rem;
+  height: 0.35rem;
   margin-top: 0;
+  border-radius: 50%;
   background: var(--color-secondary, #67815a);
 }
 
-/* Keep the image in view while the taller copy column scrolls, then release at the end of the split */
 @media (min-width: 992px) {
   .wb-split-section .ld-split {
     align-items: start;
   }
 
   .wb-split-section .ld-media {
-    position: sticky;
-    top: calc(var(--header-h, 88px) );
     align-self: start;
-    z-index: 1;
     height: auto;
     min-height: 0;
     max-height: none;
-    aspect-ratio: 4/2.75;
+    aspect-ratio: 4.75/3;
   }
 }
 
