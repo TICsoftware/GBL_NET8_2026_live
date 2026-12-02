@@ -19,6 +19,7 @@ public class Content_Master
     public string? hmpg_title { get; set; }
     public string? intro { get; set; }
     public string? hmpg_intro { get; set; }
+    public string? banner_title { get; set; }
     public string? content { get; set; }
 
     [Required]

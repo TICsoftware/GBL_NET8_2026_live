@@ -97,6 +97,7 @@ public class ContentController : Controller
                     ContentObj.window_title = Modelobj.Window_title;
                     ContentObj.sequence = Modelobj.Sequence;
                     ContentObj.hmpg_intro = Modelobj.Hmpg_intro;
+                    ContentObj.banner_title = Modelobj.Banner_title;
                     ContentObj.intro = Modelobj.Intro;
                     ContentObj.content = Modelobj.Content;
                     ContentObj.metatag = Modelobj.Metatag;
@@ -1072,6 +1073,7 @@ public class ContentController : Controller
                     ContentObj.window_title = Modelobj.Window_title;
                     ContentObj.sequence = Modelobj.Sequence;
                     ContentObj.hmpg_intro = Modelobj.Hmpg_intro;
+                    ContentObj.banner_title = Modelobj.Banner_title;
                     ContentObj.intro = Modelobj.Intro;
                     ContentObj.content = Modelobj.Content;
                     ContentObj.metatag = Modelobj.Metatag;
@@ -1255,6 +1257,7 @@ public class ContentController : Controller
                 objModel.Window_title = objcontent.window_title;
                 objModel.Sequence = objcontent.sequence;
                 objModel.Displaydate = objcontent.displaydate;
+                objModel.Banner_title = objcontent.banner_title;
                 objModel.Search_url = objcontent.search_url;
                 objModel.IsSearch = objcontent.isSearch == 1 ? true : false;
                 objModel.Hmpg_intro = objcontent.hmpg_intro;
