@@ -517,13 +517,13 @@ public class ContentManager : Content_DAL
     }
 
 
-    public Manage_List_CMS_page CMS_Published_List(int cont_id, string search, int language_id, int current_page, int Content_Type_ID = 1, int pagesize = 25)
+    public Manage_List_CMS_page CMS_Published_List(int cont_id, string search, int language_id, int current_page, int Content_Type_ID = 1, int pagesize = 25, string breadcrumbSearch = "")
     {
         DataSet ds = new();
         Manage_List_CMS_page obj = new();
         try
         {
-            ds = List_Published_DAL(cont_id, search, language_id, current_page, Content_Type_ID, pagesize);
+            ds = List_Published_DAL(cont_id, search, language_id, current_page, Content_Type_ID, pagesize, breadcrumbSearch);
             if (ds.Tables[0].Rows.Count > 0)
             {
                 obj.sections = new();
@@ -534,6 +534,7 @@ public class ContentManager : Content_DAL
                         {
                             Id = Convert.ToInt32(dr["cont_id"]),
                             Title = dr["cont_title"].ToString(),
+                            Breadcrumb_title = dr["cont_breadcrumb_title"] == DBNull.Value ? "" : dr["cont_breadcrumb_title"].ToString(),
                             Parent_title = dr["parent_title"].ToString(),
                             Language = dr["Language_Name"].ToString(),
                             Created_date = Convert.ToDateTime(dr["cont_createdate"].ToString()),
