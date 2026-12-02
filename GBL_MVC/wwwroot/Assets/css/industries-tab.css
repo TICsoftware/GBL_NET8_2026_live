@@ -87,12 +87,6 @@ Mobile: below 1180px
   background: var(--card-fill);
   pointer-events: none;
   clip-path: circle(0px at var(--hx, 50%) var(--hy, 0px));
-  transition: clip-path 0.65s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
-}
-
-.industry-product-card.is-filled::before,
-.industry-product-card:focus-within::before {
-  clip-path: circle(var(--hr, 150%) at var(--hx, 50%) var(--hy, 0px));
 }
 
 .industry-product-card::after {
@@ -106,11 +100,6 @@ Mobile: below 1180px
   pointer-events: none;
   background: url("../images/card-shadow.png") center / 100% 100% no-repeat;
   opacity: 0.25;
-}
-
-.industry-product-card:hover,
-.industry-product-card:focus-within {
-  z-index: 1;
 }
 
 .industry-product-card__media {
@@ -138,30 +127,6 @@ Mobile: below 1180px
   padding: 2rem 2rem 5rem;
   position: relative;
   z-index: 2;
-}
-
-.industry-product-card__body h3,
-.industry-product-card__body p,
-.industry-product-card__apps-label,
-.industry-product-card__apps li {
-  transition: color 0.45s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
-              border-color 0.45s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
-}
-
-.industry-product-card.is-filled .industry-product-card__body h3,
-.industry-product-card:focus-within .industry-product-card__body h3,
-.industry-product-card.is-filled .industry-product-card__body p,
-.industry-product-card:focus-within .industry-product-card__body p,
-.industry-product-card.is-filled .industry-product-card__apps-label,
-.industry-product-card:focus-within .industry-product-card__apps-label,
-.industry-product-card.is-filled .industry-product-card__apps li,
-.industry-product-card:focus-within .industry-product-card__apps li {
-  color: #fff;
-}
-
-.industry-product-card.is-filled .industry-product-card__apps li,
-.industry-product-card:focus-within .industry-product-card__apps li {
-  border-color: rgba(255, 255, 255, 0.55);
 }
 
 .industry-product-card__apps-label {
@@ -219,44 +184,6 @@ Mobile: below 1180px
   color: #fff;
   border-color: var(--color-secondary, #67815a);
   background-color: var(--color-secondary, #67815a);
-}
-
-.industry-product-card.is-filled .industry-product-card__actions .site-btn--fill,
-.industry-product-card:focus-within .industry-product-card__actions .site-btn--fill {
-  background: var(--color-primary, #282b31);
-  border-color: var(--color-primary, #282b31);
-  color: #fff;
-  --btn-fill: var(--color-primary, #282b31);
-  --btn-white: #fff;
-}
-
-.industry-product-card.is-filled .industry-product-card__actions .site-btn--fill::before,
-.industry-product-card:focus-within .industry-product-card__actions .site-btn--fill::before {
-  background: var(--color-primary, #282b31);
-}
-
-.industry-product-card.is-filled .industry-product-card__actions .site-btn--outline,
-.industry-product-card:focus-within .industry-product-card__actions .site-btn--outline {
-  background: transparent;
-  border-color: #fff;
-  color: #fff;
-  --btn-black: #fff;
-  --btn-white: var(--color-primary, #282b31);
-  --btn-fill: #fff;
-}
-
-.industry-product-card.is-filled .industry-product-card__actions .site-btn--outline::before,
-.industry-product-card:focus-within .industry-product-card__actions .site-btn--outline::before {
-  background: #fff;
-}
-
-.industry-product-card.is-filled .industry-product-card__actions .site-btn--outline:hover,
-.industry-product-card.is-filled .industry-product-card__actions .site-btn--outline:focus-visible,
-.industry-product-card:focus-within .industry-product-card__actions .site-btn--outline:hover,
-.industry-product-card:focus-within .industry-product-card__actions .site-btn--outline:focus-visible {
-  background: #fff;
-  border-color: #fff;
-  color: var(--color-primary, #282b31);
 }
 
 @media (min-width: 1280px) {

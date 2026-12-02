@@ -139,17 +139,6 @@
   gap: 1.25rem;
 }
 
-/* Image column sticks beside the copy until that column finishes. */
-@media (min-width: 992px) {
-  .business-split__media.parallax-sticky {
-    position: sticky;
-    top: calc(var(--header-h, 88px) + 1.5rem);
-    align-self: start;
-    z-index: 1;
-    height: auto;
-  }
-}
-
 /* Small extra height keeps the zoom low; matches data-parallax-travel="5" */
 .business-media .parallax-img {
   position: absolute;

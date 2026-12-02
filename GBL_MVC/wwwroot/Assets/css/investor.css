@@ -56,12 +56,6 @@
   background: var(--card-fill);
   pointer-events: none;
   clip-path: circle(0px at var(--hx, 50%) var(--hy, 0px));
-  transition: clip-path 0.65s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
-}
-
-.whatsNew__card:has(a).is-filled::before,
-.whatsNew__card:has(a):focus-within::before {
-  clip-path: circle(var(--hr, 150%) at var(--hx, 50%) var(--hy, 0px));
 }
 
 .whatsNew__card:has(a)::after {
@@ -80,45 +74,6 @@
 .whatsNew__card:has(a) > * {
   position: relative;
   z-index: 2;
-}
-
-.whatsNew__card:has(a):hover,
-.whatsNew__card:has(a):focus-within {
-  z-index: 1;
-}
-
-.whatsNew__card:has(a).is-filled,
-.whatsNew__card:has(a):focus-within {
-  color: #fff;
-}
-
-.whatsNew__card:has(a).is-filled h3,
-.whatsNew__card:has(a):focus-within h3,
-.whatsNew__card:has(a).is-filled p,
-.whatsNew__card:has(a):focus-within p {
-  color: #fff;
-}
-
-.whatsNew__card:has(a).is-filled .whatsNew__tag,
-.whatsNew__card:has(a):focus-within .whatsNew__tag {
-  background: rgba(255, 255, 255, 0.22);
-  color: #fff;
-}
-
-.whatsNew__card:has(a).is-filled time,
-.whatsNew__card:has(a):focus-within time {
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.whatsNew__card:has(a).is-filled .site-btn--line,
-.whatsNew__card:has(a):focus-within .site-btn--line {
-  color: #fff;
-  --btn-black: #fff;
-}
-
-.whatsNew__card:has(a).is-filled .site-btn--line::after,
-.whatsNew__card:has(a):focus-within .site-btn--line::after {
-  background: #fff;
 }
 
 .whatsNew__card h3 {
@@ -141,19 +96,6 @@
   z-index: 2;
   margin: 0;
   max-width: calc(100% - 2.2rem);
-  opacity: 0;
-  transform: translateY(calc(100% + 1.15rem));
-  pointer-events: none;
-  transition: opacity 0.4s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
-              transform 0.4s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
-}
-
-.whatsNew__card:has(a):hover a.site-btn,
-.whatsNew__card:has(a):focus-within a.site-btn,
-.whatsNew__card:has(a).is-filled a.site-btn {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
 }
 
 @media (hover: none) {
@@ -402,27 +344,11 @@
   background: var(--card-fill);
   pointer-events: none;
   clip-path: circle(0px at var(--hx, 50%) var(--hy, 50%));
-  transition: clip-path 0.65s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
-}
-
-.qr-files a.is-filled::before,
-.qr-files a:focus-visible::before {
-  clip-path: circle(var(--hr, 150%) at var(--hx, 50%) var(--hy, 50%));
-}
-
-.qr-files a.is-filled,
-.qr-files a:focus-visible {
-  color: #fff;
 }
 
 .qr-files a > * {
   position: relative;
   z-index: 2;
-}
-
-.qr-files a.is-filled img,
-.qr-files a:focus-visible img {
-  filter: brightness(0) invert(1);
 }
 
 .qr-files img {
@@ -618,22 +544,6 @@
   background: var(--card-fill);
   pointer-events: none;
   clip-path: circle(0px at var(--hx, 50%) var(--hy, 50%));
-  transition: clip-path 0.65s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
-}
-
-.si-list a.is-filled::before,
-.si-list a:focus-visible::before {
-  clip-path: circle(var(--hr, 150%) at var(--hx, 50%) var(--hy, 50%));
-}
-
-.si-list a.is-filled,
-.si-list a:focus-visible {
-  color: #fff;
-}
-
-.si-list a.is-filled .si-arrow,
-.si-list a:focus-visible .si-arrow {
-  color: #fff;
 }
 
 .si-list a > * {
@@ -770,12 +680,6 @@
   background: var(--card-fill);
   pointer-events: none;
   clip-path: circle(0px at var(--hx, 50%) var(--hy, 50%));
-  transition: clip-path 0.65s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
-}
-
-.cg-list a.is-filled::before,
-.cg-list a:focus-visible::before {
-  clip-path: circle(var(--hr, 150%) at var(--hx, 50%) var(--hy, 50%));
 }
 
 .cg-list a > * {

@@ -13,9 +13,9 @@ document.addEventListener("DOMContentLoaded", function () {
     duration: 0.85,
     stagger: 0.1,
     rowDelay: 0.18,
-    scrub: 0.85,
+    scrub: 0.4,
     listStart: "top 92%",
-    listEnd: "top 46%"
+    listEnd: "top 68%"
   };
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -430,53 +430,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  function placeFill(card, e) {
-    var media = card.querySelector(".industry-product-card__media");
-    var cardRect = card.getBoundingClientRect();
-    var mediaRect = media ? media.getBoundingClientRect() : null;
-    var top = mediaRect ? Math.max(0, mediaRect.bottom - cardRect.top) : 0;
-    var fillW = cardRect.width;
-    var fillH = Math.max(0, cardRect.height - top);
-    var x = e ? e.clientX - cardRect.left : fillW / 2;
-    var y = e ? e.clientY - cardRect.top - top : fillH / 2;
-    x = Math.min(Math.max(x, 0), fillW);
-    y = Math.min(Math.max(y, 0), fillH);
-    var radius = Math.ceil(Math.hypot(Math.max(x, fillW - x), Math.max(y, fillH - y))) + 16;
-    card.style.setProperty("--fill-top", top + "px");
-    card.style.setProperty("--hx", x + "px");
-    card.style.setProperty("--hy", y + "px");
-    card.style.setProperty("--hr", radius + "px");
-  }
-
-  function bindCardFill(root) {
-    var scope = root || document;
-    scope.querySelectorAll(".news-inside-outer .industry-product-card, .industry-product-card.media-coverage-card, [data-news-grid] .industry-product-card").forEach(function (card) {
-      if (card.dataset.fillBound === "1") return;
-      card.dataset.fillBound = "1";
-      placeFill(card, null);
-      card.addEventListener("mouseenter", function (e) {
-        placeFill(card, e);
-        card.classList.add("is-filled");
-      });
-      card.addEventListener("mouseleave", function () {
-        card.classList.remove("is-filled");
-      });
-    });
-  }
-
-  function refreshCardFill(panel) {
-    var root = panel || document;
-    bindCardFill(root);
-    root.querySelectorAll(".industry-product-card").forEach(function (card) {
-      placeFill(card, null);
-    });
-  }
+  function bindCardFill() {}
+  function refreshCardFill() {}
 
   window.bindNewsCardFill = bindCardFill;
   window.refreshNewsCardFill = refreshCardFill;
-
-  bindCardFill();
-  window.addEventListener("resize", function () {
-    refreshCardFill();
-  });
 });

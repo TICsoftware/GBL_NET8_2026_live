@@ -252,10 +252,6 @@ CSR PAGE
   clip-path: circle(0px at var(--hx, 50%) var(--hy, 0px));
   transition: clip-path 0.65s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
-.csr-focus-card.is-filled::before,
-.csr-focus-card:focus-within::before {
-  clip-path: circle(var(--hr, 150%) at var(--hx, 50%) var(--hy, 0px));
-}
 .csr-focus-card__media {
   position: relative;
   z-index: 2;
@@ -293,19 +289,12 @@ CSR PAGE
 .csr-focus-card__body p {
   position: relative;
   z-index: 2;
-  transition: color 0.45s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .csr-focus-card__body p {
   margin: 0;
   font-size: var(--text-p);
   line-height: 1.45;
   color: var(--color-gray-dark);
-}
-.csr-focus-card.is-filled h3,
-.csr-focus-card:focus-within h3,
-.csr-focus-card.is-filled p,
-.csr-focus-card:focus-within p {
-  color: #fff;
 }
 /* Card image: site-wide image parallax (.parallax-wrap / .parallax-img + image-parallax.js).
    20% taller than the frame so data-parallax-travel="8" never shows an edge. */
@@ -319,8 +308,7 @@ CSR PAGE
   object-fit: cover;
 }
 
-/* "Learn more": the shared line button (.site-btn.site-btn--line, common-style.css).
-   Here it only gets its position and the slide-up reveal when the card fills green. */
+/* "Learn more": the shared line button (.site-btn.site-btn--line, common-style.css). */
 .csr-readmore {
   /* Same position as the other cards' button: 20px from the left and bottom */
   position: absolute;
@@ -330,27 +318,6 @@ CSR PAGE
   z-index: 2;
   margin: 0;
   max-width: calc(100% - 40px);
-  opacity: 0;
-  transform: translateY(calc(100% + 20px));
-  pointer-events: none;
-  transition:
-    color var(--btn-dur, 0.55s) var(--btn-ease-out, ease),
-    opacity 0.4s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
-    transform 0.4s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
-}
-.csr-focus-card:hover .csr-readmore,
-.csr-focus-card:focus-within .csr-readmore,
-.csr-focus-card.is-filled .csr-readmore {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-/* On the green filled card: white text and underline (the hover line also draws in white) */
-.csr-focus-card.is-filled .csr-readmore,
-.csr-focus-card:focus-within .csr-readmore {
-  --btn-black: #fff;
-  --btn-green: #fff;
-  color: #fff;
 }
 
 /* Advancing Shared Progress */

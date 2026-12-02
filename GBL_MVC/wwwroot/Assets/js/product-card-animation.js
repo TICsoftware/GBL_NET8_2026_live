@@ -2,48 +2,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var grid = document.querySelector(".product-filter-grid");
   if (!grid) return;
 
-  function placeFill(card, e) {
-    var media = card.querySelector(".product-card__media");
-    var cardRect = card.getBoundingClientRect();
-    var mediaRect = media ? media.getBoundingClientRect() : null;
-    var top = mediaRect ? Math.max(0, mediaRect.bottom - cardRect.top) : cardRect.height * 0.46;
-    var fillW = cardRect.width;
-    var fillH = Math.max(0, cardRect.height - top);
-    var x = e ? e.clientX - cardRect.left : fillW / 2;
-    var y = e ? e.clientY - cardRect.top - top : fillH / 2;
-    x = Math.min(Math.max(x, 0), fillW);
-    y = Math.min(Math.max(y, 0), fillH);
-    var radius = Math.ceil(Math.hypot(Math.max(x, fillW - x), Math.max(y, fillH - y))) + 16;
-    card.style.setProperty("--fill-top", top + "px");
-    card.style.setProperty("--hx", x + "px");
-    card.style.setProperty("--hy", y + "px");
-    card.style.setProperty("--hr", radius + "px");
-  }
-
-  function bindHover(cards) {
-    (cards || grid.querySelectorAll(".product-card")).forEach(function (card) {
-      if (card.getAttribute("data-product-hover-bound") === "1") return;
-      card.setAttribute("data-product-hover-bound", "1");
-      placeFill(card, null);
-      card.addEventListener("mouseenter", function (e) {
-        placeFill(card, e);
-        card.classList.add("is-filled");
-      });
-      card.addEventListener("mouseleave", function () {
-        card.classList.remove("is-filled");
-      });
-    });
-  }
-
-  bindHover();
-
-  window.bindProductCardHover = bindHover;
-
-  window.addEventListener("resize", function () {
-    grid.querySelectorAll(".product-card").forEach(function (card) {
-      placeFill(card, null);
-    });
-  });
+  window.bindProductCardHover = function () {};
 });
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -52,9 +11,9 @@ document.addEventListener("DOMContentLoaded", function () {
     y: 140,
     duration: 0.85,
     stagger: 0.1,
-    scrub: 0.85,
+    scrub: 0.4,
     listStart: "top 90%",
-    listEnd: "top 38%"
+    listEnd: "top 68%"
   };
 
   var grid = document.querySelector(".product-filter-grid");
@@ -106,6 +65,17 @@ document.addEventListener("DOMContentLoaded", function () {
     return 3;
   }
 
+  function cardParts(card) {
+    var parts = Array.from(card.children);
+    return parts.length ? parts : [card];
+  }
+
+  function releaseCardLink(card) {
+    card.style.visibility = "visible";
+    card.style.opacity = "1";
+    card.style.pointerEvents = "auto";
+  }
+
   function setup(cards) {
     killCardTriggers();
     if (!cards.length) return;
@@ -128,11 +98,11 @@ document.addEventListener("DOMContentLoaded", function () {
       });
 
       row.forEach(function (card, i) {
+        releaseCardLink(card);
         tl.fromTo(
-          card,
-          { autoAlpha: 0, y: CARD_RISE.y },
+          cardParts(card),
+          { y: CARD_RISE.y },
           {
-            autoAlpha: 1,
             y: 0,
             duration: CARD_RISE.duration,
             immediateRender: true

@@ -36,7 +36,7 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.75rem;
-  align-items: flex-start; /* keeps the image column short so sticky can work */
+  align-items: flex-start;
   background-color: var(--color-gray);
   padding: clamp(1.25rem, 3.5vw, 3.5rem);
 }
@@ -60,21 +60,6 @@
 /* .family-card--reverse .family-card__media {
   aspect-ratio: 5 / 6;
 } */
-@media (min-width: 992px) {
-  /* Sticky image: stays in view while the text column scrolls,
-     and releases when the card's content ends.
-     Placed after the base .family-card__media rule so it overrides position: relative. */
-  .family-card__media {
-    position: sticky;
-    top: var(--family-sticky-top, 120px); /* your fixed header height + gap */
-  }
-
-  /* keep the portrait image from overpowering the text column */
-  /* .family-card--reverse .family-card__media {
-    width: 85%;
-    justify-self: end;
-  } */
-}
 .family-card__media img {
   width: 100%;
   height: 100%;

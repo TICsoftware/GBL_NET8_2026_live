@@ -9,9 +9,9 @@ document.addEventListener("DOMContentLoaded", function () {
     y: 140,
     duration: 0.85,
     stagger: 0.1,
-    scrub: 0.85,
+    scrub: 0.4,
     listStart: "top 90%",
-    listEnd: "top 38%"
+    listEnd: "top 68%"
   };
 
   var MOBILE_RISE = {
@@ -26,37 +26,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var allCards = Array.from(list.querySelectorAll(".industry-card"));
   if (!allCards.length) return;
-
-  function placeFill(card, e) {
-    var caption = card.querySelector(".industry-card__caption");
-    if (!caption) return;
-    var rect = caption.getBoundingClientRect();
-    var cardRect = card.getBoundingClientRect();
-    var x = e ? e.clientX - rect.left : rect.width / 2;
-    var y = e ? e.clientY - rect.top : 0;
-    x = Math.min(Math.max(x, 0), Math.max(rect.width, 0));
-    y = Math.min(Math.max(y, 0), Math.max(rect.height, 0));
-    var radius = Math.ceil(Math.hypot(cardRect.width, cardRect.height)) + 16;
-    caption.style.setProperty("--hx", x + "px");
-    caption.style.setProperty("--hy", y + "px");
-    caption.style.setProperty("--hr", radius + "px");
-  }
-
-  allCards.forEach(function (card) {
-    card.addEventListener("mouseenter", function (e) {
-      placeFill(card, e);
-      card.classList.add("is-filled");
-    });
-    card.addEventListener("mouseleave", function () {
-      card.classList.remove("is-filled");
-    });
-  });
-
-  window.addEventListener("resize", function () {
-    allCards.forEach(function (card) {
-      if (card.classList.contains("is-filled")) placeFill(card, null);
-    });
-  });
 
   var pageSize = parseInt(list.getAttribute("data-page-size") || "8", 10);
   if (!pageSize || pageSize < 1) pageSize = allCards.length;
@@ -133,6 +102,19 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  /* The industry card is the link. Rise its contents and leave the link
+     itself in place so it can be clicked while the rise is still running. */
+  function cardParts(card) {
+    var parts = Array.from(card.children);
+    return parts.length ? parts : [card];
+  }
+
+  function releaseCardLink(card) {
+    card.style.visibility = "visible";
+    card.style.opacity = "1";
+    card.style.pointerEvents = "auto";
+  }
+
   /* Same rise as the scroll cards, played once when Load More reveals them. */
   function playLoadedCards(incoming) {
     if (!incoming.length || !canAnimate) return;
@@ -141,7 +123,10 @@ document.addEventListener("DOMContentLoaded", function () {
     var cols = gridColumns();
     var stagger = CARD_RISE.stagger;
 
-    gsap.set(incoming, { autoAlpha: 0, y: rise.y, force3D: true });
+    incoming.forEach(releaseCardLink);
+    gsap.set(incoming.map(cardParts).reduce(function (all, parts) {
+      return all.concat(parts);
+    }, []), { y: rise.y, force3D: true });
 
     var tl = gsap.timeline({
       defaults: { force3D: true, ease: rise.ease || "power2.out" }
@@ -151,9 +136,8 @@ document.addEventListener("DOMContentLoaded", function () {
       var row = Math.floor(i / cols);
       var col = i % cols;
       tl.to(
-        card,
+        cardParts(card),
         {
-          autoAlpha: 1,
           y: 0,
           duration: rise.duration,
           overwrite: "auto"
@@ -197,13 +181,13 @@ document.addEventListener("DOMContentLoaded", function () {
   if (isMobileLayout) {
     /* One card at a time: slide up when that card enters the viewport. */
     cards.forEach(function (card, i) {
-      gsap.set(card, { autoAlpha: 0, y: MOBILE_RISE.y, force3D: true });
+      releaseCardLink(card);
+      gsap.set(cardParts(card), { y: MOBILE_RISE.y, force3D: true });
 
       function playRise() {
         if (card.dataset.risePlayed === "1") return;
         card.dataset.risePlayed = "1";
-        gsap.to(card, {
-          autoAlpha: 1,
+        gsap.to(cardParts(card), {
           y: 0,
           duration: MOBILE_RISE.duration,
           ease: MOBILE_RISE.ease,
@@ -253,11 +237,11 @@ document.addEventListener("DOMContentLoaded", function () {
       });
 
       row.forEach(function (card, i) {
+        releaseCardLink(card);
         tl.fromTo(
-          card,
-          { autoAlpha: 0, y: CARD_RISE.y },
+          cardParts(card),
+          { y: CARD_RISE.y },
           {
-            autoAlpha: 1,
             y: 0,
             duration: CARD_RISE.duration,
             immediateRender: true

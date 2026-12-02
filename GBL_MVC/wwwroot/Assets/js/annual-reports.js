@@ -39,9 +39,9 @@ document.addEventListener("DOMContentLoaded", function () {
     y: 140,
     duration: 0.85,
     stagger: 0.1,
-    scrub: 0.85,
+    scrub: 0.4,
     listStart: "top 90%",
-    listEnd: "top 38%"
+    listEnd: "top 68%"
   };
 
   var grid = document.querySelector(".ar-reports__grid");

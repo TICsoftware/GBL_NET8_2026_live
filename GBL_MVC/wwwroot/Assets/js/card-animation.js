@@ -23,11 +23,11 @@
     yIframe: 72,
     duration: 0.85,
     stagger: 0.1,
-    scrub: 0.85,
+    scrub: 0.4,
     listStart: 'top 90%',
-    listEnd: 'top 38%',
+    listEnd: 'top 68%',
     soloStart: 'top 92%',
-    soloEnd: 'top 58%',
+    soloEnd: 'top 78%',
   };
 
   function isStoryCard(el) {
@@ -51,10 +51,10 @@
     y: 40,
     duration: 0.85,
     stagger: 0,
-    rowDelay: 0.34,
-    scrub: 0.85,
+    rowDelay: 0.12,
+    scrub: 0.4,
     start: 'top 100%',
-    end: 'top 82%',
+    end: 'top 88%',
   };
 
   function pdfTargets(row) {
@@ -88,6 +88,56 @@
     return rect.top < vh * 0.9 && rect.bottom > vh * 0.08;
   }
 
+  function isLinkNode(el) {
+    return !!(el && el.matches && el.matches('a, button, .site-btn'));
+  }
+
+  /* Rise the card, not the link, so the link stays put and can be used
+     while the rest of the card is still moving. */
+  function motionNodes(card) {
+    var nodes = [];
+    function walk(el) {
+      Array.from(el.children).forEach(function (child) {
+        if (isLinkNode(child)) {
+          Array.from(child.children).forEach(function (inner) {
+            if (!isLinkNode(inner)) nodes.push(inner);
+          });
+          return;
+        }
+        if (child.querySelector && child.querySelector('a, button, .site-btn')) {
+          walk(child);
+          return;
+        }
+        nodes.push(child);
+      });
+    }
+    walk(card);
+    return nodes.length ? nodes : [card];
+  }
+
+  function releaseLinks(card) {
+    var links = [];
+    if (isLinkNode(card)) links.push(card);
+    if (card.querySelectorAll) {
+      card.querySelectorAll('a, button, .site-btn').forEach(function (el) {
+        links.push(el);
+      });
+    }
+    links.forEach(function (el) {
+      el.style.visibility = 'visible';
+      el.style.opacity = '1';
+      el.style.pointerEvents = 'auto';
+    });
+  }
+
+  function motionList(list) {
+    var nodes = [];
+    list.forEach(function (el) {
+      motionNodes(el).forEach(function (node) { nodes.push(node); });
+    });
+    return nodes;
+  }
+
   function syncScrollLayout() {
     if (window.lenis && typeof window.lenis.resize === 'function') {
       try {
@@ -102,14 +152,11 @@
   function addRiseTweens(tl, row, immediateRender) {
     row.forEach(function (card, i) {
       var iframe = isIframeCard(card);
+      releaseLinks(card);
       tl.fromTo(
-        card,
+        motionNodes(card),
+        { y: iframe ? CARD_RISE.yIframe : CARD_RISE.y },
         {
-          autoAlpha: iframe ? 0.25 : 0,
-          y: iframe ? CARD_RISE.yIframe : CARD_RISE.y,
-        },
-        {
-          autoAlpha: 1,
           y: 0,
           duration: CARD_RISE.duration,
           immediateRender: !!immediateRender,
@@ -214,13 +261,15 @@
 
   function hideCards(cards) {
     cards.forEach(function (card) {
+      var nodes = motionNodes(card);
       gsap.killTweensOf(card);
+      gsap.killTweensOf(nodes);
       var iframe = isIframeCard(card);
-      gsap.set(card, {
-        autoAlpha: iframe ? 0.25 : 0,
+      gsap.set(nodes, {
         y: iframe ? CARD_RISE.yIframe : CARD_RISE.y,
         force3D: true,
       });
+      releaseLinks(card);
     });
   }
 
@@ -231,10 +280,10 @@
       defaults: { force3D: true, ease: 'power2.out' },
     });
     row.forEach(function (card, i) {
+      releaseLinks(card);
       intro.to(
-        card,
+        motionNodes(card),
         {
-          autoAlpha: 1,
           y: 0,
           duration: CARD_RISE.duration,
           overwrite: 'auto',
@@ -285,10 +334,10 @@
     });
 
     inView.forEach(function (card, i) {
+      releaseLinks(card);
       intro.to(
-        card,
+        motionNodes(card),
         {
-          autoAlpha: 1,
           y: 0,
           duration: CARD_RISE.duration,
           overwrite: 'auto',
@@ -349,11 +398,11 @@
       });
 
       targets.forEach(function (el, i) {
+        releaseLinks(el);
         tl.fromTo(
-          el,
-          { autoAlpha: 0, y: PDF_RISE.y },
+          motionNodes(el),
+          { y: PDF_RISE.y },
           {
-            autoAlpha: 1,
             y: 0,
             duration: PDF_RISE.duration,
             immediateRender: false,
@@ -362,7 +411,7 @@
         );
       });
 
-      gsap.set(targets, { autoAlpha: 0, y: PDF_RISE.y, force3D: true });
+      gsap.set(motionList(targets), { y: PDF_RISE.y, force3D: true });
 
       var st = ScrollTrigger.create({
         id: 'card-rise-pdf-' + dynamicRiseId++,
@@ -398,7 +447,8 @@
       item.st.disable(false);
       item.tl.pause(0);
       item.tl.delay(delay);
-      gsap.set(item.targets, { autoAlpha: 0, y: PDF_RISE.y, force3D: true });
+      gsap.set(motionList(item.targets), { y: PDF_RISE.y, force3D: true });
+      item.targets.forEach(releaseLinks);
       item.tl.play(0);
       item.tl.eventCallback('onComplete', function () {
         item.tl.delay(0);
@@ -545,14 +595,11 @@
 
       cards.forEach(function (card, i) {
         const iframe = isIframeCard(card);
+        releaseLinks(card);
         tl.fromTo(
-          card,
+          motionNodes(card),
+          { y: iframe ? CARD_RISE.yIframe : CARD_RISE.y },
           {
-            autoAlpha: iframe ? 0.25 : 0,
-            y: iframe ? CARD_RISE.yIframe : CARD_RISE.y,
-          },
-          {
-            autoAlpha: 1,
             y: 0,
             duration: CARD_RISE.duration,
             immediateRender: true,
@@ -568,11 +615,11 @@
       if (isStoryCard(card)) return;
       if (card.closest('.card-list-items')) return;
 
+      releaseLinks(card);
       gsap.fromTo(
-        card,
-        { autoAlpha: 0, y: CARD_RISE.y },
+        motionNodes(card),
+        { y: CARD_RISE.y },
         {
-          autoAlpha: 1,
           y: 0,
           ease: 'power2.out',
           force3D: true,

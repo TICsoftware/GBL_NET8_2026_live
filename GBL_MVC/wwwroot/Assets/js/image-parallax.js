@@ -17,6 +17,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (wrap.classList.contains('enlarge-wrapper')) return;
     if (wrap.closest('.ourPhilosophy')) return;
     if (wrap.closest('.storiesofChange')) return;
+    // Former sticky columns: image stays still. Other .parallax-wrap blocks keep moving.
+    if (wrap.dataset.parallax === 'off') return;
 
     const img = wrap.querySelector('.parallax-img');
     if (!img) return;
