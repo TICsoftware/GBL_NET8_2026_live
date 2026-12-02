@@ -2033,7 +2033,7 @@ html.is-header-locked.is-header-lock-scroll .site-header{
 
   /* Inside pages only: clear fixed header. Homepage layout has no .is-inner-page. */
   body.is-inner-page #main-content{
-    padding-top: var(--header-bar-h, 72px);
+    padding-top: var(--header-bar-h, 72px); overflow-x: hidden;
   }
 
   .site-header__inner{

@@ -28,12 +28,7 @@
   font-size: var(--text-intro);
   font-family: var(--font-uniNeueBold);
 }
-.page-intro-outer--vision .page-intro-mantra__copy p {
-  margin-bottom: 1.3em;
-  font-size: var(--text-p);
-  line-height: 1.25;
-  color: var(--color-primary);
-}
+
 .page-intro-outer--vision .page-intro-mantra__copy p:last-child {
   margin-bottom: 0;
 }
@@ -42,10 +37,10 @@
     grid-template-columns: minmax(0, 766fr) minmax(0, 905fr);
   }
   .page-intro-outer--vision .page-intro-mantra__quote {
-    padding-right: clamp(1.5rem, 6.3vw, 7.5rem);
+    padding-right: clamp(2rem, 4vw, 5.5rem);
   }
   .page-intro-outer--vision .page-intro-mantra__copy {
-    padding-left: clamp(2rem, 4.6vw, 5.5rem);
+    padding-left: clamp(2rem, 4vw, 5.5rem);
     border-left: 1px solid #c2c2c2;
   }
 }
@@ -86,11 +81,13 @@
 }
 .guiding-principles__intro {
   margin: 0;
-  padding-top: 1rem;
-  font-size: var(--text-intro);
-  line-height: 1.4545;
+  padding-top: 1rem; 
   color: var(--color-white);
 }
+
+.guiding-principles__intro p:first-child{font-size: var(--text-intro);}
+
+
 .guiding-principles__panel {
   --principle-gap: clamp(1.5rem, 2.76vw, 3.3125rem);
   display: grid;
@@ -178,12 +175,11 @@
   overflow: hidden;
   isolation: isolate;
   /* At least one full screen tall; grows if the cards need more room */
-  min-height: 100vh;
-  min-height: 100svh;
+  /* min-height: 100vh;  */
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-block: clamp(2.5rem, 3.75vw, 4.5rem) clamp(7rem, 10vw, 12rem);
+  /* padding-block: clamp(2.5rem, 3.75vw, 4.5rem) clamp(7rem, 10vw, 12rem); */
   background: var(--color-white);
 }
 .our-mission__bg {
@@ -208,7 +204,6 @@
   will-change: transform;
 }
 .our-mission__title {
-  margin: 0 0 clamp(1.5rem, 2.1vw, 2.5rem);
   color: var(--color-primary);
   text-transform: capitalize;
 }

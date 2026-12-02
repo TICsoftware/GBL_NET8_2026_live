@@ -607,6 +607,10 @@
 
     /** Grouped lists: one scrubbed timeline, stagger between cards in the row. */
     document.querySelectorAll('.card-list-items').forEach(function (list, listIndex) {
+      /* Awards and certifications already reveal themselves, and their
+         tracks scroll sideways. A vertical rise clips those cards on mobile. */
+      if (list.classList.contains('awards-track') || list.classList.contains('certs-grid')) return;
+
       const cards = listCards(list);
       if (!cards.length) return;
 

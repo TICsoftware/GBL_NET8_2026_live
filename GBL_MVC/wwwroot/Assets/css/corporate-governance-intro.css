@@ -279,11 +279,13 @@
   min-height: 4.75rem;
   height: 100%;
   padding: 1rem 1.15rem;
-  /* background: var(--color-gray, #f4f4f4); */
+  background: var(--color-gray, #f4f4f4);
   color: var(--color-primary, #282b31);
   text-decoration: none;
-  --card-fill: var(--color-secondary, #67815a);
-  transition: color 0.45s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+  --card-fill: var(--color-card);
+  transition:
+    color 0.45s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color 0.45s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .cg-doc::before {
@@ -291,7 +293,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: var(--card-fill);
+  background: var(--card-card);
   pointer-events: none;
   clip-path: circle(0px at var(--hx, 50%) var(--hy, 50%));
 }
@@ -324,6 +326,19 @@
   -webkit-mask: url("../images/investors/pdf-icon.svg") center / contain no-repeat;
   mask: url("../images/investors/pdf-icon.svg") center / contain no-repeat;
   transition: background-color 0.45s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.cg-docs .cg-doc:hover,
+.cg-docs .cg-doc:focus-visible,
+.cg-docs--muted .cg-doc:hover,
+.cg-docs--muted .cg-doc:focus-visible {
+  background: var(--color-card);
+}
+
+/* Keep the PDF mark the same colour when the card background changes. */
+.cg-docs .cg-doc:hover .cg-doc__icon,
+.cg-docs .cg-doc:focus-visible .cg-doc__icon {
+  filter: none;
 }
 
 .cg-committees {

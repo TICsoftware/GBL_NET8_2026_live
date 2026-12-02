@@ -31,9 +31,10 @@
 .awards-head__title { margin: 0; }
 .awards-head__intro {
   margin: 0;
+}
 
-  line-height: 1.5;
-  color: var(--color-gray-dark);
+.awards-head__intro p:nth-child(1) {
+  font-size: var(--text-intro);  
 }
 
 /* ---------- Group title with trailing rule ---------- */
@@ -246,7 +247,13 @@
   .awards-slider { padding: 0; }
   .awards-arrow { display: none; }
   .award-card { flex-basis: 82%; }                       /* next card peeks */
-  .award-card__media { height: 180px; }
+  .award-card__media {
+    height: 180px;
+    min-height: 0;
+    flex-basis: auto;
+    padding: 20px 16px 0;
+  }
+  .award-card__body { padding: 14px 16px 18px; }
   .awards-group + .awards-group { margin-top: 40px; }
 }
 
@@ -498,7 +505,11 @@
   .cert-card { padding: 20px 16px; }
   .cert-card__head { margin-bottom: 20px; }
   .cert-item { padding: 0 8px; }
-  .cert-item__logo { height: 72px; }
+  .cert-item__logo {
+    height: 72px;
+    min-height: 72px;
+    flex: 0 0 72px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -330,7 +330,7 @@
   height: 100%;
   min-height: 18rem;
   padding: 1.15rem;
-  background: var(--color-gray);
+  background: var(--color-card);
 }
 .about-principle::after {
   content: "";
