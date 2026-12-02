@@ -270,7 +270,7 @@ Mobile: below 1180px
   .industry-card:hover .industry-card__caption,
   .industry-card:focus-within .industry-card__caption {
     padding: 1rem;
-    background: #f1f1f1;
+    background: var(--color-card);
   }
 
   .industry-card:hover .site-btn--line,

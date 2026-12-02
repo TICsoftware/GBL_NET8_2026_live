@@ -27,9 +27,9 @@
     yIframe: 72,
     duration: 0.85,
     stagger: 0.1,
-    scrub: 0.4,
+    scrub: 0.65,
     listStart: 'top 90%',
-    listEnd: 'top 68%',
+    listEnd: 'top 56%',
     soloStart: 'top 92%',
     soloEnd: 'top 78%',
   };
