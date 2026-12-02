@@ -168,10 +168,10 @@
                                                         </div>
                                                         <div class="col-md-6 col-12">
                                                             <div class="form-group mb-3">    
-                                                                <label for="lstTagging_Sections" class="form-label">Select Tag(s)</label>
+                                                                <label for="lstTagging_Sections" class="form-label">Select Topic(s)</label>
                                                                 @Html.ListBoxFor(model => model.SelectedTagging_sections,
                                                                 Model.Tagging_sections, new { id = "lstTagging_Sections", @class = "form-select", size = "8" })
-                                                                <small class="text-muted"><b>Hold Ctrl to select multiple tags</b></small>
+                                                                <small class="text-muted"><b>Hold Ctrl to select multiple topics</b></small>
                                                                                                           
                                                             </div>
                                                         </div> 
@@ -277,7 +277,7 @@
                                                         @Html.ValidationMessageFor(model => model.Displaydate, "", new { @class = "text-danger" })  
                                                     </div>
                                                 </div>
-                                                <div class="col-md-12 col-12">
+                                                <div class="col-md-6 col-12">
                                                     <div class="form-group mb-3">
                                                         <label for="Banner_title" class="form-label">Banner Title</label>
                                                         @Html.ValidationMessageFor(model => model.Banner_title, "", new { @class = "text-danger" })
