@@ -108,6 +108,7 @@ public class CMS_Page_detail
 {
     public int Id { get; set; }
     public string? Title { get; set; }
+    public string? Breadcrumb_title { get; set; }
     public string? Parent_title { get; set; }
     public string? Language { get; set; }
     public DateTime Created_date { get; set; }

@@ -120,7 +120,7 @@ public class EditContentController : Controller
 
             model.Content_Type_ID = obj.Content_Type_ID;
             cmsObj = objBal.CMS_Published_List(obj.subSection_id != 0 ? obj.subSection_id : obj.section_id, obj.searchquery ?? "", obj.language_id,
-                       string.IsNullOrWhiteSpace(page_no) ? 1 : Convert.ToInt32(page_no), obj.Content_Type_ID, pageSize);
+                       string.IsNullOrWhiteSpace(page_no) ? 1 : Convert.ToInt32(page_no), obj.Content_Type_ID, pageSize, obj.breadcrumbquery ?? "");
 
             if (cmsObj.sections != null)
             {
@@ -130,6 +130,7 @@ public class EditContentController : Controller
                     {
                         Id = item.Id,
                         Title = item.Title,
+                        Breadcrumb_title = item.Breadcrumb_title,
                         Language = item.Language,
                         Parent_title = item.Parent_title,
                         Created_date = item.Created_date,

@@ -71,11 +71,17 @@
                                 } , new { id = "ddContent_Type_ID", @class = "form-select" })
                             </div>
                         </div>
-                        <div class="col-md-12">
+                        <div class="col-md-6">
                             <!-- Title -->
                             <div class="form-group mb-3">
                                 <label for="searchquery" class="form-label">Enter keywords </label> 
                                 @Html.TextBoxFor(model => model.searchquery, new { @class = "form-control", placeholder = "Enter title" })
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label for="breadcrumbquery" class="form-label">Breadcrumb title </label>
+                                @Html.TextBoxFor(model => model.breadcrumbquery, new { @class = "form-control", placeholder = "Enter breadcrumb title" })
                             </div>
                         </div>
                         <div class="row" id="Divmainenglishsections" style="display:@(Model.language_id == 1 ? "show" : "none")">
