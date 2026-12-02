@@ -36,7 +36,7 @@ NEWS — tabs, filters, press + media cards
   position: relative;
   isolation: isolate;
   overflow: visible;
-  background: var(--color-white, #fff);
+  background: var(--color-card);
   padding: 0;
 }
 

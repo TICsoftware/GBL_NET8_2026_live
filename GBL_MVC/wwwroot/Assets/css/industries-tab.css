@@ -72,8 +72,7 @@ Mobile: below 1180px
   position: relative;
   isolation: isolate;
   overflow: visible;
-  background: var(--color-gray, #f4f4f4);
-  --card-fill: var(--color-secondary, #67815a);
+  background: var(--color-card);
 }
 
 .industry-product-card::before {

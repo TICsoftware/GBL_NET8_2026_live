@@ -123,10 +123,14 @@ document.addEventListener("DOMContentLoaded", function () {
     var cols = gridColumns();
     var stagger = CARD_RISE.stagger;
 
-    incoming.forEach(releaseCardLink);
-    gsap.set(incoming.map(cardParts).reduce(function (all, parts) {
-      return all.concat(parts);
-    }, []), { y: rise.y, force3D: true });
+    if (isMobileLayout) {
+      incoming.forEach(releaseCardLink);
+      gsap.set(incoming.map(cardParts).reduce(function (all, parts) {
+        return all.concat(parts);
+      }, []), { y: rise.y, force3D: true });
+    } else {
+      gsap.set(incoming, { autoAlpha: 0, y: rise.y, force3D: true });
+    }
 
     var tl = gsap.timeline({
       defaults: { force3D: true, ease: rise.ease || "power2.out" }
@@ -136,12 +140,10 @@ document.addEventListener("DOMContentLoaded", function () {
       var row = Math.floor(i / cols);
       var col = i % cols;
       tl.to(
-        cardParts(card),
-        {
-          y: 0,
-          duration: rise.duration,
-          overwrite: "auto"
-        },
+        isMobileLayout ? cardParts(card) : card,
+        isMobileLayout
+          ? { y: 0, duration: rise.duration, overwrite: "auto" }
+          : { autoAlpha: 1, y: 0, duration: rise.duration, overwrite: "auto" },
         row * stagger + col * stagger
       );
     });
@@ -174,42 +176,77 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  function afterIndustryLoad() {
+    if (window.lenis && typeof window.lenis.resize === "function") window.lenis.resize();
+    if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
+  }
+
+  /* Fallback when motion is off: still let Lenis see the taller list. */
+  window.animateIndustryLoadedCards = function () {
+    requestAnimationFrame(afterIndustryLoad);
+  };
+
   if (!canAnimate) return;
 
   gsap.registerPlugin(ScrollTrigger);
 
+  var mobileRiseSeq = 0;
+
+  function bindMobileRise(card) {
+    if (card._playIndustryRise) return;
+    releaseCardLink(card);
+    gsap.set(cardParts(card), { y: MOBILE_RISE.y, force3D: true });
+
+    function playRise() {
+      if (card.dataset.risePlayed === "1") return;
+      card.dataset.risePlayed = "1";
+      gsap.to(cardParts(card), {
+        y: 0,
+        duration: MOBILE_RISE.duration,
+        ease: MOBILE_RISE.ease,
+        force3D: true,
+        overwrite: "auto"
+      });
+    }
+
+    card._playIndustryRise = playRise;
+
+    ScrollTrigger.create({
+      id: "industry-card-mobile-rise-" + mobileRiseSeq++,
+      trigger: card,
+      scroller: stScroller,
+      start: MOBILE_RISE.start,
+      once: true,
+      onEnter: playRise
+    });
+  }
+
+  function playVisibleMobileRises(cardList) {
+    cardList.forEach(function (card) {
+      if (typeof card._playIndustryRise !== "function") return;
+      var rect = card.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+        card._playIndustryRise();
+      }
+    });
+  }
+
   if (isMobileLayout) {
     /* One card at a time: slide up when that card enters the viewport. */
-    cards.forEach(function (card, i) {
-      releaseCardLink(card);
-      gsap.set(cardParts(card), { y: MOBILE_RISE.y, force3D: true });
-
-      function playRise() {
-        if (card.dataset.risePlayed === "1") return;
-        card.dataset.risePlayed = "1";
-        gsap.to(cardParts(card), {
-          y: 0,
-          duration: MOBILE_RISE.duration,
-          ease: MOBILE_RISE.ease,
-          force3D: true,
-          overwrite: "auto"
-        });
-      }
-
-      card._playIndustryRise = playRise;
-
-      ScrollTrigger.create({
-        id: "industry-card-mobile-rise-" + i,
-        trigger: card,
-        scroller: stScroller,
-        start: MOBILE_RISE.start,
-        once: true,
-        onEnter: playRise
-      });
-    });
+    cards.forEach(bindMobileRise);
 
     /* Image parallax — phone only (≤767). Desktop / tablet unchanged. */
     bindPhoneParallax(cards, "industry-card-mobile-parallax-");
+
+    window.animateIndustryLoadedCards = function (incoming) {
+      if (!incoming || !incoming.length) return;
+      incoming.forEach(bindMobileRise);
+      bindPhoneParallax(incoming, "industry-card-mobile-parallax-more-");
+      requestAnimationFrame(function () {
+        afterIndustryLoad();
+        playVisibleMobileRises(incoming);
+      });
+    };
   } else {
     /** Grid columns — matches industries-list.css desktop breakpoints. */
     function columns() {
@@ -217,39 +254,55 @@ document.addEventListener("DOMContentLoaded", function () {
       return 4; /* 1280+ */
     }
 
-    var cols = columns();
+    var nextRowIndex = 0;
 
-    for (var r = 0; r < cards.length; r += cols) {
-      var row = cards.slice(r, r + cols);
-      var rowIndex = r / cols;
+    function bindDesktopRows(cardList) {
+      var cols = columns();
 
-      var tl = gsap.timeline({
-        defaults: { force3D: true, ease: "power2.out" },
-        scrollTrigger: {
-          id: "industry-card-rise-row-" + rowIndex,
-          trigger: row[0],
-          scroller: stScroller,
-          start: CARD_RISE.listStart,
-          end: CARD_RISE.listEnd,
-          scrub: CARD_RISE.scrub,
-          invalidateOnRefresh: true
-        }
-      });
+      for (var r = 0; r < cardList.length; r += cols) {
+        var row = cardList.slice(r, r + cols);
+        var rowIndex = nextRowIndex++;
 
-      row.forEach(function (card, i) {
-        releaseCardLink(card);
-        tl.fromTo(
-          cardParts(card),
-          { y: CARD_RISE.y },
-          {
-            y: 0,
-            duration: CARD_RISE.duration,
-            immediateRender: true
-          },
-          i * CARD_RISE.stagger
-        );
-      });
+        var tl = gsap.timeline({
+          defaults: { force3D: true, ease: "power2.out" },
+          scrollTrigger: {
+            id: "industry-card-rise-row-" + rowIndex,
+            trigger: row[0],
+            scroller: stScroller,
+            start: CARD_RISE.listStart,
+            end: CARD_RISE.listEnd,
+            scrub: CARD_RISE.scrub,
+            invalidateOnRefresh: true
+          }
+        });
+
+        row.forEach(function (card, i) {
+          tl.fromTo(
+            card,
+            { autoAlpha: 0, y: CARD_RISE.y },
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: CARD_RISE.duration,
+              immediateRender: true
+            },
+            i * CARD_RISE.stagger
+          );
+        });
+      }
     }
+
+    bindDesktopRows(cards);
+
+    window.animateIndustryLoadedCards = function (incoming) {
+      if (!incoming || !incoming.length) return;
+      bindDesktopRows(incoming);
+      incoming.forEach(function (card) {
+        var img = card.querySelector("img");
+        if (img && !img.complete) img.addEventListener("load", afterIndustryLoad, { once: true });
+      });
+      requestAnimationFrame(afterIndustryLoad);
+    };
   }
 
   /** Recalc start/end after layout, images, or font load. */
@@ -258,13 +311,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     /* Mobile: cards already in the viewport on load should still rise. */
     if (!isMobileLayout) return;
-    cards.forEach(function (card) {
-      if (typeof card._playIndustryRise !== "function") return;
-      var rect = card.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
-        card._playIndustryRise();
-      }
-    });
+    playVisibleMobileRises(cards);
   }
 
   requestAnimationFrame(refreshTriggers);

@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 document.addEventListener("DOMContentLoaded", function () {
-  /* Same travel-on-scroll as industries-script.js desktop CARD_RISE. */
+  /* Same fade-and-rise as the CSR approach cards. */
   var CARD_RISE = {
     y: 140,
     duration: 0.85,
@@ -65,17 +65,6 @@ document.addEventListener("DOMContentLoaded", function () {
     return 3;
   }
 
-  function cardParts(card) {
-    var parts = Array.from(card.children);
-    return parts.length ? parts : [card];
-  }
-
-  function releaseCardLink(card) {
-    card.style.visibility = "visible";
-    card.style.opacity = "1";
-    card.style.pointerEvents = "auto";
-  }
-
   function setup(cards) {
     killCardTriggers();
     if (!cards.length) return;
@@ -98,11 +87,11 @@ document.addEventListener("DOMContentLoaded", function () {
       });
 
       row.forEach(function (card, i) {
-        releaseCardLink(card);
         tl.fromTo(
-          cardParts(card),
-          { y: CARD_RISE.y },
+          card,
+          { autoAlpha: 0, y: CARD_RISE.y },
           {
+            autoAlpha: 1,
             y: 0,
             duration: CARD_RISE.duration,
             immediateRender: true
@@ -123,6 +112,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     allCards().forEach(function (card) {
       gsap.set(card, { clearProps: "transform,opacity,visibility" });
+      gsap.set(card.children, { clearProps: "transform" });
     });
     setup(visibleCards());
     requestAnimationFrame(refreshTriggers);

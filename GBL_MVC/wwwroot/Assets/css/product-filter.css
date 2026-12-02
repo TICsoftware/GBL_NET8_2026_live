@@ -331,19 +331,14 @@ background: #f1f1f1;
   position: relative;
   isolation: isolate;
   overflow: visible;
-  background: #f8f8f8;
+  background: var(--color-card);
   color: inherit;
   text-decoration: none;
   padding: 0px;
-  --card-fill: var(--color-secondary, #67815a);
 }
 
 .product-card[hidden] {
   display: none;
-}
-
-.product-filter-grid.is-scrolling .product-card {
-  pointer-events: none;
 }
 
 .product-card::before {

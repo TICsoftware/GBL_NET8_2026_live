@@ -100,7 +100,7 @@ Title left | copy + CTA right
   color: #ccc;
 }
 
-.breadcrumb-nav{ margin-bottom:1rem;}
+.breadcrumb-nav{ margin-bottom:0rem;}
 
 .breadcrumb-nav,
 .breadcrumb-nav ol,
@@ -762,7 +762,7 @@ IMAGE card COMMON CSS
 .image-card img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4.75 / 3;
   object-fit: cover;
 }
 

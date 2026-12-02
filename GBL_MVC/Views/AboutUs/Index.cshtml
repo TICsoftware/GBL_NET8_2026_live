@@ -57,7 +57,7 @@
 @if (!string.IsNullOrWhiteSpace(content?.Cont_intro) || !string.IsNullOrWhiteSpace(content?.Content))
 {
     <!--PAGE INTRO OUTER-->
-    <section class="about-intro" aria-label="Introduction">
+    <section class="about-intro section-spacing" aria-label="Introduction">
         <div class="container">
             <div class="about-intro__copy page-intro-inner">
                  @Html.Raw(content.Cont_intro) 
@@ -82,7 +82,7 @@
     {
         if (blocks.All(m => !string.IsNullOrWhiteSpace(m.Icon_Image)))
         {
-            <section class="about-principles" aria-labelledby="about-principles-title">
+            <section class="about-principles  section-spacing" aria-labelledby="about-principles-title">
                 <div class="container">
                     <div class="about-principles__head ld-head">
            
@@ -109,7 +109,7 @@
                             }
                         </div>
                     </div>
-                    <ul class="about-principles__grid card-list-items">
+                    <ul class="about-principles__grid card-list-items" data-card-rows>
                         @foreach (var itemblocks in blocks)
                         {
                             <li class="about-principle card-rise">
@@ -131,7 +131,7 @@
         }
         else if(itemsection.Sequence ==1)
         {
-            <section class="about-benchmarks" aria-labelledby="about-benchmarks-title">
+            <section class="about-benchmarks  section-spacing" aria-labelledby="about-benchmarks-title">
                 <div class="container">
                     <div class="about-head ld-head">
                         <h2 id="about-benchmarks-title" class="text-h2 title-animation about-title"> @Html.Raw(itemsection.Title)</h2>
@@ -142,7 +142,7 @@
                     </div>
 
 
-                    <ul class="about-benchmarks__grid card-list-items">
+                    <ul class="about-benchmarks__grid card-list-items" data-card-rows>
                         @foreach (var itemblocks in blocks)
                         {
                             <li class="about-benchmark card-rise">
@@ -166,7 +166,7 @@
         else
         {
             int cnt=0;
-            <section class="about-rows">
+            <section class="about-rows  section-spacing">
                 <div class="container">
                     @foreach (var itemblocks in blocks)
                     {
@@ -200,7 +200,7 @@
                         }
                         else
                         {
-                            <article class="about-split about-split--reverse">
+                            <article class="about-split about-split--reverse ">
                                 @if (!string.IsNullOrWhiteSpace(itemblocks.ThumbnailImage))
                                 {
                                 <div class="about-split__media about-parallax">
@@ -234,7 +234,7 @@
     }
     else
     {
-        <section class="about-story">
+        <section class="about-story  section-spacing">
             <div class="container">
         @if (!string.IsNullOrWhiteSpace(itemsection.ComponentThumbnail)
         && !string.IsNullOrWhiteSpace(itemsection.Component_right_image)
@@ -287,6 +287,7 @@
                             </div>
                         }
                     </article>
+                    
                     <article class="about-vision">
                         <div class="about-vision__card card-rise">
                             
@@ -358,7 +359,7 @@
         }
         else if (!string.IsNullOrWhiteSpace(itemsection.Componentbackground))
         {
-            <article class="about-feature">
+            <article class="about-feature section-spacing">
                 <div class="about-feature__media about-parallax" aria-hidden="true">
                     <img src="@itemsection.Componentbackground" alt="@itemsection.ComponentbackgroundAltText" loading="lazy" />
                 </div>

@@ -78,6 +78,7 @@
     --color-secondary: #67815A;
     --color-gray: #F4F4F4;
     --color-gray-dark: #565B65;
+    --color-card: #a8c5540f;
     --line: rgba(28,25,24,0.1);
     --ease: cubic-bezier(.22,1,.36,1);
     --ink-soft: #6B6664;
@@ -233,9 +234,6 @@
   }
 }
 @layer utilities {
-  .\@container {
-    container-type: inline-size;
-  }
   .pointer-events-auto {
     pointer-events: auto;
   }

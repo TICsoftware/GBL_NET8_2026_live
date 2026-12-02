@@ -78,6 +78,7 @@
 --color-gray: #F4F4F4;     /**third/ Gray**/
 --color-gray-dark: #565B65;
 --color-white: #ffffff; 
+--color-card: #a8c5540f; 
 
 --line: rgba(28,25,24,0.1);
 --ease:cubic-bezier(.22,1,.36,1);
