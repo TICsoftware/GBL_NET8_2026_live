@@ -378,6 +378,9 @@ height: clamp(25vw, 25vw, 560px);
   padding-bottom: 1.25rem;
 }
 
+.carbonCircularity.section-spacing + .section-spacing{ padding-top: 0 !important; }
+
+
 @media (min-width: 768px) {
   .turningCommitment-cards-outer.swiper,
   .carbonCircularity-cards.swiper {
@@ -443,7 +446,7 @@ height: clamp(25vw, 25vw, 560px);
   clip-path: circle(0px at var(--hx, 50%) var(--hy, 0px));
 }
 
-.carbonCircularity-card { background: var(--color-gray, #f4f4f4); }
+.carbonCircularity-card { background: var(--color-card); }
 
 .turningCommitment-card__media,
 .carbonCircularity-card__media {
@@ -711,7 +714,7 @@ height: clamp(25vw, 25vw, 560px);
   position: relative;
   margin: 0;
   overflow: hidden;
-  aspect-ratio: 4 / 2.75;
+  aspect-ratio: 4.75 / 3;
 }
 
 @media (min-width: 992px) {

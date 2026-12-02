@@ -16,6 +16,10 @@
 
    Optional per-list overrides:
    data-card-start / data-card-end on .card-list-items
+
+   data-card-rows: same rise as the CSR approach cards
+   ("Our approach to CSR is rooted in three beliefs").
+   The whole card fades and rises, staggered across the grid.
 --------------------------------------- */
 (function () {
   const CARD_RISE = {
@@ -23,9 +27,9 @@
     yIframe: 72,
     duration: 0.85,
     stagger: 0.1,
-    scrub: 0.4,
+    scrub: 0.65,
     listStart: 'top 90%',
-    listEnd: 'top 68%',
+    listEnd: 'top 56%',
     soloStart: 'top 92%',
     soloEnd: 'top 78%',
   };
@@ -171,6 +175,42 @@
       start: (list && list.dataset.cardStart) || CARD_RISE.listStart,
       end: (list && list.dataset.cardEnd) || CARD_RISE.listEnd,
     };
+  }
+
+  /**
+   * Same scrub as csr-script.js (.csr-approach .csr-grid):
+   * the card fades and rises as one piece, staggered left to right.
+   */
+  function bindCsrApproachRise(list, cards, listIndex, stScroller) {
+    var range = listRiseRange(list);
+    var tl = gsap.timeline({
+      defaults: { force3D: true, ease: 'power2.out' },
+      scrollTrigger: {
+        id: 'card-rise-row-' + listIndex,
+        trigger: list,
+        scroller: stScroller,
+        start: range.start,
+        end: range.end,
+        scrub: CARD_RISE.scrub,
+        invalidateOnRefresh: true,
+      },
+    });
+
+    cards.forEach(function (card, i) {
+      releaseLinks(card);
+      tl.fromTo(
+        card,
+        { autoAlpha: 0, y: CARD_RISE.y },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: CARD_RISE.duration,
+          immediateRender: true,
+        },
+        i * CARD_RISE.stagger
+      );
+      card.dataset.cardRisePlayed = '1';
+    });
   }
 
   /** Scrub rise — reverses on scroll up, plays again on scroll down. */
@@ -575,6 +615,11 @@
         cards.forEach(function (card) {
           card.dataset.cardRisePlayed = '1';
         });
+        return;
+      }
+
+      if (list.hasAttribute('data-card-rows')) {
+        bindCsrApproachRise(list, cards, listIndex, stScroller);
         return;
       }
 

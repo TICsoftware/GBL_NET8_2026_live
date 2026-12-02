@@ -27,8 +27,8 @@
     const instance = new Lenis({
       smoothWheel: true,
       smoothTouch: false,
-      lerp: 0.05,
-      wheelMultiplier: 1.02,
+      lerp: 0.12,
+      wheelMultiplier: 1.6,
       normalizeWheel: true,
       syncTouch: false,
       prevent: (node) => {

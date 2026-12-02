@@ -32,7 +32,7 @@ Mobile: below 1180px
   flex-direction: column;
   width: 100%;
   overflow: visible;
-  background: var(--color-white, #fff);
+  background: var(--color-card);
   color: inherit;
   text-decoration: none;
   cursor: pointer;
@@ -51,10 +51,7 @@ Mobile: below 1180px
   opacity: 0.25;
 }
 
-/* Scroll moves cards under a fixed cursor → false :hover. Block until idle. */
-.industries-list.is-scrolling .industry-card {
-  pointer-events: none;
-}
+/* Scroll must not disable the card link. Hover reveal waits until scrolling stops. */
 
 .industry-card__media {
   position: relative;
@@ -75,7 +72,7 @@ Mobile: below 1180px
 
 .industry-card__caption {
   flex: 0 0 auto;
-  background: #f8f8f8;
+  background: var(--color-card);
   padding: 1rem 1rem;
 }
 .industry-card__caption h3{ margin-bottom:0 ;}
@@ -154,7 +151,7 @@ Mobile: below 1180px
     display: flex;
     flex-direction: column;
     padding: 1rem;
-    background: #f1f1f1;
+    background: var(--color-card);
   }
 
   .industry-card__details {
@@ -247,26 +244,60 @@ Mobile: below 1180px
   }
 }
 
-@media (min-width: 1180px) {
-  .industry-card__title {
+@media (hover: hover) and (pointer: fine) and (min-width: 1180px) {
+  .industry-card:hover .industry-card__media img,
+  .industry-card:focus-within .industry-card__media img {
+    transform: scale(1.04);
+  }
+
+  .industry-card:hover .industry-card__title,
+  .industry-card:focus-within .industry-card__title {
     text-align: left;
   }
 
-  .industry-card__details {
+  .industry-card:hover .industry-card__details,
+  .industry-card:focus-within .industry-card__details {
     grid-template-rows: 1fr;
-    transition: none;
   }
 
-  .industry-card__details-inner {
+  .industry-card:hover .industry-card__details-inner,
+  .industry-card:focus-within .industry-card__details-inner {
     opacity: 1;
-    transform: none;
+    transform: translateY(0);
     margin-top: 20px;
-    transition: none;
   }
 
-  .industry-card__caption {
+  .industry-card:hover .industry-card__caption,
+  .industry-card:focus-within .industry-card__caption {
     padding: 1rem;
-    background: #f1f1f1;
+    background: var(--color-card);
+  }
+
+  .industry-card:hover .site-btn--line,
+  .industry-card:focus-within .site-btn--line {
+    color: var(--btn-black, #282b31);
+    background: transparent;
+  }
+
+  .industry-card:hover .site-btn--line::before,
+  .industry-card:focus-within .site-btn--line::before {
+    transform: scaleX(0);
+  }
+
+  .industry-card:hover .site-btn--line::after,
+  .industry-card:focus-within .site-btn--line::after {
+    opacity: 1;
+  }
+
+  .industry-card:hover .site-btn--line .site-btn__arrow,
+  .industry-card:focus-within .site-btn--line .site-btn__arrow {
+    left: var(--btn-pad-x);
+  }
+
+  .industry-card:hover .site-btn--line .site-btn__label,
+  .industry-card:focus-within .site-btn--line .site-btn__label {
+    padding-left: var(--btn-slot, calc(0.9rem + 0.5rem));
+    padding-right: 0;
   }
 
   .industry-card .site-btn--line:hover,
@@ -296,6 +327,23 @@ Mobile: below 1180px
   .industry-card .site-btn--line:focus-visible .site-btn__label {
     padding-left: 0;
     padding-right: var(--btn-slot, calc(0.9rem + 0.5rem));
+  }
+
+  .industries-list.is-scrolling .industry-card:hover .industry-card__media img {
+    transform: scale(1);
+  }
+
+  .industries-list.is-scrolling .industry-card:hover .industry-card__details {
+    grid-template-rows: 0fr;
+  }
+
+  .industries-list.is-scrolling .industry-card:hover .industry-card__details-inner {
+    transform: translateY(1.25rem);
+    margin-top: 0;
+  }
+
+  .industries-list.is-scrolling .industry-card:hover .industry-card__caption {
+    background: var(--color-card);
   }
 }
 

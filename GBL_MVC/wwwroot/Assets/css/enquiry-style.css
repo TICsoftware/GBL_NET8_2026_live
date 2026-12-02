@@ -17,8 +17,8 @@ ENQUIRY — underline form
   max-width: 60vw;
   margin-inline: auto;
   margin-bottom: 1.25rem;
-  /* padding: clamp(2rem, 4vw, 3rem); */
-  background: var(--enquiry-bg);
+  padding: clamp(2rem, 4vw, 3rem);
+  background: var(--color-card);
 }
 
 .enquiry-form::after {

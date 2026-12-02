@@ -67,7 +67,7 @@
   position: relative;
   z-index: 2;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4.75 / 3;
 }
 
 .whyJoin-card__media .parallax-img {
@@ -635,7 +635,6 @@
   position: relative;
   aspect-ratio: 3 / 3.75;
   background: #000;
-  border-radius: 0.7rem;
   overflow: hidden;
   color: #fff;
   transform: scale(1);

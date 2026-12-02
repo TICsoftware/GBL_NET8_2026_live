@@ -123,7 +123,7 @@
                   }
                   <h2 id="@item.PageName" class="text-h2 title-animation business-title business-title--chemicals">
                      @Html.Raw(item.Title)</h2>
-                     <div class="business-body business-body--muted">
+                     <div class="business-body ">
                         @Html.Raw(string.IsNullOrWhiteSpace(item.HmpgIntro) ? item.Intro : item.HmpgIntro)
                      </div>
                      <a href="@(string.IsNullOrWhiteSpace(item.Url) ? item.ExternalUrl : item.Url)" target="@item.UrlTarget"

@@ -1914,7 +1914,8 @@ html.is-header-locked.is-header-lock-scroll .site-header{
     inset: 0;
     z-index: -1;
     border-radius: inherit;
-    background: var(--header-accent);
+    /* Subtle hover: soft green tint instead of the solid theme colour */
+    background: rgba(103, 129, 90, 0.12);
     pointer-events: none;
     clip-path: circle(0px at var(--hx, 50%) var(--hy, 50%));
     transition: clip-path .65s cubic-bezier(.22,1,.36,1);
@@ -1933,16 +1934,16 @@ html.is-header-locked.is-header-lock-scroll .site-header{
   .mega-menu--list .mega-l2 li:last-child .mega-l2__item:hover,
   .mega-menu--list .mega-l2 li:last-child .mega-l2__item.is-active,
   .mega-menu--list .mega-l3-item > .mega-l3:hover{
-    border-color: var(--header-accent);
-    color: #fff;
+    border-color: transparent;
+    color: var(--header-ink);
     font-weight: 400;
   }
 
   .mega-menu--list .mega-l2__item:hover::after,
   .mega-menu--list .mega-l2__item.is-active::after,
   .mega-menu--list .mega-l3-item > .mega-l3:hover::after{
-    border-color: #fff;
-    background: #fff var(--mega-arrow-accent) center / 12px no-repeat;
+    border-color: var(--header-accent);
+    background: transparent var(--mega-arrow-accent) center / 12px no-repeat;
     color: var(--header-accent);
   }
 
@@ -2517,22 +2518,23 @@ html.is-header-locked.is-header-lock-scroll .site-header{
   }
 
   .site-header__item + .site-header__item{
-    margin-top: 8px;
+    margin-top: 6px;
   }
 
+  /* Slim cards: 44px tall (still a comfortable touch target) */
   .site-header__link{
-    min-height: 54px;
-    padding: 8px 12px 8px 18px;
-    border-radius: 12px;
+    min-height: 44px;
+    padding: 6px 10px 6px 16px;
+    border-radius: 10px;
     background: #fff;
     box-shadow: 0 1px 2px rgba(0,0,0,0.04);
-    font-size:  var(--text-lg, 1.25rem);
+    font-size: 1.0625rem;
   }
 
   /* Replace the +/- with the round SVG arrow; points down when open */
   .site-header__caret{
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
     border: 1px solid var(--header-line);
     border-radius: 50%;
     background: transparent;
@@ -2540,9 +2542,9 @@ html.is-header-locked.is-header-lock-scroll .site-header{
   }
 
   .site-header__caret::before{
-    width: 13px;
-    height: 13px;
-    background: var(--mega-arrow) center / 13px no-repeat;
+    width: 11px;
+    height: 11px;
+    background: var(--mega-arrow) center / 11px no-repeat;
   }
 
   .site-header__caret::after{
@@ -2570,7 +2572,7 @@ html.is-header-locked.is-header-lock-scroll .site-header{
   }
 
   .site-header__utility-list{
-    gap: 8px;
+    gap: 6px;
   }
 
   .site-header__utility-list li{
@@ -2579,23 +2581,23 @@ html.is-header-locked.is-header-lock-scroll .site-header{
 
   .site-header__utility-list a{
     gap: 12px;
-    min-height: 54px;
-    padding: 12px 12px 12px 18px;
-    border-radius: 12px;
+    min-height: 44px;
+    padding: 6px 10px 6px 16px;
+    border-radius: 10px;
     background: #fff;
     box-shadow: 0 1px 2px rgba(0,0,0,0.04);
-     font-size:  var(--text-lg, 1.25rem);
+    font-size: 1.0625rem;
     transition: background-color .25s ease, color .25s ease;
   }
 
   .site-header__utility-list a::after{
     content: "";
     flex-shrink: 0;
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
     border: 1px solid var(--header-line);
     border-radius: 50%;
-    background: var(--mega-arrow) center / 13px no-repeat;
+    background: var(--mega-arrow) center / 11px no-repeat;
     transition: background-color .25s ease, border-color .25s ease;
   }
 
@@ -2608,7 +2610,7 @@ html.is-header-locked.is-header-lock-scroll .site-header{
   .site-header__utility-list a:hover::after,
   .site-header__utility-list a:active::after{
     border-color: #fff;
-    background: #fff var(--mega-arrow-accent) center / 13px no-repeat;
+    background: #fff var(--mega-arrow-accent) center / 11px no-repeat;
   }
 
   /* Sub-menu sits under the card, aligned with it */
@@ -3007,7 +3009,7 @@ html.is-header-locked.is-header-lock-scroll .site-header{
 
 .site-footer-legal li:not(:last-child)::after {
   content: "|";
-  margin: 0 0.7rem;
+  margin: 0 0.35rem;
   opacity: 0.7;
 }
 
@@ -3051,12 +3053,19 @@ html.is-header-locked.is-header-lock-scroll .site-header{
   .site-footer-grid > .site-footer-col:not(.site-footer-company),
   .site-footer-grid .site-footer-nav { display: contents; }
 
+  /* Drop the list-item baseline gap so a chip is only as tall as its link. */
+  .site-footer-nav > li:not(.site-footer-group) {
+    display: flex;
+    align-items: center;
+  }
+
   /* links as chips */
   .site-footer-nav span.site-footer-heading,
   .site-footer-nav a, .site-footer-links-sub{
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    margin: 0;
     font-size: 0.875rem !important;
     line-height: 1.2;
     padding: 0.4rem 0.75rem;
@@ -3085,16 +3094,29 @@ html.is-header-locked.is-header-lock-scroll .site-header{
   .site-footer-subtoggle-btn {
     display: inline-flex;
     align-items: center;
-    padding: 0 0.7rem 0 0.6rem;
+    align-self: stretch;
+    min-height: 0;
+    padding: 0 0.7rem 0 0.55rem;
     border: 1px solid rgba(255, 255, 255, 0.45);
     border-radius: 0 999px 999px 0;
     background: rgba(255, 255, 255, 0.12);
     cursor: pointer;
-    font-size: 0.75rem;
+    font-size: 0;
     line-height: 1;
   }
-  .site-footer-subtoggle-btn::after { content: "\25BE"; }
-  .site-footer-subtoggle:checked + .site-footer-subtoggle-btn::after { content: "\25B4"; }
+  .site-footer-subtoggle-btn::after {
+    content: "";
+    width: 0.35rem;
+    height: 0.35rem;
+    border-right: 1.5px solid #fff;
+    border-bottom: 1.5px solid #fff;
+    transform: rotate(45deg) translateY(-1px);
+    flex: 0 0 auto;
+  }
+  .site-footer-subtoggle:checked + .site-footer-subtoggle-btn::after {
+    content: "";
+    transform: rotate(-135deg) translateY(-1px);
+  }
   .site-footer-subtoggle:focus-visible + .site-footer-subtoggle-btn { outline: 2px solid #fff; outline-offset: 2px; }
   /* Sub-links: always their own (zero-height when closed) row, so opening only
      slides content down and never re-flows the chips around Business.

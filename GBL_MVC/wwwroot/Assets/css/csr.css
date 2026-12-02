@@ -81,7 +81,7 @@ CSR PAGE
   overflow: visible;
   min-height: 25.8rem;
   padding: 1.75rem 1.5rem;
-  background: var(--color-gray);
+  background: var(--color-card);
 }
 .csr-approach-card::after {
   content: "";
@@ -224,8 +224,7 @@ CSR PAGE
   isolation: isolate;
   height: 100%;
   overflow: visible;
-  background: var(--color-gray);
-  --card-fill: var(--color-secondary, #67815a);
+  background: var(--color-card);
 }
 .csr-focus-card::after {
   content: "";

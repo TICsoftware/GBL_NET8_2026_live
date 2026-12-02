@@ -79,9 +79,14 @@
         }
         const empty = list.querySelector(".js-industry-empty");
         if (empty) empty.remove();
+        const beforeCount = list.querySelectorAll(".industry-card").length;
         list.insertAdjacentHTML("beforeend", items.map(buildCard).join(""));
+        const incoming = Array.from(list.querySelectorAll(".industry-card")).slice(beforeCount);
         toggleLoadMore(res.total || 0, page);
         list.setAttribute("data-page", String(page));
+        if (typeof window.animateIndustryLoadedCards === "function") {
+          window.animateIndustryLoadedCards(incoming);
+        }
       })
       .catch(function () {
         page -= 1;

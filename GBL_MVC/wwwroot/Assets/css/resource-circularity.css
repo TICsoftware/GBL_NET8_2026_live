@@ -756,7 +756,7 @@
   /* min-height: 26rem; */
   margin: 0;
   overflow: hidden;
-  aspect-ratio: 4/3;
+  aspect-ratio: 4.75 / 3;
 }
 .rc-panel__media .parallax-img {
   position: absolute;
