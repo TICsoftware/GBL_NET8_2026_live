@@ -12,9 +12,47 @@
       .OrderBy(x => x.Sequence)
       .ToList();
 
+  // Media and Careers are top (utility) menus in the CMS, but they are shown in the
+  // primary navigation, after the CMS primary items, with the same mega-menu dropdown.
+  static bool IsPromotedToPrimary(string? name)
+  {
+    var n = (name ?? "").Trim().ToLowerInvariant();
+    return n.Contains("media") || n.Contains("career");
+  }
+
+  var promotedMenus = topMenus.Where(x => IsPromotedToPrimary(x.MenuName)).ToList();
+  topMenus = topMenus.Where(x => !IsPromotedToPrimary(x.MenuName)).ToList();
+
+  // Add the fallback sub-links (see UtilityFallbackLinks) as child menus when the CMS lacks them.
+  var syntheticMenuId = -1;
+  foreach (var promoted in promotedMenus)
+  {
+    var existingUrls = new HashSet<string>(
+        menus.Where(x => x.ParentMenuId == promoted.MenuId)
+             .Select(x => (x.Url ?? "").Trim().TrimEnd('/').ToLowerInvariant()));
+    var nextSequence = menus.Where(x => x.ParentMenuId == promoted.MenuId)
+                            .Select(x => x.Sequence).DefaultIfEmpty(0).Max();
+
+    foreach (var extra in UtilityFallbackLinks(promoted.MenuName))
+    {
+      if (!existingUrls.Add(extra.Url.Trim().TrimEnd('/').ToLowerInvariant())) continue;
+      menus.Add(new MenuHeader
+      {
+        MenuId = syntheticMenuId--,
+        ParentMenuId = promoted.MenuId,
+        MenuCategory = promoted.MenuCategory,
+        MenuName = extra.Name,
+        Url = extra.Url,
+        Target = "_self",
+        Sequence = ++nextSequence
+      });
+    }
+  }
+
   var parentMenus = menus
       .Where(x => x.ParentMenuId == null && x.MenuCategory == 3)
       .OrderBy(x => x.Sequence)
+      .Concat(promotedMenus)
       .ToList();
 
   var isHomePage =
@@ -111,6 +149,15 @@
         <div class="site-header__utility">
 
           <ul class="site-header__utility-list">
+
+            @* "Current Account" link before Contact Us (skipped if the CMS already has this top menu).
+               TODO: replace "#" with the Current Account page URL. *@
+            @if (!topMenus.Any(m => (m.MenuName ?? "").Contains("current account", StringComparison.OrdinalIgnoreCase)))
+            {
+              <li>
+                <a href="#" target="_self">Current Account</a>
+              </li>
+            }
 
             @foreach (var menu in topMenus)
             {
@@ -231,7 +278,7 @@
                     parent.MenuType?.Trim(),
                     "MegaMenu",
                     StringComparison.OrdinalIgnoreCase
-                );
+                ) || (promotedMenus.Contains(parent) && children.Any());
 
               <li class="site-header__item" data-nav-item>
 
@@ -266,9 +313,16 @@
 
                         @* "Overview" = link to the top menu item's own page ("#" until that page has a URL
                            in the CMS). Skipped if the CMS already has a 2nd-level "Overview" item. *@
-                        @if (!children.Any(c => string.Equals(c.MenuName?.Trim(), "Overview", StringComparison.OrdinalIgnoreCase)))
-                        {
+                        @{
                             var overviewUrl = string.IsNullOrWhiteSpace(parent.Url) ? "#" : parent.Url.Trim();
+                            var overviewKey = overviewUrl.TrimEnd('/').ToLowerInvariant();
+                            // Skip "Overview" when it would duplicate a child link (e.g. Media → Press Releases).
+                            var overviewDuplicatesChild = children.Any(c =>
+                                (c.Url ?? "").Trim().TrimEnd('/').ToLowerInvariant() == overviewKey);
+                        }
+                        @if (!overviewDuplicatesChild
+                             && !children.Any(c => string.Equals(c.MenuName?.Trim(), "Overview", StringComparison.OrdinalIgnoreCase)))
+                        {
                             <li>
                                 <a href="@overviewUrl"
                                    class="mega-l2__item mega-l2__item--overview"
@@ -409,11 +463,40 @@
                         {
                             featureImage = Url.Content("~/Assets/images/banners/business-banner.webp");
                         }
+
+                        var featureTitle = parent.FeatureTitle;
+                        var featureDescription = parent.FeatureDescription;
+                        var featureButtonText = parent.FeatureButtonText;
+                        var featureButtonUrl = parent.FeatureButtonUrl;
+
+                        // Media / Careers come from the top (utility) menu, which has no feature card
+                        // fields in the CMS: fall back to a card matching the other mega menus.
+                        // Any value filled in the CMS still wins.
+                        if (promotedMenus.Contains(parent))
+                        {
+                            var isMedia = (parent.MenuName ?? "").Contains("media", StringComparison.OrdinalIgnoreCase);
+                            if (string.IsNullOrWhiteSpace(featureImage))
+                            {
+                                featureImage = Url.Content(isMedia
+                                    ? "~/Assets/images/banners/news_media_coverage-desktop.webp"
+                                    : "~/Assets/images/banners/careers-banner-desktop.webp");
+                            }
+                            if (string.IsNullOrWhiteSpace(featureTitle)) featureTitle = parent.MenuName;
+                            if (string.IsNullOrWhiteSpace(featureDescription))
+                            {
+                                featureDescription = "Our philosophy, Creating a Beautiful World, demands more";
+                            }
+                            if (string.IsNullOrWhiteSpace(featureButtonText) && !string.IsNullOrWhiteSpace(parent.Url))
+                            {
+                                featureButtonText = "Read more";
+                                featureButtonUrl ??= parent.Url;
+                            }
+                        }
                       }
                       @if (!string.IsNullOrWhiteSpace(featureImage)
-                          || !string.IsNullOrWhiteSpace(parent.FeatureTitle)
-                          || !string.IsNullOrWhiteSpace(parent.FeatureDescription)
-                          || !string.IsNullOrWhiteSpace(parent.FeatureButtonText))
+                          || !string.IsNullOrWhiteSpace(featureTitle)
+                          || !string.IsNullOrWhiteSpace(featureDescription)
+                          || !string.IsNullOrWhiteSpace(featureButtonText))
                       {
                         <div class="mega-menu__col mega-menu__col--feature">
 
@@ -423,32 +506,32 @@
                             {
                               <div class="mega-featured__media">
 
-                                <img src="@featureImage" alt="@(parent.FeatureTitle ?? parent.MenuName ?? "")">
+                                <img src="@featureImage" alt="@(featureTitle ?? parent.MenuName ?? "")">
 
                               </div>
                             }
 
-                            @if (!string.IsNullOrWhiteSpace(parent.FeatureTitle))
+                            @if (!string.IsNullOrWhiteSpace(featureTitle))
                             {
                               <h3 class="mega-featured__title">
-                                @parent.FeatureTitle
+                                @featureTitle
                               </h3>
                             }
 
-                            @if (!string.IsNullOrWhiteSpace(parent.FeatureDescription))
+                            @if (!string.IsNullOrWhiteSpace(featureDescription))
                             {
                               <div class="mega-featured__copy">
-                                @Html.Raw(parent.FeatureDescription.CleanParagraphTags())
+                                @Html.Raw(featureDescription.CleanParagraphTags())
                               </div>
                             }
 
-                            @if (!string.IsNullOrWhiteSpace(parent.FeatureButtonText))
+                            @if (!string.IsNullOrWhiteSpace(featureButtonText))
                             {
-                              <a href="@(parent.FeatureButtonUrl ?? parent.Url ?? "#")" class="site-btn site-btn--line mega-featured__cta"
+                              <a href="@(featureButtonUrl ?? parent.Url ?? "#")" class="site-btn site-btn--line mega-featured__cta"
                                  target="@(parent.FeatureButtonTarget ?? "_self")"
                                  rel="@(parent.FeatureButtonTarget == "_blank" ? "noopener noreferrer" : null)">
 
-                                <span class="site-btn__label">@parent.FeatureButtonText</span>
+                                <span class="site-btn__label">@featureButtonText</span>
                                 <span class="site-btn__arrow" aria-hidden="true">
                                   <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                                 </span>
