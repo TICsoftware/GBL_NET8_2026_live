@@ -57,18 +57,7 @@
   padding-block: clamp(2.5rem, 3.25vw, 3.875rem) clamp(2.5rem, 4.45vw, 5.3125rem);
   background: var(--color-gray);
 }
-.about-intro__copy {
-  max-width: 1101px;
-  margin-inline: auto;
-}
-.about-intro__copy p {
-  margin: 0 0 1.25rem;
-  font-size: var(--text-p);
-  color: var(--color-primary);
-}
-.about-intro__copy p:last-child {
-  margin-bottom: 0;
-}
+
 .about-intro__copy .about-intro__lead {
   margin-bottom: 1.25rem;
   font-size: var(--text-intro);

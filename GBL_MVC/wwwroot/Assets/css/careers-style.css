@@ -87,6 +87,7 @@
   position: relative;
   padding: 1.25rem 1.25rem 5.25rem;
   overflow: hidden;
+  background: var(--color-card);
 }
 
 .whyJoin-card__body h3 {
@@ -118,10 +119,10 @@
 
 .whyJoin-card .site-btn.site-btn--outline:hover,
 .whyJoin-card .site-btn.site-btn--outline:focus-visible {
-  color: var(--color-secondary, #67815a);
+  color: var(--color-white, #fff);
   border-color: #fff;
-  background-color: #fff;
-  --btn-fill: #fff;
+  background-color: var(--color-secondary, #67815a);;
+  --btn-fill: var(--color-card);
   --btn-white: var(--color-secondary, #67815a);
 }
 
@@ -471,7 +472,7 @@
 
 /* Our People-Centric Culture — text panel + edge-to-edge portrait mosaic */
 .peopleCulture {
-  background: linear-gradient(180deg, #e4ecfb 0%, #eaf0fb 42%, #f4f1f7 100%);
+  background: var(--color-card);
   overflow: hidden;
 }
 

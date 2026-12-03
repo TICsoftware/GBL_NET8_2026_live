@@ -80,7 +80,7 @@
     {
         <section class="social-belief left-right-section left-right-white section-spacing">
             <div class="container">
-                <div class="social-split lr-row lr-panel bg-gray">
+                <div class="social-split lr-row  ">
                 @if (!string.IsNullOrWhiteSpace(philosophyImage))
                 {
                     <figure class="social-split__media lr-media parallax-wrap" data-parallax="off">
@@ -89,7 +89,7 @@
                 }
                 @if (hasPhilosophyCopy)
                 {
-                    <div class="social-split__copy lr-copy">
+                    <div class="social-split__copy lr-copy lr-panel">
                         @if (HasText(philosophyMain.Intro))
                         {
                             @Html.Raw(philosophyMain.Intro)
@@ -141,10 +141,10 @@
     {
         <section class="social-difference left-right-section left-right-gray section-spacing">
             <div class="container">
-                <div class="social-split social-split--copy-first lr-row lr-row--reverse lr-panel bg-white">
+                <div class="social-split social-split--copy-first lr-row lr-row--reverse">
                 @if (hasDifferenceCopy)
                 {
-                    <div class="social-split__copy lr-copy">
+                    <div class="social-split__copy lr-copy  lr-panel">
                         @if (HasText(differenceMain.Title))
                         {
                             <h2 class="text-h2">@Html.Raw(differenceMain.Title.CleanParagraphTags())</h2>

@@ -196,66 +196,54 @@
 
   .hero-nav {
     position: absolute;
-    top: 0;
-    left: 0;
+    top: 50%;
     z-index: 6;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 4.75rem;
-    height: 4.75rem;
+    width: 5.5rem;
+    height: 5.5rem;
     margin: 0;
     padding: 0;
-    border: 3px solid #fff;
+    border: 0;
     border-radius: 50%;
-    background: rgba(20, 22, 26, 0.22);
-    box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.45),
-      0 6px 22px rgba(0, 0, 0, 0.32);
-    color: #fff;
+    background: #fff;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    color: #1c1b18;
     cursor: pointer;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-    transition: opacity 0.28s ease, visibility 0.28s ease, background-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(-50%);
+    transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
   }
 
-  .hero-nav span {
-    display: block;
-    font-size: 2.65rem;
-    font-weight: 300;
-    line-height: 1;
-    transform: translateY(-0.08em);
+  .hero-nav:hover,
+  .hero-nav:focus-visible {
+    background: var(--color-secondary, #67815a);
+    color: #fff;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
   }
 
   .hero-nav svg {
     display: block;
-    width: 2rem;
-    height: 2rem;
+    width: 2.35rem;
+    height: 2.35rem;
   }
 
-  .hero-nav--prev,
+  .hero-nav--prev {
+    left: clamp(1.25rem, 2.5vw, 2.75rem);
+    right: auto;
+  }
+
   .hero-nav--next {
-  right: auto;
+    left: auto;
+    right: clamp(1.25rem, 2.5vw, 2.75rem);
   }
 
-  .heroBanner.is-hover-left .hero-nav--prev,
-  .heroBanner.is-hover-right .hero-nav--next {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  }
-
-  .hero-nav:hover {
-    background: rgba(20, 22, 26, 0.22);
-    color: #fff;
-    border-color: #fff;
-  }
-  
   .hero-thumbs-wrap {
   --thumb-w: 12vw;
-  --thumb-h: 10vw;
+  --thumb-h: 8vw;
   --thumb-gap: 8px;
   position: absolute;
   right: 0;

@@ -63,11 +63,8 @@ LEARNING & DEVELOPMENT PAGE
   padding: clamp(1.25rem, 2vw, 2.25rem);
   background: var(--color-card);
 }
-.ld-card h3 {
-  margin: 0 0 0.75rem;
-}
+
 .ld-card p {
-  margin: 0;
   color: var(--color-gray-dark);
 }
 
