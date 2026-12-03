@@ -1,14 +1,10 @@
 @{
-    var isHomePage =
-        ViewContext.RouteData.Values["controller"]?.ToString() == "Home" &&
-        ViewContext.RouteData.Values["action"]?.ToString() == "Index";
-
     var featuredCopy = "Our philosophy, Creating a Beautiful World, demands more than intent. It requires rethinking how we grow, produce and share value.";
 }
 
-<header class="site-header @(isHomePage ? "site-header--home is-dark" : "site-header--inner is-dark")"
+<header class="site-header site-header--inner is-dark"
         id="header"
-        data-theme="@(isHomePage ? "home" : "inner")">
+        data-theme="inner">
   <div class="site-header__backdrop" data-header-backdrop></div>
 
   <div class="site-header__bar">

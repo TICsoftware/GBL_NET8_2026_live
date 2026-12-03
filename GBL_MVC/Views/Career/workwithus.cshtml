@@ -76,6 +76,10 @@ else if (!string.IsNullOrWhiteSpace(Model?.Content?.Content))
 
 <section class="enquiry-section section-spacing">
    <div class="container">
+      <div class="career-query__layout">
+         <div class="career-query__media">
+            <img src="@Url.Content("~/Assets/images/careers/culturecare.webp")" alt="Colleagues collaborating in a meeting" loading="lazy" decoding="async" />
+         </div>
       <form id="workWithUsForm"
             class="enquiry-form career-form"
             method="post"
@@ -158,6 +162,7 @@ else if (!string.IsNullOrWhiteSpace(Model?.Content?.Content))
          </button>
          <div id="workWithUsMessage" class="mt-4 text-center"></div>
       </form>
+      </div>
    </div>
 </section>
 
