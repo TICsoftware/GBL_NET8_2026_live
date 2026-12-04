@@ -143,8 +143,8 @@ document.addEventListener("DOMContentLoaded", function () {
         trigger: grid,
         scroller: stScroller,
         start: "top 90%",
-        end: "top 68%",
-        scrub: 0.4,
+        end: "top 52.6%",
+        scrub: 0.715,
         invalidateOnRefresh: true
       }
     });

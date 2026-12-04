@@ -27,11 +27,11 @@
     yIframe: 72,
     duration: 0.85,
     stagger: 0.1,
-    scrub: 0.65,
+    scrub: 0.715,
     listStart: 'top 90%',
-    listEnd: 'top 56%',
+    listEnd: 'top 52.6%',
     soloStart: 'top 92%',
-    soloEnd: 'top 78%',
+    soloEnd: 'top 76.6%',
   };
 
   function isStoryCard(el) {
@@ -54,9 +54,9 @@
   var PDF_RISE = {
     y: 40,
     duration: 0.85,
-    stagger: 0,
+    stagger: 0.1,
     rowDelay: 0.12,
-    scrub: 0.4,
+    scrub: 0.65,
     start: 'top 100%',
     end: 'top 88%',
   };
@@ -607,6 +607,10 @@
 
     /** Grouped lists: one scrubbed timeline, stagger between cards in the row. */
     document.querySelectorAll('.card-list-items').forEach(function (list, listIndex) {
+      /* Awards and certifications already reveal themselves, and their
+         tracks scroll sideways. A vertical rise clips those cards on mobile. */
+      if (list.classList.contains('awards-track') || list.classList.contains('certs-grid')) return;
+
       const cards = listCards(list);
       if (!cards.length) return;
 

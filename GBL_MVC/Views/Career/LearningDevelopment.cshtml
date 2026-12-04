@@ -296,6 +296,33 @@ else
     </div>
 </section>
 
+@section Scripts {
+    <script>
+        (function () {
+            var body = document.querySelector(".ld-growth__body");
+            if (!body) return;
+            var media = body.querySelector(".ld-media");
+            var cards = body.querySelector(".ld-growth__cards");
+            if (!media || !cards) return;
+
+            var stackedQuery = window.matchMedia("(max-width: 991px)");
+
+            function syncGrowthHeight() {
+                if (!stackedQuery.matches) {
+                    media.style.height = "";
+                    return;
+                }
+                media.style.height = cards.offsetHeight + "px";
+            }
+
+            syncGrowthHeight();
+            window.addEventListener("resize", syncGrowthHeight);
+            stackedQuery.addEventListener("change", syncGrowthHeight);
+            if (window.ResizeObserver) new ResizeObserver(syncGrowthHeight).observe(cards);
+        })();
+    </script>
+}
+
 @functions {
     private static string FirstText(params string?[] values)
     {

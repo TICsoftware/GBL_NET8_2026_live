@@ -1,0 +1,10 @@
+/* Stick .lr-media while .lr-copy scrolls.
+   lr-media-sticky.js adds .ld-split--media-sticky only when the copy
+   is more than 20% taller than the image. */
+@media (min-width: 992px) {
+  .ld-split--media-sticky > .lr-media {
+    position: sticky;
+    top: calc(var(--header-h, 88px) + 1.5rem);
+    align-self: start;
+  }
+}

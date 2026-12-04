@@ -66,7 +66,7 @@
 
 /* ---------- Intro ---------- */
 
-.business-section--gray .business-split{ background: var(--color-white); }
+.business-section--gray .business-split{ background: transparent; }
 
 
 /* ---------- Split rows ---------- */
@@ -75,7 +75,6 @@
   display: grid;
   grid-template-columns: minmax(0, 700fr) minmax(0, 730fr);
   align-items: start;
-  background: var(--color-gray);
 }
 .business-split.reverse {
   grid-template-columns: minmax(0, 730fr) minmax(0, 700fr);

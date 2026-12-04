@@ -54,10 +54,6 @@
       .OrderBy(x => x.Sequence)
       .Concat(promotedMenus)
       .ToList();
-
-  var isHomePage =
-      ViewContext.RouteData.Values["controller"]?.ToString() == "Home" &&
-      ViewContext.RouteData.Values["action"]?.ToString() == "Index";
 }
 
 @functions {
@@ -124,8 +120,7 @@
   }
 }
 
-<header class="site-header @(isHomePage ? "site-header--home is-dark" : "site-header--inner is-dark")" id="header"
-        data-theme="@(isHomePage ? "home" : "inner")">
+<header class="site-header site-header--inner is-dark" id="header" data-theme="inner">
 
   <div class="site-header__backdrop" data-header-backdrop></div>
 

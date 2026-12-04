@@ -9,14 +9,14 @@ document.addEventListener("DOMContentLoaded", function () {
     y: 140,
     duration: 0.85,
     stagger: 0.1,
-    scrub: 0.65,
+    scrub: 0.715,
     listStart: "top 90%",
-    listEnd: "top 56%"
+    listEnd: "top 52.6%"
   };
 
   var MOBILE_RISE = {
     y: 96,
-    duration: 1.15,
+    duration: 1.265,
     ease: "power2.out",
     start: "top 92%"
   };

@@ -46,6 +46,7 @@
       <link rel="stylesheet" href="~/Assets/css/learning-development.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Assets/css/industries-filter.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Assets/css/bio-based-chemicals.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Assets/css/lr-media-sticky.css" asp-append-version="true" />
 }
 
 <!-- HERO BANNER -->
@@ -60,9 +61,9 @@
 <section class="bbc-intro section-spacing" aria-label="Introduction">
     <div class="container">
         <div class="bbc-intro__copy page-intro-inner">
-            @if (!string.IsNullOrWhiteSpace(content?.Cont_intro))
+            @if (!string.IsNullOrWhiteSpace(Model.Content.Cont_intro))
             {
-                @Html.Raw(content.Cont_intro)
+                @Html.Raw(Model.Content.Cont_intro)
             }
             @Html.Raw(content?.Content)
         </div>
@@ -297,4 +298,5 @@
    <script src="~/Assets/js/card-animation.js" asp-append-version="true"></script>
    <script src="~/Assets/js/industries-filter.js" asp-append-version="true"></script>
    <script src="~/Assets/js/bio-based-chemicals.js" asp-append-version="true"></script>
+   <script src="~/Assets/js/lr-media-sticky.js" asp-append-version="true"></script>
 }

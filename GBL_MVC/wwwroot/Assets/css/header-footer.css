@@ -2033,7 +2033,7 @@ html.is-header-locked.is-header-lock-scroll .site-header{
 
   /* Inside pages only: clear fixed header. Homepage layout has no .is-inner-page. */
   body.is-inner-page #main-content{
-    padding-top: var(--header-bar-h, 72px);
+    padding-top: var(--header-bar-h, 72px); overflow-x: hidden;
   }
 
   .site-header__inner{
@@ -2060,6 +2060,35 @@ html.is-header-locked.is-header-lock-scroll .site-header{
 
   .site-header.is-compact .site-header__logo--somaiya img{
     height: 44px;
+  }
+
+  /* Open menu uses the unscrolled bar so the panel and overlay match */
+  .site-header.is-compact.is-nav-open{
+    --header-bar-h: 72px;
+  }
+
+  .site-header.is-compact.is-nav-open .site-header__nav-wrap{
+    align-self: stretch;
+    height: auto;
+    top: var(--header-bar-h);
+    bottom: 0;
+  }
+
+  .site-header.is-compact.is-nav-open .site-header__nav{
+    padding-top: 1.25rem;
+  }
+
+  .site-header.is-compact.is-nav-open .site-header__logo{
+    overflow: visible;
+    height: auto;
+  }
+
+  .site-header.is-compact.is-nav-open .site-header__logo--gbl img{
+    height: 103px;
+  }
+
+  .site-header.is-compact.is-nav-open .site-header__logo--somaiya img{
+    height: 64px;
   }
 
   .site-header__tools{
@@ -2518,7 +2547,7 @@ html.is-header-locked.is-header-lock-scroll .site-header{
   }
 
   .site-header__item + .site-header__item{
-    margin-top: 6px;
+    margin-top: 10px;
   }
 
   /* Slim cards: 44px tall (still a comfortable touch target) */
@@ -2528,7 +2557,7 @@ html.is-header-locked.is-header-lock-scroll .site-header{
     border-radius: 10px;
     background: #fff;
     box-shadow: 0 1px 2px rgba(0,0,0,0.04);
-    font-size: 1.0625rem;
+    font-size: 20px;
   }
 
   /* Replace the +/- with the round SVG arrow; points down when open */
@@ -2586,7 +2615,7 @@ html.is-header-locked.is-header-lock-scroll .site-header{
     border-radius: 10px;
     background: #fff;
     box-shadow: 0 1px 2px rgba(0,0,0,0.04);
-    font-size: 1.0625rem;
+    font-size: 20px;
     transition: background-color .25s ease, color .25s ease;
   }
 
@@ -2632,7 +2661,7 @@ html.is-header-locked.is-header-lock-scroll .site-header{
   .mega-l2 li:last-child .mega-l2__item{
     min-height: 42px;
     padding: 8px 10px 8px 14px;
-    font-size: 0.95rem;
+    font-size: 16px;
   }
 
   .mega-l2__item::after{
@@ -2765,6 +2794,18 @@ html.is-header-locked.is-header-lock-scroll .site-header{
 
   .site-header.is-compact .site-header__logo--somaiya img{
     height: 40px;
+  }
+
+  .site-header.is-compact.is-nav-open{
+    --header-bar-h: 64px;
+  }
+
+  .site-header.is-compact.is-nav-open .site-header__logo--gbl img{
+    height: 89px;
+  }
+
+  .site-header.is-compact.is-nav-open .site-header__logo--somaiya img{
+    height: 54px;
   }
 
   .site-header__toggle{
@@ -3022,6 +3063,10 @@ html.is-header-locked.is-header-lock-scroll .site-header{
 }
 
 @media all and (max-width: 767px) {
+  .site-footer p, .site-footer-contact li a {
+    font-size: 14px;
+  }
+
   .site-footer {
     padding: 2.5rem 0 1rem;
   }

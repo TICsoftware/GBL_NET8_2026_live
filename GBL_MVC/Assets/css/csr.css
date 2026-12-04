@@ -36,7 +36,7 @@ CSR PAGE
 
 /* Our CSR Philosophy */
 .csr-philosophy .page-intro-mantra {
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
 }
 .csr-philosophy .page-intro-mantra__sanskrit {
   font-weight: 600;
@@ -78,7 +78,6 @@ CSR PAGE
   position: relative;
   isolation: isolate;
   overflow: visible;
-  min-height: 25.8rem;
   padding: 1.75rem 1.5rem;
   background: var(--color-gray);
 }

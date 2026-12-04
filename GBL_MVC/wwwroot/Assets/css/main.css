@@ -97,6 +97,8 @@ p { font-family: var(--font-body); font-size: var(--text-p); margin-bottom: 20px
 /* p:first-child { margin-bottom: 0; } */
 p:last-child { margin-bottom: 0; }
 
+h1 span{ display:block !important;}
+
 
 
 /* -----------------------------------------------

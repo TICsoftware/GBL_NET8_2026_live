@@ -73,7 +73,7 @@
       var itemfirstcomponent = itemcomponent.FirstOrDefault(); 
       if (incr % 2 == 0)
       {
-         business_class = "reverse bg-gray lr-row--reverse";
+         business_class = "reverse  lr-row--reverse";
       }
       else
       {
@@ -90,7 +90,7 @@
       <section class="business-section @businessBg left-right-section @lrTone section-spacing"
                aria-labelledby="@item.PageName">
          <div class="container">
-            <div class="business-split lr-row lr-panel @business_class">
+            <div class="business-split lr-row  @business_class">
                @if (itemcomponent != null && itemcomponent.Count > 0)
                {
                   @if (itemcomponent.Count == 1)
@@ -116,7 +116,7 @@
                      </div>
                   }
                }
-               <div class="business-split__copy lr-copy card-rise">
+               <div class="business-split__copy lr-copy card-rise lr-panel">
                   @if(!string.IsNullOrWhiteSpace(item?.BreadcrumbTitle))
                   {
                      <span class="addon-section-title">@item.BreadcrumbTitle.Trim()</span> 

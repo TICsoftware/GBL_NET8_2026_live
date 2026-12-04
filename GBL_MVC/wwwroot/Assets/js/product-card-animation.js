@@ -11,9 +11,9 @@ document.addEventListener("DOMContentLoaded", function () {
     y: 140,
     duration: 0.85,
     stagger: 0.1,
-    scrub: 0.65,
+    scrub: 0.715,
     listStart: "top 90%",
-    listEnd: "top 56%"
+    listEnd: "top 52.6%"
   };
 
   var grid = document.querySelector(".product-filter-grid");

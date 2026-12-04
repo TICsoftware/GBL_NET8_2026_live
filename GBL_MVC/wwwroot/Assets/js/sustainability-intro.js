@@ -196,70 +196,94 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 document.addEventListener("DOMContentLoaded", function () {
-  var el = document.querySelector(".turningCommitment-cards-outer, .carbonCircularity-cards");
-  if (!el) return;
-
+  var grids = Array.prototype.slice.call(
+    document.querySelectorAll(".turningCommitment-cards-outer, .carbonCircularity-cards")
+  );
+  if (!grids.length) return;
   if (typeof Swiper === "undefined") return;
 
-  var swiper = null;
-  var riseTl = null;
+  var path = (location.pathname || "").replace(/\/+$/, "").toLowerCase();
+  var isCsrInside = /^\/csr\/.+/.test(path);
+  /* CSR inside pages match Our Focus Areas. Other pages keep their own timing. */
+  var CARD_RISE = isCsrInside
+    ? {
+        y: 140,
+        duration: 0.85,
+        stagger: 0.1,
+        scrub: 0.715,
+        listStart: "top 90%",
+        listEnd: "top 52.6%"
+      }
+    : {
+        y: 140,
+        duration: 0.85,
+        stagger: 0.1,
+        scrub: 0.4,
+        listStart: "top 90%",
+        listEnd: "top 68%"
+      };
+
+  var swipers = [];
+  var riseTls = [];
   var sliderOn = null;
   var MOBILE_MAX = 767;
-  var CARD_RISE = {
-    y: 140,
-    duration: 0.85,
-    stagger: 0.1,
-    scrub: 0.4,
-    listStart: "top 90%",
-    listEnd: "top 68%"
-  };
 
-  function commitmentCards() {
-    return el.querySelectorAll(".turningCommitment-card, .carbonCircularity-card");
+  function cardsIn(grid) {
+    return grid.querySelectorAll(".turningCommitment-card, .carbonCircularity-card");
+  }
+
+  function killRises() {
+    riseTls.forEach(function (tl) {
+      if (tl.scrollTrigger) tl.scrollTrigger.kill();
+      tl.kill();
+    });
+    riseTls = [];
   }
 
   function playCardRise() {
-    var cards = commitmentCards();
-    if (!cards.length || typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+    if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     gsap.registerPlugin(ScrollTrigger);
-    if (riseTl) {
-      if (riseTl.scrollTrigger) riseTl.scrollTrigger.kill();
-      riseTl.kill();
-      riseTl = null;
-    }
-    gsap.set(cards, { clearProps: "transform,opacity,visibility" });
+    killRises();
 
     var stScroller = window.matchMedia("(max-width: 992px)").matches
       ? window
       : document.documentElement;
 
-    riseTl = gsap.timeline({
-      defaults: { force3D: true, ease: "power2.out" },
-      scrollTrigger: {
-        id: "turning-commitment-card-rise",
-        trigger: el,
-        scroller: stScroller,
-        start: CARD_RISE.listStart,
-        end: CARD_RISE.listEnd,
-        scrub: CARD_RISE.scrub,
-        invalidateOnRefresh: true
-      }
-    });
+    grids.forEach(function (grid, index) {
+      var cards = cardsIn(grid);
+      if (!cards.length) return;
+      gsap.set(cards, { clearProps: "transform,opacity,visibility" });
 
-    cards.forEach(function (card, i) {
-      riseTl.fromTo(
-        card,
-        { autoAlpha: 0, y: CARD_RISE.y },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: CARD_RISE.duration,
-          immediateRender: true
-        },
-        i * CARD_RISE.stagger
-      );
+      /* Each group rises only once its own top enters the viewport. */
+      var tl = gsap.timeline({
+        defaults: { force3D: true, ease: "power2.out" },
+        scrollTrigger: {
+          id: "turning-commitment-card-rise-" + index,
+          trigger: grid,
+          scroller: stScroller,
+          start: CARD_RISE.listStart,
+          end: CARD_RISE.listEnd,
+          scrub: CARD_RISE.scrub,
+          invalidateOnRefresh: true
+        }
+      });
+
+      Array.prototype.forEach.call(cards, function (card, i) {
+        tl.fromTo(
+          card,
+          { autoAlpha: 0, y: CARD_RISE.y },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: CARD_RISE.duration,
+            immediateRender: true
+          },
+          i * CARD_RISE.stagger
+        );
+      });
+      riseTls.push(tl);
     });
   }
 
@@ -267,36 +291,39 @@ document.addEventListener("DOMContentLoaded", function () {
     return window.innerWidth <= MOBILE_MAX;
   }
 
-  function enableSlider() {
-    if (swiper) return;
-    var section = el.closest("section") || el.parentElement;
-    swiper = new Swiper(el, {
-      slidesPerView: 1,
-      spaceBetween: 16,
-      watchOverflow: true,
-      pagination: {
-        el: section.querySelector(".turningCommitment-pagination, .carbonCircularity-pagination"),
-        clickable: true,
-      },
-      navigation: {
-        nextEl: section.querySelector(".turningCommitment-nav--next, .carbonCircularity-nav--next"),
-        prevEl: section.querySelector(".turningCommitment-nav--prev, .carbonCircularity-nav--prev"),
-      },
+  function enableSliders() {
+    grids.forEach(function (grid, index) {
+      if (swipers[index]) return;
+      var section = grid.closest("section") || grid.parentElement;
+      swipers[index] = new Swiper(grid, {
+        slidesPerView: 1,
+        spaceBetween: 16,
+        watchOverflow: true,
+        pagination: {
+          el: section.querySelector(".turningCommitment-pagination, .carbonCircularity-pagination"),
+          clickable: true,
+        },
+        navigation: {
+          nextEl: section.querySelector(".turningCommitment-nav--next, .carbonCircularity-nav--next"),
+          prevEl: section.querySelector(".turningCommitment-nav--prev, .carbonCircularity-nav--prev"),
+        },
+      });
     });
   }
 
-  function disableSlider() {
-    if (!swiper) return;
-    swiper.destroy(true, true);
-    swiper = null;
+  function disableSliders() {
+    swipers.forEach(function (swiper) {
+      if (swiper) swiper.destroy(true, true);
+    });
+    swipers = [];
   }
 
   function syncMode() {
     var mobile = isMobileView();
     if (mobile === sliderOn) return;
     sliderOn = mobile;
-    if (mobile) enableSlider();
-    else disableSlider();
+    if (mobile) enableSliders();
+    else disableSliders();
     playCardRise();
     if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
   }
