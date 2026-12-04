@@ -58,12 +58,12 @@ namespace GBL_MVC.Routes
                     defaults: new { controller = "Career", action = "LearningDevelopment", title = "learning-and-development" }
             );
 
-            // Static design reference (same markup as careers LD; no CMS)
-            app.MapControllerRoute(
-                    name: "learning-development-design",
-                    pattern: "learningDevelopment",
-                    defaults: new { controller = "LearningDevelopment", action = "Index" }
-            );
+            // // Static design reference (same markup as careers LD; no CMS)
+            // app.MapControllerRoute(
+            //         name: "learning-development-design",
+            //         pattern: "learningDevelopment",
+            //         defaults: new { controller = "LearningDevelopment", action = "Index" }
+            // );
 
             app.MapControllerRoute(
                    name: "social",
