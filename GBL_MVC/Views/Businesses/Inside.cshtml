@@ -61,9 +61,9 @@
 <section class="bbc-intro section-spacing" aria-label="Introduction">
     <div class="container">
         <div class="bbc-intro__copy page-intro-inner">
-            @if (!string.IsNullOrWhiteSpace(content?.Cont_intro))
+            @if (!string.IsNullOrWhiteSpace(Model.Content.Cont_intro))
             {
-                @Html.Raw(content.Cont_intro)
+                @Html.Raw(Model.Content.Cont_intro)
             }
             @Html.Raw(content?.Content)
         </div>
