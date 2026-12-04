@@ -31,6 +31,22 @@
                             </svg>
                         </span>
                     </a>
+
+                    
+                }
+        @if (!string.IsNullOrWhiteSpace(component.component_Url2))
+                {
+                    <a href="@component.component_Url2" class="site-btn site-btn--outline-white">
+                        <span class="site-btn__label">@component.component_Url_Text2</span>
+                        <span class="site-btn__arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2"
+                                      stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                    </a>
+
+                    
                 }
 
             </div>
