@@ -28,6 +28,22 @@ namespace GBL_BusinessLogic.DAL
             return GetDataSet("sp_GetContentComponentData", sqlParams);
         }
 
+        /// <summary>
+        /// Dedicated DAL entry for /careers/learning-and-development (LearningDevindex).
+        /// Kept separate so shared GetContentComponentData_DAL callers are untouched.
+        /// </summary>
+        public DataSet GetLearningDevIndexData_DAL(string pagename, int LanguageID, int GeographyID)
+        {
+            SqlParameter[] sqlParams =
+            {
+                new ("@pagename", string.IsNullOrWhiteSpace(pagename) ? null : pagename.Trim()),
+                new ("@LanguageID", LanguageID > 0 ? LanguageID : null),
+                new ("@GeographyID", GeographyID > 0 ? GeographyID : null),
+            };
+
+            return GetDataSet("sp_GetContentComponentData", sqlParams);
+        }
+
         public DataSet Get_Blogs_List_DAL(int contentId, int page, int pageSize)
         {
             SqlParameter[] sqlParams =
