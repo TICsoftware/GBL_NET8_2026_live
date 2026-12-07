@@ -84,6 +84,16 @@ NEWS — tabs, filters, press + media cards
     padding: 0.35rem 1rem;
     border-radius: 1rem;
     line-height: unset;
+
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 2;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    max-width: calc(100% - 2rem);
+    pointer-events: none;
 }
 
 .news-inside-outer .industry-product-card__body {
