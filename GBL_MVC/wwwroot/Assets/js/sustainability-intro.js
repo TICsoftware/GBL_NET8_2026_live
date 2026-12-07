@@ -228,6 +228,21 @@ document.addEventListener("DOMContentLoaded", function () {
   var sliderOn = null;
   var MOBILE_MAX = 767;
 
+  /* Pages that show these cards stacked on mobile instead of as a slider.
+     Add a path here to opt another page out; every other page keeps the slider. */
+  var NO_MOBILE_SLIDER_PATHS = [
+    "/careers/diversity-and-inclusion",
+    "/careers/diversity"
+  ];
+  var noMobileSlider = NO_MOBILE_SLIDER_PATHS.indexOf(path) !== -1;
+  if (noMobileSlider) {
+    grids.forEach(function (grid) {
+      grid.classList.add("is-stacked-mobile");
+      var section = grid.closest("section");
+      if (section) section.classList.add("has-stacked-cards");
+    });
+  }
+
   function cardsIn(grid) {
     return grid.querySelectorAll(".turningCommitment-card, .carbonCircularity-card");
   }
@@ -292,6 +307,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function enableSliders() {
+    if (noMobileSlider) return;
     grids.forEach(function (grid, index) {
       if (swipers[index]) return;
       var section = grid.closest("section") || grid.parentElement;

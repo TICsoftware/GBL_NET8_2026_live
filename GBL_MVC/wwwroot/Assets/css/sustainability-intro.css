@@ -1217,3 +1217,18 @@ height: clamp(25vw, 25vw, 560px);
     margin: 0;
   }
 }
+/* Pages opted out of the mobile card slider (see NO_MOBILE_SLIDER_PATHS in sustainability-intro.js):
+   cards stack one under another and the slider arrows/dots are hidden. */
+@media (max-width: 767px) {
+  .carbonCircularity-cards.is-stacked-mobile .swiper-wrapper,
+  .turningCommitment-cards-outer.is-stacked-mobile .swiper-wrapper {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .has-stacked-cards .carbonCircularity-controls,
+  .has-stacked-cards .turningCommitment-controls {
+    display: none;
+  }
+}
