@@ -119,6 +119,10 @@ Title left | copy + CTA right
     flex: 0 1 38%;
     min-width: 0;
   }
+  .section-nointro__title {
+    flex: 0 1 100%;
+    min-width: 0;
+  }
 
   .section-intro__content {
     flex: 1 1 0;
