@@ -86,7 +86,7 @@ NEWS — tabs, filters, press + media cards
     line-height: unset;
 
     position: absolute;
-    top: 1rem;
+    top: 1rem; 
     right: 1rem;
     z-index: 2;
     flex-wrap: wrap;
