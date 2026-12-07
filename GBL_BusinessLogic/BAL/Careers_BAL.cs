@@ -43,7 +43,7 @@ namespace GBL_BusinessLogic.BAL
                 // Flatten every component sequence so 2+ / 4 blocks can L/R alternate.
                 model.Learning_Development_List = MapAllSequenceComponents(groupedData);
 
-                // New Learning & Development layout (/careers/learning-and-development)
+                // Shared soft-template sequences (social and other reused pages)
                 // 1 Empowering Growth (intro block + cards)
                 // 2 Knowledge Sharing
                 // 3 Expanding Professional Horizons
@@ -55,6 +55,79 @@ namespace GBL_BusinessLogic.BAL
             }
 
             return model;
+        }
+
+        /// <summary>
+        /// Dedicated binding for /careers/learning-and-development only.
+        /// Does not alter GetLearningDevelopment_BAL used by social and other shared routes.
+        /// CMS soft-template sequences on cont_id 537:
+        ///   1  Building Future (parent 93) — intro + cards
+        ///   5  A Culture of Knowledge Sharing (parent 97)
+        ///   7  Expanding Professional Horizons (parent 99)
+        ///   8  Our Learning Philosophy (parent 100)
+        /// </summary>
+        public CareersModel GetLearningDevIndex_BAL(string pagename, int languageId, int geographyId)
+        {
+            var model = new CareersModel();
+            DataSet? ds = null;
+
+            foreach (var name in GetLearningDevIndexPageNames(pagename))
+            {
+                ds = GetLearningDevIndexData_DAL(name, languageId, geographyId);
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                {
+                    model.Content = MapContent(ds.Tables[0].Rows[0]);
+                    if ((model.Content?.ContId ?? 0) > 0)
+                    {
+                        break;
+                    }
+                }
+            }
+
+            if (ds != null && ds.Tables.Count > 1 && ds.Tables[1].Rows.Count > 0)
+            {
+                var groupedData = GetGroupedComponents(ds.Tables[1]);
+                model.Components = groupedData;
+                model.Learning_Development_List = MapAllSequenceComponents(groupedData);
+
+                model.Empowering_Growth_List = MapComponents(groupedData, 1);
+                model.Knowledge_Sharing_List = MapComponents(groupedData, 5);
+                model.Expanding_Horizons_List = MapComponents(groupedData, 7);
+                model.Learning_Philosophy_List = MapComponents(groupedData, 8);
+            }
+
+            return model;
+        }
+
+        private static IEnumerable<string> GetLearningDevIndexPageNames(string? pagename)
+        {
+            var requested = (pagename ?? "").Trim().TrimStart('/');
+            var names = new List<string>();
+
+            void Add(string? value)
+            {
+                var name = (value ?? "").Trim().TrimStart('/');
+                if (string.IsNullOrWhiteSpace(name)) return;
+                if (!names.Exists(x => x.Equals(name, StringComparison.OrdinalIgnoreCase)))
+                {
+                    names.Add(name);
+                }
+            }
+
+            Add(requested);
+            Add("learning-and-development");
+            Add("careers/learning-and-development");
+            Add("learning-development");
+            Add("LearningDevelopment");
+
+            var last = requested.Split('/', StringSplitOptions.RemoveEmptyEntries).LastOrDefault() ?? "";
+            Add(last);
+            if (!string.IsNullOrWhiteSpace(last))
+            {
+                Add("careers/" + last);
+            }
+
+            return names;
         }
 
         private static IEnumerable<string> GetLearningDevelopmentPageNames(string? pagename)

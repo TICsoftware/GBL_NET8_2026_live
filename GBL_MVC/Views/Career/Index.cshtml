@@ -64,6 +64,11 @@
    <section class="relative overflow-hidden section-spacing page-intro-outer bg-gray">
       <div class="container">
          <div class="page-intro-inner intro-lg text-center">
+             @if (!string.IsNullOrWhiteSpace(Model.Content.Cont_intro))
+            {
+                @Html.Raw(Model.Content.Cont_intro)
+            }
+          
             @Html.Raw(Model.Content.Content)
          </div>
       </div>
