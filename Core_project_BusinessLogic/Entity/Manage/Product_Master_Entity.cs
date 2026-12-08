@@ -48,6 +48,18 @@ namespace Core_project_BusinessLogic.Entity
         [RegularExpression(TextBoxPattern, ErrorMessage = TextBoxPatternMessage)]
         public string? Certification_Image_Alt { get; set; }
 
+        [StringLength(2000, ErrorMessage = "Window title cannot exceed 2000 characters.")]
+        [RegularExpression(TextBoxPattern, ErrorMessage = TextBoxPatternMessage)]
+        public string? Window_Title { get; set; }
+
+        [StringLength(2000, ErrorMessage = "Meta keywords cannot exceed 2000 characters.")]
+        [RegularExpression(TextBoxPattern, ErrorMessage = TextBoxPatternMessage)]
+        public string? Meta_Keywords { get; set; }
+
+        [StringLength(2000, ErrorMessage = "Meta description cannot exceed 2000 characters.")]
+        [RegularExpression(TextBoxPattern, ErrorMessage = TextBoxPatternMessage)]
+        public string? Meta_Description { get; set; }
+
         public int? Language_Master_Id { get; set; }
         public string? LanguageName { get; set; }
 

@@ -616,6 +616,9 @@ function resetProductForm() {
     document.getElementById("productBannerImageAlt").value = "";
     document.getElementById("productThumbnailImageAlt").value = "";
     document.getElementById("productCertificationImageAlt").value = "";
+    document.getElementById("productWindowTitle").value = "";
+    document.getElementById("productMetaKeywords").value = "";
+    document.getElementById("productMetaDescription").value = "";
     setImagePreview(document.getElementById("productBannerPreview"), "");
     setImagePreview(document.getElementById("productThumbPreview"), "");
     setImagePreview(document.getElementById("productSdsPreview"), "");
@@ -632,6 +635,9 @@ function resetProductForm() {
     setFieldError(document.getElementById("productBannerImageAlt"), document.getElementById("productBannerImageAltError"), "");
     setFieldError(document.getElementById("productThumbnailImageAlt"), document.getElementById("productThumbnailImageAltError"), "");
     setFieldError(document.getElementById("productCertificationImageAlt"), document.getElementById("productCertificationImageAltError"), "");
+    setFieldError(document.getElementById("productWindowTitle"), document.getElementById("productWindowTitleError"), "");
+    setFieldError(document.getElementById("productMetaKeywords"), document.getElementById("productMetaKeywordsError"), "");
+    setFieldError(document.getElementById("productMetaDescription"), document.getElementById("productMetaDescriptionError"), "");
     setFieldError(document.getElementById("productSeq"), document.getElementById("productSeqError"), "");
     resetListboxPair("availableApplications", "selectedApplications");
     resetListboxPair("availablePackaging", "selectedPackaging");
@@ -665,12 +671,28 @@ function validateProductForm() {
         document.getElementById("productCertificationImageAltError"),
         validateOptionalText(document.getElementById("productCertificationImageAlt")?.value, 500)
     );
+    const windowTitleValid = setFieldError(
+        document.getElementById("productWindowTitle"),
+        document.getElementById("productWindowTitleError"),
+        validateOptionalText(document.getElementById("productWindowTitle")?.value, 2000)
+    );
+    const metaKeywordsValid = setFieldError(
+        document.getElementById("productMetaKeywords"),
+        document.getElementById("productMetaKeywordsError"),
+        validateOptionalText(document.getElementById("productMetaKeywords")?.value, 2000)
+    );
+    const metaDescValid = setFieldError(
+        document.getElementById("productMetaDescription"),
+        document.getElementById("productMetaDescriptionError"),
+        validateOptionalText(document.getElementById("productMetaDescription")?.value, 2000)
+    );
     const seqValid = setFieldError(
         document.getElementById("productSeq"),
         document.getElementById("productSeqError"),
         validateSequence(document.getElementById("productSeq")?.value)
     );
-    return nameValid && pageValid && bannerAltValid && thumbAltValid && certAltValid && seqValid && validateCertificates();
+    return nameValid && pageValid && bannerAltValid && thumbAltValid && certAltValid
+        && windowTitleValid && metaKeywordsValid && metaDescValid && seqValid && validateCertificates();
 }
 
 function buildProductPayload(status) {
@@ -694,6 +716,9 @@ function buildProductPayload(status) {
         Banner_Image_Alt: (document.getElementById("productBannerImageAlt").value || "").trim(),
         Thumbnail_Image_Alt: (document.getElementById("productThumbnailImageAlt").value || "").trim(),
         Certification_Image_Alt: (document.getElementById("productCertificationImageAlt").value || "").trim(),
+        Window_Title: (document.getElementById("productWindowTitle").value || "").trim(),
+        Meta_Keywords: (document.getElementById("productMetaKeywords").value || "").trim(),
+        Meta_Description: (document.getElementById("productMetaDescription").value || "").trim(),
         Intro: document.getElementById("productIntro").value || "",
         Content: document.getElementById("productContent").value || "",
         Technical_Overview: document.getElementById("productTechnicalOverview").value || "",
@@ -731,6 +756,13 @@ async function openProductModal(editId) {
         document.getElementById("productBannerImageAlt").value = pickValue(data, "banner_Image_Alt", "Banner_Image_Alt");
         document.getElementById("productThumbnailImageAlt").value = pickValue(data, "thumbnail_Image_Alt", "Thumbnail_Image_Alt");
         document.getElementById("productCertificationImageAlt").value = pickValue(data, "certification_Image_Alt", "Certification_Image_Alt");
+        document.getElementById("productWindowTitle").value = pickValue(data, "window_Title", "Window_Title");
+        document.getElementById("productMetaKeywords").value = pickValue(data, "meta_Keywords", "Meta_Keywords");
+        document.getElementById("productMetaDescription").value = pickValue(
+            data,
+            "meta_Description",
+            "Meta_Description"
+        );
         setImagePreview(document.getElementById("productBannerPreview"), pickValue(data, "banner_Image_Url", "Banner_Image_Url"));
         setImagePreview(document.getElementById("productThumbPreview"), pickValue(data, "thumbnail_Image_Url", "Thumbnail_Image_Url"));
         setImagePreview(document.getElementById("productCertPreview"), pickValue(data, "certification_Image_Url", "Certification_Image_Url"));
