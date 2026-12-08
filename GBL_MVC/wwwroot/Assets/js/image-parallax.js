@@ -17,6 +17,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (wrap.classList.contains('enlarge-wrapper')) return;
     if (wrap.closest('.ourPhilosophy')) return;
     if (wrap.closest('.storiesofChange')) return;
+    // Former sticky columns: image stays still. Other .parallax-wrap blocks keep moving.
+    if (wrap.dataset.parallax === 'off') return;
 
     const img = wrap.querySelector('.parallax-img');
     if (!img) return;
@@ -25,11 +27,13 @@ document.addEventListener('DOMContentLoaded', function () {
     var stScroller = isMobileView ? window : document.documentElement;
 
     // Balanced travel (covers overflow:hidden + height:130% CSS)
+    // data-parallax-travel sets a gentler travel for images sized with less extra height
+    const travel = parseFloat(wrap.dataset.parallaxTravel) || 12;
     gsap.fromTo(
       img,
-      { yPercent: -12 },
+      { yPercent: -travel },
       {
-        yPercent: 12,
+        yPercent: travel,
         ease: 'none',
         force3D: true,
         scrollTrigger: {

@@ -1,0 +1,77 @@
+ 
+@model GBL_BusinessLogic.Entity.PageViewModel
+@{
+    ViewData["Title"] = "Disclaimer";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var content = Model?.Content;
+}
+
+
+@section head {
+    <title>@(content?.cont_window_title)</title>
+
+    <meta content="@(content?.cont_metatag)" name="keywords" />
+    <meta content="@(content?.cont_metadesc)" name="description" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="" />
+    <meta name="twitter:title" content="@(content?.ContTitle)" />
+    <meta name="twitter:description" content="@(content?.cont_metadesc)" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Godavari Biorefineries" />
+    <meta property="og:title" content="@(content?.ContTitle)" />
+    <meta property="og:description" content="@(content?.cont_metadesc)" />
+    <meta property="og:url" content="@(content?.CanonicalUrl)" />
+    <meta property="og:image" content="@(content?.cont_meta_image)" />
+
+    <meta itemprop="name" content="Godavari Biorefineries" />
+    <meta itemprop="description" content="@(content?.cont_metadesc)" />
+    <meta itemprop="image" content="@(content?.cont_meta_image)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Godavari Biorefineries" />
+    <meta property="og:title" content="@(content?.ContTitle)" />
+    <meta property="og:description" content="@(content?.cont_metadesc)" />
+    <meta property="og:image" content="@(content?.cont_meta_image)" />
+    <meta property="og:url" content="@(content?.CanonicalUrl)" />
+
+    <link rel="canonical" href="@(content?.CanonicalUrl)" />
+}
+
+
+@section Styles {
+   <link rel="stylesheet" href="~/Assets/css/insidepage-style.css" asp-append-version="true" />
+   <link rel="stylesheet" href="~/Assets/css/disclaimer.css" asp-append-version="true" />
+}
+
+<!-- HERO BANNER -->
+@if (Model?.Content != null)
+{
+    @await Html.PartialAsync("~/Views/CommonComponent/_page_banner.cshtml", Model.Content)
+}
+<!-- HERO BANNER END-->
+
+ 
+   <div class="disclaimer-page section-spacing">
+      <div class="container">
+         <div class="disclaimer-page__inner">
+            
+            
+            @if (!string.IsNullOrWhiteSpace(content?.Cont_intro))
+            {       
+               <!--PAGE INTRO OUTER-->   
+               @Html.Raw(content.Cont_intro)         
+               <!--PAGE INTRO OUTER END-->
+            }
+             @if (!string.IsNullOrWhiteSpace(content?.Content))
+            {
+            <div class="disclaimer-terms" id="terms-of-use">
+             @if (!string.IsNullOrWhiteSpace(content?.Content))
+                @Html.Raw(content.Content)   
+            </div>
+            }
+         </div>
+      </div>
+   </div>
+

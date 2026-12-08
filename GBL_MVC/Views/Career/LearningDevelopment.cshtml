@@ -1,113 +1,331 @@
 @using GBL_MVC.Helpers
-@using Microsoft.AspNetCore.Razor.Language
 @model GBL_BusinessLogic.Entity.CareersModel
 @{
-   ViewData["Title"] = Model?.Content?.ContTitle ?? "Learning Development";
-   Layout = "~/Views/Shared/_Layout.cshtml";
-   var content = Model?.Content;
+    ViewData["Title"] = Model?.Content?.ContTitle ?? "Learning & Development";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var content = Model?.Content;
+
+    // Seq 1 — Building Future / Empowering Growth (intro + cards)
+    var growth = Model?.Empowering_Growth_List ?? new List<GBL_BusinessLogic.Entity.ComponentModel>();
+    var growthIntro = growth.FirstOrDefault(x => x.IsBlock == 0) ?? growth.FirstOrDefault(x => x.IsBlock != 1);
+    var growthCards = growth.Where(x => x.IsBlock == 1).OrderBy(x => x.Sequence).ToList();
+    if (growthCards.Count == 0 && growthIntro == null)
+    {
+        growthCards = growth.OrderBy(x => x.Sequence).ToList();
+    }
+    var growthTitle = FirstText(growthIntro?.Title, growthIntro?.DisplayTitle, growthIntro?.Section_title);
+    var growthIntroText = FirstText(growthIntro?.Intro, growthIntro?.Content);
+    var growthImage = FirstPath(
+        growthIntro?.ThumbnailImage, growthIntro?.ComponentThumbnail, growthIntro?.Component_LHS_thumbnail,
+        growthCards.Select(c => FirstPath(c.ThumbnailImage, c.ComponentThumbnail)).FirstOrDefault(p => !string.IsNullOrWhiteSpace(p)));
+    var growthImageAlt = FirstText(growthIntro?.ThumbnailAltText, growthIntro?.ComponentThumbnailAltText, growthTitle);
+    var hasGrowth = !string.IsNullOrWhiteSpace(growthTitle)
+        || !string.IsNullOrWhiteSpace(growthIntroText)
+        || growthCards.Count > 0
+        || !string.IsNullOrWhiteSpace(growthImage);
+
+    // Seq 2 — A Culture of Knowledge Sharing
+    var knowledge = Model?.Knowledge_Sharing_List ?? new List<GBL_BusinessLogic.Entity.ComponentModel>();
+    var knowledgeItem = knowledge.OrderBy(x => x.IsBlock == 0 ? 0 : 1).ThenBy(x => x.Sequence).FirstOrDefault();
+    var knowledgeTitle = FirstText(knowledgeItem?.Title, knowledgeItem?.DisplayTitle, knowledgeItem?.Section_title);
+    var knowledgeIntro = knowledgeItem?.Intro;
+    var knowledgeContent = knowledgeItem?.Content;
+    var knowledgeImage = FirstPath(
+        knowledgeItem?.ThumbnailImage, knowledgeItem?.ComponentThumbnail, knowledgeItem?.Component_LHS_thumbnail);
+    var knowledgeImageAlt = FirstText(knowledgeItem?.ThumbnailAltText, knowledgeItem?.ComponentThumbnailAltText, knowledgeTitle);
+    var hasKnowledge = knowledgeItem != null
+        && (!string.IsNullOrWhiteSpace(knowledgeTitle)
+            || !string.IsNullOrWhiteSpace(knowledgeIntro)
+            || !string.IsNullOrWhiteSpace(knowledgeContent)
+            || !string.IsNullOrWhiteSpace(knowledgeImage));
+
+    // Seq 3 — Expanding Professional Horizons
+    var horizons = Model?.Expanding_Horizons_List ?? new List<GBL_BusinessLogic.Entity.ComponentModel>();
+    var horizonsIntro = horizons.FirstOrDefault(x => x.IsBlock == 0);
+    var horizonsItems = horizons.Where(x => x.IsBlock == 1).OrderBy(x => x.Sequence).ToList();
+    if (horizonsIntro == null && horizons.Count > 0 && horizonsItems.Count == 0)
+    {
+        horizonsIntro = horizons.OrderBy(x => x.Sequence).FirstOrDefault();
+    }
+    var horizonsTitle = FirstText(horizonsIntro?.Title, horizonsIntro?.DisplayTitle, horizonsIntro?.Section_title);
+    var horizonsLead = FirstText(horizonsIntro?.Intro);
+    var horizonsImage = FirstPath(
+        horizonsIntro?.ThumbnailImage, horizonsIntro?.ComponentThumbnail, horizonsIntro?.Component_LHS_thumbnail);
+    var horizonsImageAlt = FirstText(horizonsIntro?.ThumbnailAltText, horizonsIntro?.ComponentThumbnailAltText, horizonsTitle);
+    var horizonsFooter = "";
+    var horizonsHasListHtml = !string.IsNullOrWhiteSpace(horizonsIntro?.Content)
+        && horizonsIntro!.Content.IndexOf("<ul", StringComparison.OrdinalIgnoreCase) >= 0;
+    if (!horizonsHasListHtml)
+    {
+        horizonsFooter = FirstText(horizonsIntro?.Content, horizonsIntro?.HmpgIntro);
+    }
+    var hasHorizons = horizonsIntro != null || horizonsItems.Count > 0;
+
+    // Seq 4 — Our Learning Philosophy
+    var philosophy = Model?.Learning_Philosophy_List ?? new List<GBL_BusinessLogic.Entity.ComponentModel>();
+    var philosophyItem = philosophy.OrderBy(x => x.IsBlock == 0 ? 0 : 1).ThenBy(x => x.Sequence).FirstOrDefault();
+    var philosophyTitle = FirstText(philosophyItem?.Title, philosophyItem?.DisplayTitle, philosophyItem?.Section_title);
+    var philosophyIntro = philosophyItem?.Intro;
+    var philosophyContent = philosophyItem?.Content;
+    var philosophyImage = FirstPath(
+        philosophyItem?.ThumbnailImage, philosophyItem?.ComponentThumbnail, philosophyItem?.Component_LHS_thumbnail);
+    var philosophyImageAlt = FirstText(philosophyItem?.ThumbnailAltText, philosophyItem?.ComponentThumbnailAltText, philosophyTitle);
+    var philosophyCtaUrl = FirstText(philosophyItem?.Url);
+    var philosophyCtaText = FirstText(philosophyItem?.Url_Text);
+    var hasPhilosophy = philosophyItem != null
+        && (!string.IsNullOrWhiteSpace(philosophyTitle)
+            || !string.IsNullOrWhiteSpace(philosophyIntro)
+            || !string.IsNullOrWhiteSpace(philosophyContent)
+            || !string.IsNullOrWhiteSpace(philosophyImage));
+
+    var pageIntro = FirstText(content?.Cont_intro, content?.Cont_hmpg_intro);
 }
 
-
-
 @section head {
-   <title>@(content?.cont_window_title)</title>
-
-   <meta content="@(content?.cont_metatag)" name="keywords" />
-   <meta content="@(content?.cont_metadesc)" name="description" />
-
-   <meta name="twitter:card" content="summary" />
-   <meta name="twitter:site" content="" />
-   <meta name="twitter:title" content="@(content?.ContTitle)" />
-   <meta name="twitter:description" content="@(content?.cont_metadesc)" />
-
-   <meta property="og:type" content="article" />
-   <meta property="og:site_name" content="Godavari Biorefineries" />
-   <meta property="og:title" content="@(content?.ContTitle)" />
-   <meta property="og:description" content="@(content?.cont_metadesc)" />
-   <meta property="og:url" content="@(content?.CanonicalUrl)" />
-   <meta property="og:image" content="@(content?.cont_meta_image)" />
-
-   <meta itemprop="name" content="Godavari Biorefineries" />
-   <meta itemprop="description" content="@(content?.cont_metadesc)" />
-   <meta itemprop="image" content="@(content?.cont_meta_image)" />
-
-   <meta property="og:type" content="website" />
-   <meta property="og:site_name" content="Godavari Biorefineries" />
-   <meta property="og:title" content="@(content?.ContTitle)" />
-   <meta property="og:description" content="@(content?.cont_metadesc)" />
-   <meta property="og:image" content="@(content?.cont_meta_image)" />
-   <meta property="og:url" content="@(content?.CanonicalUrl)" />
-
-   <link rel="canonical" href="@(content?.CanonicalUrl)" />
+    <title>@(content?.cont_window_title)</title>
+    <meta content="@(content?.cont_metatag)" name="keywords" />
+    <meta content="@(content?.cont_metadesc)" name="description" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="@(content?.ContTitle)" />
+    <meta name="twitter:description" content="@(content?.cont_metadesc)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Godavari Biorefineries" />
+    <meta property="og:title" content="@(content?.ContTitle)" />
+    <meta property="og:description" content="@(content?.cont_metadesc)" />
+    <meta property="og:url" content="@(content?.CanonicalUrl)" />
+    <meta property="og:image" content="@(content?.cont_meta_image)" />
+    <link rel="canonical" href="@(content?.CanonicalUrl)" />
 }
 
 @section Styles {
-   <link rel="stylesheet" href="~/Assets/css/insidepage-style.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Assets/css/insidepage-style.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Assets/css/learning-development.css" asp-append-version="true" />
 }
 
-
-<!-- HERO BANNER END-->
-@if (Model?.Content != null)
+@if (content != null && content.ContId > 0)
 {
-   @await Html.PartialAsync("~/Views/CommonComponent/_page_banner.cshtml", Model.Content)
-}
-<!-- HERO BANNER END -->
-
-
-<!--PAGE INTRO OUTER-->
-@if (!string.IsNullOrWhiteSpace(Model?.Content?.Cont_intro))
-{
-   <section class="relative overflow-hidden section-spacing page-intro-outer bg-gray">
-      <div class="container">
-         <div class="page-intro-inner intro-lg text-center">
-            @Html.Raw(Model.Content.Cont_intro)
-         </div>
-      </div>
-   </section>
-}
-<!--PAGE INTRO OUTER END-->
-@if (!string.IsNullOrWhiteSpace(Model?.Content?.Content))
-{
-   <section class="middle-container learningBody section-spacing">
-      <div class="container middle-container-inner">
-         <div class="learningCopy">
-            @Html.Raw(Model.Content.Content)
-         </div>
-      </div>
-   </section>
+    @await Html.PartialAsync("~/Views/CommonComponent/_page_banner.cshtml", content)
 }
 
-@if (Model?.Learning_Development_List != null && Model.Learning_Development_List.Any())
+@if (!string.IsNullOrWhiteSpace(pageIntro))
 {
-   <section class="middle-container learningBody section-spacing">
-      <div class="container middle-container-inner">
-         @foreach (var item in Model.Learning_Development_List.Where(x => x.IsBlock == 1).OrderBy(x => x.Sequence))
-         {
-            <article class="@(item.Sequence == 1 ? "learningBand common-media-section" : "common-media-section")">
-               <div class="parallax-wrap" aria-hidden="true">
-                  <img src="@item.ThumbnailImage" alt="@item.ThumbnailAltText" class="parallax-img">
-               </div>
-               <div class="@(item.Sequence == 1 ? "learningBand-caption common-media-caption" : "common-media-caption")">
-                  <h2 class="text-h2">@item.Title</h2>
-                  @if (!string.IsNullOrWhiteSpace(item.Intro))
-                  {
-                     <p>@Html.Raw(item.Intro.CleanParagraphTags())</p>
-                  }
-               </div>
-            </article>
-
-            <div class="learningCopy">
-               @if (!string.IsNullOrWhiteSpace(item.Content))
-               {
-                  @Html.Raw(item.Content)
-               }
+    <section class="relative overflow-hidden section-spacing page-intro-outer bg-gray">
+        <div class="container">
+            <div class="page-intro-inner intro-lg text-center">
+                @Html.Raw(pageIntro)
             </div>
-         }
-      </div>
-   </section>
+        </div>
+    </section>
 }
 
+@if (hasGrowth)
+{
+    <section class="ld-growth section-spacing">
+        <div class="container">
+            @if (!string.IsNullOrWhiteSpace(growthTitle) || !string.IsNullOrWhiteSpace(growthIntroText))
+            {
+                <div class="ld-head">
+                    @if (!string.IsNullOrWhiteSpace(growthTitle))
+                    {
+                        <h2 class="text-h2">@Html.Raw(growthTitle.CleanParagraphTags())</h2>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(growthIntroText))
+                    {
+                        <p>@Html.Raw(growthIntroText.CleanParagraphTags())</p>
+                    }
+                </div>
+            }
+            <div class="ld-growth__body">
+                @if (!string.IsNullOrWhiteSpace(growthImage))
+                {
+                    <figure class="ld-media parallax-wrap" data-parallax-travel="5">
+                        <img src="@growthImage" alt="@growthImageAlt" class="parallax-img">
+                    </figure>
+                }
+                @if (growthCards.Count > 0)
+                {
+                    <div class="ld-growth__cards">
+                        @foreach (var card in growthCards)
+                        {
+                            <article class="ld-card">
+                                @if (!string.IsNullOrWhiteSpace(card.Title))
+                                {
+                                    <h3 class="text-h5">@Html.Raw(card.Title.CleanParagraphTags())</h3>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(card.Intro))
+                                {
+                                    <p>@Html.Raw(card.Intro.CleanParagraphTags())</p>
+                                }
+                                else if (!string.IsNullOrWhiteSpace(card.Content))
+                                {
+                                    @Html.Raw(card.Content)
+                                }
+                            </article>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+@if (hasKnowledge)
+{
+    <section class="ld-knowledge left-right-section left-right-gray section-spacing">
+        <div class="container">
+            <div class="ld-split lr-row">
+                @if (!string.IsNullOrWhiteSpace(knowledgeImage))
+                {
+                    <figure class="ld-media lr-media parallax-wrap" data-parallax-travel="5">
+                        <img src="@knowledgeImage" alt="@knowledgeImageAlt" class="parallax-img">
+                    </figure>
+                }
+                <div class="ld-split__copy lr-copy lr-panel ld-split__copy--white">
+                    @if (!string.IsNullOrWhiteSpace(knowledgeTitle))
+                    {
+                        <h2 class="text-h2">@Html.Raw(knowledgeTitle.CleanParagraphTags())</h2>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(knowledgeIntro))
+                    {
+                        <p>@Html.Raw(knowledgeIntro.CleanParagraphTags())</p>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(knowledgeContent))
+                    {
+                        @Html.Raw(knowledgeContent)
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+@if (hasHorizons)
+{
+    <section class="ld-horizons left-right-section left-right-white section-spacing">
+        <div class="container">
+            @if (!string.IsNullOrWhiteSpace(horizonsTitle) || !string.IsNullOrWhiteSpace(horizonsLead))
+            {
+                <div class="ld-head">
+                    @if (!string.IsNullOrWhiteSpace(horizonsTitle))
+                    {
+                        <h2 class="text-h2">@Html.Raw(horizonsTitle.CleanParagraphTags())</h2>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(horizonsLead))
+                    {
+                        <p>@Html.Raw(horizonsLead.CleanParagraphTags())</p>
+                    }
+                </div>
+            }
+            <div class="ld-split lr-row">
+                @if (!string.IsNullOrWhiteSpace(horizonsImage))
+                {
+                    <figure class="ld-media lr-media parallax-wrap" data-parallax-travel="5">
+                        <img src="@horizonsImage" alt="@horizonsImageAlt" class="parallax-img">
+                    </figure>
+                }
+                <div class="ld-split__copy lr-copy lr-panel ld-split__copy--gray">
+                    @if (horizonsHasListHtml)
+                    {
+                        @Html.Raw(horizonsIntro!.Content)
+                    }
+                    else if (horizonsItems.Count > 0)
+                    {
+                        <ul class="list-icon">
+                            @foreach (var item in horizonsItems)
+                            {
+                                var itemText = FirstText(item.Title, item.Intro);
+                                if (!string.IsNullOrWhiteSpace(itemText))
+                                {
+                                    <li>@Html.Raw(itemText.CleanParagraphTags())</li>
+                                }
+                            }
+                        </ul>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(horizonsFooter))
+                    {
+                        <p>@Html.Raw(horizonsFooter.CleanParagraphTags())</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+@if (hasPhilosophy)
+{
+    <section class="ld-philosophy left-right-section left-right-white section-pb">
+        <div class="container">
+            <div class="ld-split ld-split--copy-first lr-row lr-row--reverse">
+                <div class="ld-split__copy lr-copy lr-panel ld-split__copy--gray">
+                    @if (!string.IsNullOrWhiteSpace(philosophyTitle))
+                    {
+                        <h2 class="text-h2">@Html.Raw(philosophyTitle.CleanParagraphTags())</h2>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(philosophyIntro))
+                    {
+                        <p>@Html.Raw(philosophyIntro.CleanParagraphTags())</p>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(philosophyContent))
+                    {
+                        @Html.Raw(philosophyContent)
+                    }
+                    @if (!string.IsNullOrWhiteSpace(philosophyCtaUrl) && !string.IsNullOrWhiteSpace(philosophyCtaText))
+                    {
+                        <a href="@philosophyCtaUrl" class="site-btn site-btn--outline">
+                            <span class="site-btn__label">@philosophyCtaText</span>
+                            <span class="site-btn__arrow" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </span>
+                        </a>
+                    }
+                </div>
+                @if (!string.IsNullOrWhiteSpace(philosophyImage))
+                {
+                    <figure class="ld-media lr-media parallax-wrap" data-parallax-travel="5">
+                        <img src="@philosophyImage" alt="@philosophyImageAlt" class="parallax-img">
+                    </figure>
+                }
+            </div>
+        </div>
+    </section>
+}
 
 @section Scripts {
-  
+    <script>
+        (function () {
+            var body = document.querySelector(".ld-growth__body");
+            if (!body) return;
+            var media = body.querySelector(".ld-media");
+            var cards = body.querySelector(".ld-growth__cards");
+            if (!media || !cards) return;
+
+            var stackedQuery = window.matchMedia("(max-width: 991px)");
+
+            function syncGrowthHeight() {
+                if (!stackedQuery.matches) {
+                    media.style.height = "";
+                    return;
+                }
+                media.style.height = cards.offsetHeight + "px";
+            }
+
+            syncGrowthHeight();
+            window.addEventListener("resize", syncGrowthHeight);
+            stackedQuery.addEventListener("change", syncGrowthHeight);
+            if (window.ResizeObserver) new ResizeObserver(syncGrowthHeight).observe(cards);
+        })();
+    </script>
+}
+
+@functions {
+    private static string FirstText(params string?[] values)
+    {
+        foreach (var value in values)
+        {
+            if (!string.IsNullOrWhiteSpace(value)) return value;
+        }
+        return "";
+    }
+
+    private static string FirstPath(params string?[] values) => FirstText(values);
 }

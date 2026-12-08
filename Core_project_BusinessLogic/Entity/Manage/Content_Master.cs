@@ -19,6 +19,7 @@ public class Content_Master
     public string? hmpg_title { get; set; }
     public string? intro { get; set; }
     public string? hmpg_intro { get; set; }
+    public string? banner_title { get; set; }
     public string? content { get; set; }
 
     [Required]
@@ -108,6 +109,7 @@ public class CMS_Page_detail
 {
     public int Id { get; set; }
     public string? Title { get; set; }
+    public string? Breadcrumb_title { get; set; }
     public string? Parent_title { get; set; }
     public string? Language { get; set; }
     public DateTime Created_date { get; set; }

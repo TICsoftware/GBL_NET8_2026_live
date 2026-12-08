@@ -2,6 +2,13 @@
 .whyJoin-cards-outer {
   margin-top: 2rem;
   overflow: hidden;
+  padding-bottom: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .whyJoin-cards-outer.swiper {
+    overflow: visible;
+  }
 }
 
 .whyJoin-cards-outer .swiper-wrapper {
@@ -12,6 +19,8 @@
 }
 
 .whyJoin-cards-outer .swiper-slide {
+  display: flex;
+  flex-direction: column;
   height: auto;
   width: auto;
 }
@@ -20,15 +29,45 @@
   display: flex;
   flex-direction: column;
   position: relative;
+  isolation: isolate;
   height: 100%;
   background: #fff;
-  overflow: hidden;
+  overflow: visible;
+  --card-fill: var(--color-secondary, #67815a);
+}
+
+.whyJoin-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--fill-top, 46%);
+  bottom: 0;
+  z-index: 1;
+  background: var(--card-fill);
+  pointer-events: none;
+  clip-path: circle(0px at var(--hx, 50%) var(--hy, 0px));
+  transition: clip-path 0.65s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.whyJoin-card::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  width: 96%;
+  bottom: -20px;
+  z-index: -1;
+  height: 22px;
+  pointer-events: none;
+  background: url("../images/card-shadow.png") center / 100% 100% no-repeat;
+  opacity: 0.25;
 }
 
 .whyJoin-card__media {
   position: relative;
+  z-index: 2;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4.75 / 3;
 }
 
 .whyJoin-card__media .parallax-img {
@@ -45,18 +84,27 @@
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
+  position: relative;
   padding: 1.25rem 1.25rem 5.25rem;
+  overflow: hidden;
+  background: var(--color-card);
 }
 
 .whyJoin-card__body h3 {
+  position: relative;
+  z-index: 2;
   margin: 0 0 0.65rem;
   color: var(--color-primary);
+  transition: color 0.45s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .whyJoin-card__body p {
+  position: relative;
+  z-index: 2;
   margin: 0;
   color: var(--color-gray-dark);
   font-size: var(--text-p);
+  transition: color 0.45s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .whyJoin-card a.site-btn {
@@ -67,18 +115,23 @@
   z-index: 2;
   margin: 0;
   max-width: calc(100% - 40px);
-  opacity: 0;
-  transform: translateY(calc(100% + 20px));
-  pointer-events: none;
-  transition: opacity 0.4s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
-              transform 0.4s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
-.whyJoin-card:hover a.site-btn,
-.whyJoin-card:focus-within a.site-btn {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
+.whyJoin-card .site-btn.site-btn--outline:hover,
+.whyJoin-card .site-btn.site-btn--outline:focus-visible {
+  color: var(--color-white, #fff);
+  border-color: #fff;
+  background-color: var(--color-secondary, #67815a);;
+  --btn-fill: var(--color-card);
+  --btn-white: var(--color-secondary, #67815a);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whyJoin-card::before,
+  .whyJoin-card__body h3,
+  .whyJoin-card__body p {
+    transition: none;
+  }
 }
 
 .whyJoin-controls {
@@ -100,6 +153,20 @@
   .whyJoin-cards-outer .swiper-slide {
     width: 100%;
     height: auto;
+    padding-bottom: 22px;
+    background-clip: content-box;
+  }
+
+  .whyJoin-card::after {
+    bottom: 0;
+  }
+
+  .whyJoin-card::before {
+    bottom: 22px;
+  }
+
+  .whyJoin-card a.site-btn {
+    bottom: 42px;
   }
 
   .whyJoin-controls {
@@ -352,29 +419,6 @@
   margin-top: 0.5rem;
 }
 
-.list-icon {
-  list-style: none;
-  margin: 0.25rem 0 1.1rem;
-  padding: 0;
-}
-
-.list-icon li {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  margin: 0 0 0.45rem;
-  color: var(--color-gray-dark);
-  font-size: var(--text-p);
-  line-height: 1.5;
-}
-
-.list-icon li img {
-  flex: 0 0 auto;
-  width: 1.25rem;
-  height: 1.25rem;
-  object-fit: contain;
-}
-
 /* Work with us â€” resume pill inside the enquiry form */
 .career-field--file {
   position: relative;
@@ -424,4 +468,322 @@
 .career-file:focus-within {
   outline: 2px solid var(--color-secondary, #67815a);
   outline-offset: 2px;
+}
+
+/* Our People-Centric Culture — text panel + edge-to-edge portrait mosaic */
+.peopleCulture {
+  background: var(--color-card);
+  overflow: hidden;
+}
+
+.peopleCulture-layout {
+  display: grid;
+  grid-template-columns: minmax(20rem, min(45vw, 45rem)) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.peopleCulture-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2.75rem, 6vw, 4.75rem) clamp(1.5rem, 3vw, 3rem);
+  padding-left: max(1.5rem, calc((100vw - min(90vw, 1680px)) / 2));
+}
+
+.peopleCulture-copy h2 {
+  margin: 0 0 1.15rem;
+  color: #14142b;
+  font-weight: 500;
+  line-height: 1.15 !important;
+}
+
+.peopleCulture-copy p {
+  margin: 0;
+  max-width: 34rem;
+  color: #14142b;
+  font-size: clamp(1rem, 0.92rem + 0.28vw, 1.25rem);
+  line-height: 1.45;
+}
+
+.peopleCulture-mosaic {
+  position: relative;
+  min-height: clamp(18rem, 34vw, 30rem);
+  overflow: hidden;
+}
+
+.peopleCulture-mosaic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 991px) {
+  .peopleCulture-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .peopleCulture-copy {
+    padding: 2.5rem 1.5rem 1.75rem;
+  }
+
+  .peopleCulture-mosaic {
+    min-height: 16rem;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* People of Godavari — portrait story slider */
+.peopleOf {
+  overflow: hidden;
+}
+
+.peopleOf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.peopleOf-head h2 {
+  margin: 0;
+}
+
+.peopleOf-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.peopleOf-btn {
+  position: relative;
+  width: 2.25rem;
+  height: 2.25rem;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0;
+  margin: 0;
+  border: 1px solid rgba(40, 43, 49, 0.18);
+  border-radius: 50%;
+  background: var(--color-white, #fff);
+  color: var(--color-primary, #282b31);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.peopleOf-btn::before,
+.peopleOf-btn::after {
+  content: none;
+  display: none;
+}
+
+.peopleOf-btn svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  display: block;
+}
+
+.peopleOf-btn:hover,
+.peopleOf-btn:focus-visible {
+  background: var(--color-secondary, #67815a);
+  border-color: var(--color-secondary, #67815a);
+  color: var(--color-white, #fff);
+  outline: none;
+}
+
+.peopleOf-btn.swiper-button-disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+
+.peopleOf-bleed.container-fluid {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.peopleOf .peopleOf-swiper {
+  overflow: hidden;
+  padding: 2.5rem 0 2.25rem;
+}
+
+.peopleOf-card {
+  cursor: pointer;
+}
+
+.peopleOf-card:focus-visible {
+  outline: 2px solid var(--color-secondary, #67815a);
+  outline-offset: 3px;
+}
+
+.peopleOf-swiper .swiper-slide {
+  height: auto;
+  overflow: visible;
+}
+
+.peopleOf-card__frame {
+  position: relative;
+  aspect-ratio: 3 / 3.75;
+  background: #000;
+  overflow: hidden;
+  color: #fff;
+  transform: scale(1);
+  transform-origin: center center;
+  transition: transform 0.35s ease;
+}
+
+.peopleOf-card__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.peopleOf-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  /* background: #000; */
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.peopleOf-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+  -webkit-mask-image: linear-gradient(#000 50%, transparent 86%);
+  mask-image: linear-gradient(#000 50%, transparent 86%);
+}
+
+.peopleOf-card__body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 0 1.1rem 1.2rem;
+  background: transparent;
+}
+
+.peopleOf-card__body h3 {
+  margin: 0;
+  color: #9b9ca0;
+  font-size: clamp(1.15rem, 0.95rem + 0.55vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.2 !important;
+  transition: color 0.35s ease;
+}
+
+.peopleOf-card__quote {
+  display: none;
+  margin: 0.55rem 0 0;
+  color: #fff;
+  font-size: clamp(0.9rem, 0.84rem + 0.15vw, 1rem);
+  line-height: 1.4;
+}
+
+.peopleOf-card.swiper-slide-active,
+.peopleOf-card:hover {
+  z-index: 2;
+}
+
+.peopleOf-card.swiper-slide-active .peopleOf-card__frame,
+.peopleOf-card:hover .peopleOf-card__frame {
+  transform: scale(1.08);
+  transform-origin: center center;
+  z-index: 2;
+}
+
+.peopleOf-card.swiper-slide-active .peopleOf-card__media::after,
+.peopleOf-card:hover .peopleOf-card__media::after {
+  opacity: 0;
+}
+
+.peopleOf-card.swiper-slide-active h3,
+.peopleOf-card:hover h3 {
+  color: #fff;
+}
+
+.peopleOf-card.swiper-slide-active .peopleOf-card__quote,
+.peopleOf-card:hover .peopleOf-card__quote {
+  display: block;
+}
+
+.peopleOf-swiper:hover .peopleOf-card.swiper-slide-active:not(:hover) .peopleOf-card__frame {
+  transform: scale(1);
+}
+
+.peopleOf-swiper:hover .peopleOf-card.swiper-slide-active:not(:hover) .peopleOf-card__media::after {
+  opacity: 0.7;
+}
+
+.peopleOf-swiper:hover .peopleOf-card.swiper-slide-active:not(:hover) h3 {
+  color: #9b9ca0;
+}
+
+.peopleOf-swiper:hover .peopleOf-card.swiper-slide-active:not(:hover) .peopleOf-card__quote {
+  display: none;
+}
+
+#people-modal .leader-modal__backdrop {
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Work With Us form — image beside the form, same treatment as Contact "Submit your query" */
+.career-query__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: stretch;
+}
+
+.career-query__layout .enquiry-form {
+  max-width: none;
+  width: 100%;
+  margin-inline: 0;
+  height: 100%;
+}
+
+.career-query__media {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 100%;
+  background: var(--color-gray, #f4f4f4);
+}
+
+.career-query__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 991px) {
+  .career-query__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .career-query__media {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
 }

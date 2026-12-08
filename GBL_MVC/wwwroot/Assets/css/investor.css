@@ -7,6 +7,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.15rem;
   align-items: stretch;
+  padding-bottom: 1.25rem;
 }
 
 .whatsNew__card {
@@ -16,26 +17,93 @@
   margin: 0;
   padding: 1.15rem 1.1rem 1.2rem;
   background: #f3f3f3;
-  border-radius: 14px;
+}
+
+.whatsNew__card:has(a) {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  padding-bottom: 3.75rem;
+  clip-path: inset(0 0 -22px 0);
+  --card-fill: var(--color-secondary, #67815a);
+}
+
+/* Clip the sliding Learn more button at the card edge.
+   Shadow stays on the card (::after + clip-path), outside this box. */
+.whatsNew__card:has(> .whatsNew__card-clip) {
+  padding: 0;
+}
+
+.whatsNew__card-clip {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  position: relative;
+  z-index: 2;
+  min-height: 100%;
+  overflow: hidden;
+  padding: 1.15rem 1.1rem 3.75rem;
+}
+
+.whatsNew__card:has(a)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--fill-top, 0px);
+  bottom: 0;
+  z-index: 1;
+  background: var(--card-fill);
+  pointer-events: none;
+  clip-path: circle(0px at var(--hx, 50%) var(--hy, 0px));
+}
+
+.whatsNew__card:has(a)::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  width: 96%;
+  bottom: -20px;
+  z-index: -1;
+  height: 22px;
+  pointer-events: none;
+  background: url("../images/card-shadow.png") center / 100% 100% no-repeat;
+  opacity: 0.25;
+}
+
+.whatsNew__card:has(a) > * {
+  position: relative;
+  z-index: 2;
 }
 
 .whatsNew__card h3 {
-  margin: 0.85rem 0 1.25rem;
+  margin: 0.85rem 0 0;
   color: var(--color-primary, #282b31);
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.35;
+  font-size: var(--text-p);
+   font-family: var(--font-uniNeue), sans-serif;
+   line-height: 1.5;
 }
 
 .whatsNew__card p {
   margin: 0;
   color: #3a3f46;
-  line-height: 1.45;
 }
 
-.whatsNew__card .site-btn {
-  margin-top: auto;
-  align-self: flex-start;
+.whatsNew__card:has(a) a.site-btn {
+  position: absolute;
+  left: 1.1rem;
+  bottom: 1.15rem;
+  z-index: 2;
+  margin: 0;
+  max-width: calc(100% - 2.2rem);
+}
+
+@media (hover: none) {
+  .whatsNew__card:has(a) a.site-btn {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
 }
 
 .whatsNew__meta {
@@ -66,16 +134,17 @@
 }
 
 .whatsNew__media {
-  margin: -1.15rem -1.1rem 0.85rem;
-  border-radius: 14px 14px 0 0;
+  position: relative;
+  z-index: 3;
+  margin: 0 -1.1rem 0.85rem;
   overflow: hidden;
 }
 
 .whatsNew__media img {
   display: block;
   width: 100%;
-  height: 148px;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
 }
 
 .whatsNew__card--media .whatsNew__meta {
@@ -88,6 +157,7 @@
   gap: 0.85rem;
   height: 100%;
   min-height: 0;
+  padding-bottom: 0;
 }
 
 .whatsNew__aside .whatsNew__card {
@@ -103,7 +173,6 @@
   padding: 0.75rem 0.8rem 0.85rem;
   background: #fff;
   border: 1px solid #e6e6e6;
-  border-radius: 10px;
   box-shadow: 0 1px 2px rgba(40, 43, 49, 0.04);
 }
 
@@ -198,7 +267,6 @@
   min-height: 280px;
   padding: 1.75rem 1.75rem;
   background: #fff;
-  border-radius: 16px;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -222,11 +290,34 @@
   z-index: 1;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
+  gap: 1.5rem 0.75rem;
   width: calc(100% - 13vw);
   margin: 0 0 0 auto;
-  padding: 0.5rem 0;
+  padding: 0.5rem 0 1.25rem;
   list-style: none;
+}
+
+.qr-files li {
+  position: relative;
+  isolation: isolate;
+}
+
+.qr-files li:hover,
+.qr-files li:focus-within {
+  z-index: 1;
+}
+
+.qr-files li::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  width: 96%;
+  bottom: -20px;
+  z-index: -1;
+  height: 22px;
+  pointer-events: none;
+  background: url("../images/card-shadow.png") center / 100% 100% no-repeat;
+  opacity: 0.25;
 }
 
 .qr-files a {
@@ -234,18 +325,37 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  position: relative;
+  overflow: hidden;
   min-height: 4.6rem;
   padding: 0.85rem 1rem;
   background: #f3f3f3;
-  border-radius: 8px;
   color: var(--color-primary, #282b31);
   text-decoration: none;
+  --card-fill: var(--color-secondary, #67815a);
+  transition: color 0.45s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.qr-files a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--card-fill);
+  pointer-events: none;
+  clip-path: circle(0px at var(--hx, 50%) var(--hy, 50%));
+}
+
+.qr-files a > * {
+  position: relative;
+  z-index: 2;
 }
 
 .qr-files img {
   width: 28px;
   height: 28px;
   object-fit: contain;
+  transition: filter 0.45s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .qr-panel--report {
@@ -259,7 +369,6 @@
   width: min(256px, 46%);
   height: auto;
   flex: 0 0 auto;
-  border-radius: 4px;
   box-shadow: 0 10px 24px rgba(40, 43, 49, 0.16);
 }
 
@@ -323,25 +432,49 @@
 .si-row {
   display: grid;
   grid-template-columns: minmax(240px, 34%) minmax(0, 1fr);
-  gap: 1.15rem;
-  align-items: stretch;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Image on the right, links on the left (subsidiaries) */
+.si-row.reverse {
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 34%);
+}
+
+.si-row.reverse .si-media {
+  order: 2;
+}
+
+.si-row.reverse > .si-list,
+.si-row.reverse > .si-links {
+  order: 1;
 }
 
 .si-media {
   position: relative;
-  min-height: 100%;
-  border-radius: 8px;
+  min-height: 410px;
   overflow: hidden;
+  align-self: start;
 }
 
-.si-media img {
+/* Extra height for site-wide image-parallax.js (matches data-parallax-travel="5") */
+.si-media .parallax-img {
   position: absolute;
-  inset: 0;
+  top: -5.6%;
+  left: 0;
   display: block;
   width: 100%;
-  height: 100%;
+  max-width: none;
+  height: 111.2%;
   object-fit: cover;
   object-position: center 58%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .si-media .parallax-img {
+    top: 0;
+    height: 100%;
+  }
 }
 
 .si-links {
@@ -354,10 +487,33 @@
 .si-list {
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 1.15rem;
   margin: 0;
-  padding: 0;
+  padding: 0 0 1.25rem;
   list-style: none;
+}
+
+.si-list li {
+  position: relative;
+  isolation: isolate;
+}
+
+.si-list li:hover,
+.si-list li:focus-within {
+  z-index: 1;
+}
+
+.si-list li::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  width: 96%;
+  bottom: -20px;
+  z-index: -1;
+  height: 22px;
+  pointer-events: none;
+  background: url("../images/card-shadow.png") center / 100% 100% no-repeat;
+  opacity: 0.25;
 }
 
 .si-list a {
@@ -365,26 +521,42 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  position: relative;
+  overflow: hidden;
   min-height: 4.15rem;
   padding: 0.9rem 1.05rem;
-  background: #f3f3f3;
-  border-radius: 6px;
+  background: #f1f1f1;
   color: var(--color-primary, #282b31);
-  font-size: 0.95rem;
+  font-size: var(--text-20, 1.25rem);
   line-height: 1.3;
   text-decoration: none;
+  --card-fill: var(--color-secondary, #67815a);
+  transition: color 0.45s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
-.si-list a:hover,
-.si-list a:focus-visible {
-  background: #e8e8e8;
+.reverse .si-list a{background: #fff;}
+
+.si-list a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--card-fill);
+  pointer-events: none;
+  clip-path: circle(0px at var(--hx, 50%) var(--hy, 50%));
+}
+
+.si-list a > * {
+  position: relative;
+  z-index: 2;
 }
 
 .si-arrow {
-  flex: 0 0 16px;
-  width: 16px;
-  height: 16px;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
   color: #2a2e34;
+  transition: color 0.45s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .si-arrow svg {
@@ -409,6 +581,153 @@
   }
 }
 
+.corporateGovernance {
+  position: relative;
+  display: flex;
+  align-items: center;
+  aspect-ratio: 1922 / 674;
+  min-height: 0;
+  overflow: hidden;
+  color: #fff;
+  box-sizing: border-box;
+}
+
+.corporateGovernance.section-spacing {
+  padding-block: clamp(1.25rem, 2.4vw, 3rem);
+}
+
+.cg-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.cg-bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.corporateGovernance .container {
+  position: relative;
+  z-index: 1;
+}
+
+.cg-panel {
+  width: min(32rem, 38%);
+}
+
+.corporateGovernance .text-h2 {
+  margin: 0 0 1.15rem;
+  color: #fff;
+}
+
+.cg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  margin: 0;
+  padding: 0 0 1.25rem;
+  list-style: none;
+}
+
+.cg-list li {
+  position: relative;
+  isolation: isolate;
+}
+
+.cg-list li:hover,
+.cg-list li:focus-within {
+  z-index: 1;
+}
+
+.cg-list li::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  width: 96%;
+  bottom: -20px;
+  z-index: -1;
+  height: 22px;
+  pointer-events: none;
+  background: url("../images/card-shadow.png") center / 100% 100% no-repeat;
+  opacity: 0.25;
+}
+
+.cg-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  position: relative;
+  overflow: hidden;
+  min-height: 4.15rem;
+  padding: 0.9rem 1.05rem;
+  background: rgba(48, 51, 56, 0.82);
+  color: #fff;
+  font-size: var(--text-20, 1.25rem);
+  font-weight: 500;
+  text-decoration: none;
+  --card-fill: var(--color-secondary, #67815a);
+}
+
+.cg-list a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--card-fill);
+  pointer-events: none;
+  clip-path: circle(0px at var(--hx, 50%) var(--hy, 50%));
+}
+
+.cg-list a > * {
+  position: relative;
+  z-index: 2;
+}
+
+.cg-list .si-arrow {
+  color: #fff;
+}
+
+@media (max-width: 1100px) {
+  .cg-panel {
+    width: min(26rem, 46%);
+  }
+
+  .cg-list a {
+    min-height: 3.4rem;
+    padding: 0.7rem 0.9rem;
+  }
+}
+
+@media (max-width: 800px) {
+  .corporateGovernance {
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+
+  .cg-bg img {
+    object-position: 72% center;
+  }
+
+  .cg-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(16, 18, 22, 0.72) 0%, rgba(16, 18, 22, 0.45) 100%);
+  }
+
+  .cg-panel {
+    width: 100%;
+  }
+}
+
+.subsidiaries .text-h2 {
+  margin: 0 0 1.5rem;
+}
+
 .codeOfConduct .text-h2 {
   margin: 0 0 1.5rem;
 }
@@ -424,7 +743,6 @@
   margin: 0;
   padding: 1.5rem 1.35rem 1.25rem;
   background: #f3f3f3;
-  border-radius: 6px;
   color: var(--color-primary, #282b31);
   font-style: normal;
   line-height: 1.45;
@@ -470,6 +788,66 @@
   object-fit: contain;
 }
 
+/* Website line (CMS content has no icon/class) */
+.coc-card p:has(> a[href^="http"]) {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+
+
+/* Email + website links: text colour and underline fill left to right on hover/focus */
+.coc-card a:is([href^="mailto:"], [href^="http"]) {
+  --link-ease: var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+  position: relative;
+  padding-bottom: 2px;
+  background-image: linear-gradient(to right, var(--color-secondary, #67815a) 50%, var(--color-primary, #282b31) 50%);
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: background-position 0.45s var(--link-ease);
+}
+
+.coc-card a:is([href^="mailto:"], [href^="http"])::before,
+.coc-card a:is([href^="mailto:"], [href^="http"])::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: #888;
+  pointer-events: none;
+}
+
+.coc-card a:is([href^="mailto:"], [href^="http"])::after {
+  background: var(--color-secondary, #67815a);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s var(--link-ease);
+}
+
+.coc-card a:is([href^="mailto:"], [href^="http"]):hover,
+.coc-card a:is([href^="mailto:"], [href^="http"]):focus-visible {
+  text-decoration: none;
+  background-position: 0 0;
+}
+
+.coc-card a:is([href^="mailto:"], [href^="http"]):hover::after,
+.coc-card a:is([href^="mailto:"], [href^="http"]):focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coc-card a:is([href^="mailto:"], [href^="http"]),
+  .coc-card a:is([href^="mailto:"], [href^="http"])::after {
+    transition: none;
+  }
+}
+
 @media (max-width: 800px) {
   .coc-row {
     grid-template-columns: 1fr;
@@ -479,6 +857,19 @@
 @media (max-width: 1100px) {
   .whatsNew__grid {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsNew__card:has(a)::before,
+  .whatsNew__card:has(a),
+  .whatsNew__card:has(a) a.site-btn,
+  .qr-files a::before,
+  .qr-files a,
+  .si-list a::before,
+  .si-list a,
+  .cg-list a::before {
+    transition: none;
   }
 }
 

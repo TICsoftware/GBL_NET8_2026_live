@@ -1,0 +1,270 @@
+@using GBL_MVC.Helpers
+@model GBL_BusinessLogic.Entity.CareersModel
+@{
+    ViewData["Title"] = Model?.Content?.ContTitle ?? "Sustainability";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var content = Model?.Content;
+    var all = (Model?.Learning_Development_List ?? new List<GBL_BusinessLogic.Entity.ComponentModel>())
+        .OrderBy(x => x.Sequence)
+        .ThenBy(x => x.IsBlock)
+        .ToList();
+
+    var componentHeaders = all.Where(x => x.IsBlock == 0).ToList();
+    var blocks = all
+        .Where(x => x.IsBlock == 1)
+        .Where(x =>
+            HasText(x.Title)
+            || HasText(x.Intro)
+            || !string.IsNullOrWhiteSpace(FirstPath(x.ThumbnailImage, x.ComponentThumbnail, x.Component_LHS_thumbnail)))
+        .ToList();
+
+    // Fallback: pages that only use isblock=0 components (no blocks)
+    var renderItems = blocks.Count > 0
+        ? blocks
+        : componentHeaders
+            .Where(x =>
+                HasText(x.Title)
+                || HasText(x.Intro)
+                || !string.IsNullOrWhiteSpace(FirstPath(x.ThumbnailImage, x.ComponentThumbnail, x.Component_LHS_thumbnail)))
+            .ToList();
+
+    // isblock=0 header: show title+intro only when different from first isblock=1 title
+    GBL_BusinessLogic.Entity.ComponentModel? header = componentHeaders.FirstOrDefault();
+    var showComponentHeader = false;
+    if (header != null && blocks.Count > 0)
+    {
+        var headerTitleKey = NormalizeKey(header.Title);
+        var firstBlockTitleKey = NormalizeKey(blocks[0].Title);
+        showComponentHeader = HasText(header.Title) || HasText(header.Intro);
+        if (!string.IsNullOrEmpty(headerTitleKey)
+            && !string.IsNullOrEmpty(firstBlockTitleKey)
+            && headerTitleKey == firstBlockTitleKey)
+        {
+            showComponentHeader = false; // same title as first block — hide component title
+        }
+    }
+
+    var pageIntro = FirstText(content?.Cont_intro, content?.Cont_hmpg_intro);
+    if (HasText(pageIntro))
+    {
+        var introKey = NormalizeKey(pageIntro);
+        var pageTitleKey = NormalizeKey(FirstText(content?.ContHmpgTitle, content?.ContTitle));
+        var firstItemKey = renderItems.Count > 0 ? NormalizeKey(renderItems[0].Title) : "";
+        var headerKey = header != null ? NormalizeKey(header.Title) : "";
+        if (introKey == pageTitleKey || introKey == firstItemKey || introKey == headerKey)
+        {
+            pageIntro = "";
+        }
+    }
+
+    var sectionIndex = 0;
+}
+
+@section head {
+    <title>@(content?.cont_window_title)</title>
+    <meta content="@(content?.cont_metatag)" name="keywords" />
+    <meta content="@(content?.cont_metadesc)" name="description" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="@(content?.ContTitle)" />
+    <meta name="twitter:description" content="@(content?.cont_metadesc)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Godavari Biorefineries" />
+    <meta property="og:title" content="@(content?.ContTitle)" />
+    <meta property="og:description" content="@(content?.cont_metadesc)" />
+    <meta property="og:url" content="@(content?.CanonicalUrl)" />
+    <meta property="og:image" content="@(content?.cont_meta_image)" />
+    <link rel="canonical" href="@(content?.CanonicalUrl)" />
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/Assets/css/insidepage-style.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Assets/css/learning-development.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Assets/css/wellbeing-benefits.css" asp-append-version="true" />
+}
+
+@if (content != null && content.ContId > 0)
+{
+    @await Html.PartialAsync("~/Views/CommonComponent/_page_banner.cshtml", content)
+}
+
+@if (HasText(pageIntro))
+{
+    <section class="relative overflow-hidden section-spacing page-intro-outer bg-gray">
+        <div class="container">
+            <div class="page-intro-inner intro-lg text-center">
+                @Html.Raw(pageIntro)
+            </div>
+        </div>
+    </section>
+}
+
+@* isblock=0 — Component Title | Component Intro (hidden when same as first isblock=1 title) *@
+@if (showComponentHeader && header != null)
+{
+    <section class="left-right-section left-right-white section-spacing">
+        <div class="container">
+            <div class="ld-head">
+                @if (HasText(header.Title))
+                {
+                    <h2 class="text-h2">@Html.Raw(header.Title.CleanParagraphTags())</h2>
+                }
+                else
+                {
+                    <div></div>
+                }
+                @if (HasText(header.Intro))
+                {
+                    <p>@Html.Raw(header.Intro.CleanParagraphTags())</p>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+@* isblock=1 — all blocks: title, intro, thumbnail (alternate gray / white, L/R image) *@
+@foreach (var item in renderItems)
+{
+    var image = FirstPath(item.ThumbnailImage, item.ComponentThumbnail, item.Component_LHS_thumbnail);
+    var imageAlt = FirstText(item.ThumbnailAltText, item.ComponentThumbnailAltText, item.Title);
+    var title = item.Title;
+    var intro = item.Intro;
+    var hasTitle = HasText(title);
+    var hasIntro = HasText(intro);
+    var hasImage = !string.IsNullOrWhiteSpace(image);
+    var body = item.Content;
+    if (HasText(body) && NormalizeKey(body) == NormalizeKey(title))
+    {
+        body = "";
+    }
+    var hasBody = HasText(body) || !string.IsNullOrWhiteSpace(item.Url);
+
+    if (!hasTitle && !hasIntro && !hasImage && !hasBody) { continue; }
+
+    var isGray = sectionIndex % 2 == 0;
+    var sectionTone = isGray ? "left-right-white" : "left-right-gray";
+    var imageLeft = sectionIndex % 2 == 0;
+    var copyTone = isGray ? "ld-split__copy--gray" : "ld-split__copy--white";
+    sectionIndex++;
+
+    <section class="left-right-section @sectionTone wb-split-section section-spacing">
+        <div class="container">
+            @if (hasTitle || hasIntro)
+            {
+                <div class="ld-head">
+                    @if (hasTitle)
+                    {
+                        <h2 class="text-h2">@Html.Raw(title.CleanParagraphTags())</h2>
+                    }
+                    else
+                    {
+                        <div></div>
+                    }
+                    @if (hasIntro)
+                    {
+                        <p>@Html.Raw(intro.CleanParagraphTags())</p>
+                    }
+                </div>
+            }
+
+            @if (hasImage || hasBody)
+            {
+                <div class="ld-split lr-row@(imageLeft ? "" : " ld-split--copy-first lr-row--reverse")">
+                    @if (imageLeft)
+                    {
+                        @if (hasImage)
+                        {
+                            <figure class="ld-media lr-media parallax-wrap" data-parallax="off">
+                                <img src="@image" alt="@imageAlt" class="parallax-img">
+                            </figure>
+                        }
+                        @if (hasBody)
+                        {
+                            <div class="ld-split__copy lr-copy lr-panel @copyTone">
+                                @if (HasText(body))
+                                {
+                                    @Html.Raw(body)
+                                }
+                                @if (!string.IsNullOrWhiteSpace(item.Url))
+                                {
+                                    <a href="@item.Url" class="site-btn site-btn--outline">
+                                        <span class="site-btn__label">@(string.IsNullOrWhiteSpace(item.Url_Text) ? "Learn more" : item.Url_Text)</span>
+                                        <span class="site-btn__arrow" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                        </span>
+                                    </a>
+                                }
+                            </div>
+                        }
+                        else if (hasIntro && !hasTitle)
+                        {
+                            <div class="ld-split__copy lr-copy lr-panel @copyTone">
+                                <p>@Html.Raw(intro.CleanParagraphTags())</p>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        @if (hasBody)
+                        {
+                            <div class="ld-split__copy lr-copy lr-panel @copyTone">
+                                @if (HasText(body))
+                                {
+                                    @Html.Raw(body)
+                                }
+                                @if (!string.IsNullOrWhiteSpace(item.Url))
+                                {
+                                    <a href="@item.Url" class="site-btn site-btn--outline">
+                                        <span class="site-btn__label">@(string.IsNullOrWhiteSpace(item.Url_Text) ? "Learn more" : item.Url_Text)</span>
+                                        <span class="site-btn__arrow" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                        </span>
+                                    </a>
+                                }
+                            </div>
+                        }
+                        else if (hasIntro && !hasTitle)
+                        {
+                            <div class="ld-split__copy lr-copy lr-panel @copyTone">
+                                <p>@Html.Raw(intro.CleanParagraphTags())</p>
+                            </div>
+                        }
+                        @if (hasImage)
+                        {
+                            <figure class="ld-media lr-media parallax-wrap" data-parallax="off">
+                                <img src="@image" alt="@imageAlt" class="parallax-img">
+                            </figure>
+                        }
+                    }
+                </div>
+            }
+        </div>
+    </section>
+}
+
+@functions {
+    private static bool HasText(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value)) return false;
+        var plain = System.Text.RegularExpressions.Regex.Replace(value, "<[^>]+>", " ").Trim();
+        return !string.IsNullOrWhiteSpace(plain);
+    }
+
+    private static string NormalizeKey(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value)) return "";
+        var plain = System.Text.RegularExpressions.Regex.Replace(value, "<[^>]+>", " ");
+        plain = System.Text.RegularExpressions.Regex.Replace(plain, @"\s+", " ").Trim();
+        return plain.ToLowerInvariant();
+    }
+
+    private static string FirstText(params string?[] values)
+    {
+        foreach (var value in values)
+        {
+            if (!string.IsNullOrWhiteSpace(value)) return value;
+        }
+        return "";
+    }
+
+    private static string FirstPath(params string?[] values) => FirstText(values);
+}

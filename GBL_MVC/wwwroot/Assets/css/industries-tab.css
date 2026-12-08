@@ -38,7 +38,7 @@ Mobile: below 1180px
   border-radius: 999px;
   background: transparent;
   color: var(--color-primary, #282b31);
-  font-size: var(--text-24);
+  font-size: var(--text-22);
   line-height: 1;
   cursor: pointer;
   text-decoration: none;
@@ -62,19 +62,49 @@ Mobile: below 1180px
 
 .industry-product-grid {
   display: grid;
-  gap: clamp(1.25rem, 2vw, 1.25rem);
+  gap: 1.5rem 2rem;
+  padding-bottom: 1.25rem;
 }
 
 .industry-product-card {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  background: var(--color-gray, #f4f4f4);
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  background: var(--color-card);
+}
+
+.industry-product-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--fill-top, 46%);
+  bottom: 0;
+  z-index: 1;
+  background: var(--card-fill);
+  pointer-events: none;
+  clip-path: circle(0px at var(--hx, 50%) var(--hy, 0px));
+}
+
+.industry-product-card::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  width: 96%;
+  bottom: -20px;
+  z-index: -1;
+  height: 22px;
+  pointer-events: none;
+  background: url("../images/card-shadow.png") center / 100% 100% no-repeat;
+  opacity: 0.25;
 }
 
 .industry-product-card__media {
   overflow: hidden;
   position: relative;
+  z-index: 2;
   aspect-ratio: 16 / 10;
   background: var(--color-gray, #f4f4f4);
 }
@@ -95,6 +125,7 @@ Mobile: below 1180px
   flex: 1 1 auto;
   padding: 2rem 2rem 5rem;
   position: relative;
+  z-index: 2;
 }
 
 .industry-product-card__apps-label {
@@ -170,6 +201,14 @@ Mobile: below 1180px
   .industry-product-card__media img {
     height: 105%;
   }
+
+  .industry-product-card::before,
+  .industry-product-card__body h3,
+  .industry-product-card__body p,
+  .industry-product-card__apps-label,
+  .industry-product-card__apps li {
+    transition: none;
+  }
 }
 
 @media (max-width: 1179px) {
@@ -191,4 +230,152 @@ Mobile: below 1180px
   .industry-product-grid {
     grid-template-columns: 1fr;
   }
+}
+@media (max-width: 1179px) {
+  .industry-tabs {
+    display: inline-flex;
+    width: inherit;
+    max-width: inherit;
+    box-sizing: border-box;
+    margin: 0 auto 1rem;
+  }
+
+  .industry-tab {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    text-align: center;
+    padding: 0.75rem 1rem;
+    font-size: var(--text-20, 1.25rem);
+    line-height: 1.15;
+    white-space: normal;
+  }
+
+  .industry-product-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .industry-product-card__body {
+    padding: 1.25rem 1.25rem 5rem;
+  }
+}
+
+/* Tab arrows are mobile-only (shown inside the max-width: 767px block below) */
+.industry-tabs__arrow { display: none; }
+
+@media (max-width: 767px) {
+  .industry-tabs {
+    padding: 0.375rem;
+  }
+
+  .industry-tabs__thumb {
+    top: 0.375rem;
+    height: calc(100% - 0.75rem);
+  }
+
+  
+
+  .industry-product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Tabs swipe sideways inside the pill (capped at screen width); scrollbar hidden.
+     The active tab is scrolled fully into view by industries-tab-script.js (revealTab). */
+  .industry-tabs {
+    width: auto;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+
+  }
+  .industry-tabs::-webkit-scrollbar { display: none; }
+
+  /* Edge fades: white overlays pinned (sticky) to each end of the tab row, so the pill's
+     outline and background stay solid and only the tab content fades.
+     Shown only on a side that still has hidden tabs
+     (has-more-left / has-more-right set by industries-tab-script.js). */
+  .industry-tabs::before,
+  .industry-tabs::after {
+    content: "";
+    position: sticky;
+    z-index: 2;
+    flex: 0 0 4.5rem;
+    align-self: stretch;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .industry-tabs::before {
+    left: 0;
+    margin-right: -4.5rem;
+    border-radius: 999px 0 0 999px;
+    background: linear-gradient(to right, #fff 0%, #fff 25%, rgba(255, 255, 255, 0.85) 50%, rgba(255, 255, 255, 0) 100%);
+  }
+  .industry-tabs::after {
+    right: 0;
+    margin-left: -4.5rem;
+    border-radius: 0 999px 999px 0;
+    background: linear-gradient(to left, #fff 0%, #fff 25%, rgba(255, 255, 255, 0.85) 50%, rgba(255, 255, 255, 0) 100%);
+  }
+  .industry-tabs.has-more-left::before,
+  .industry-tabs.has-more-right::after { opacity: 1; }
+
+  /* Arrow buttons sit on the fades, pinned to each end (added by industries-tab-script.js) */
+  .industry-tabs__arrow {
+    position: sticky;
+    z-index: 3;
+    flex: 0 0 2rem;
+    width: 2rem;
+    height: 2rem;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid rgba(40, 43, 49, 0.16);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--color-secondary, #67815a);
+    box-shadow: 0 2px 6px rgba(40, 43, 49, 0.12);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+  }
+  .industry-tabs__arrow::before {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+  }
+  .industry-tabs__arrow--prev {
+    left: 0;
+    margin-right: -2rem;
+    order: -1;
+  }
+  .industry-tabs__arrow--prev::before { transform: translateX(1px) rotate(-135deg); }
+  .industry-tabs__arrow--next {
+    right: 0;
+    margin-left: -2rem;
+    order: 99;
+  }
+  .industry-tabs__arrow--next::before { transform: translateX(-1px) rotate(45deg); }
+  .industry-tabs.has-more-left .industry-tabs__arrow--prev,
+  .industry-tabs.has-more-right .industry-tabs__arrow--next {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.2s ease, visibility 0s;
+  }
+
+  .industry-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 0.625rem 1.5rem;
+    font-size: 1rem;
+  }
+
 }

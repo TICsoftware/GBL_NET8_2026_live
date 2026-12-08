@@ -7,8 +7,9 @@ namespace GBL_BusinessLogic.Entity
 {
     public class ComponentModel
     {
+        public int cont_id { get; set; }
         public string GroupId { get; set; }
-
+        public int context_parent_id { get; set; }
         public string Title { get; set; }
         public string Intro { get; set; }
         public string HmpgIntro { get; set; }
@@ -24,6 +25,9 @@ namespace GBL_BusinessLogic.Entity
 
         public string ThumbnailImage { get; set; }
         public string ThumbnailAltText { get; set; }
+
+        public string MastheadImage { get; set; }
+        public string MastheadAltText { get; set; }
 
         public string Url { get; set; }
         public string Url_Text { get; set; }
@@ -61,6 +65,8 @@ namespace GBL_BusinessLogic.Entity
 
         public string Component_right_image { get; set; }
         public string Component_Right_image_alt { get; set; }
+        public string Component_RHS_intro { get; set; }
+        public string Component_LHS_intro { get; set; }
         public string Component_Designation { get; set; }
         public string Component_Designation2 { get; set; }
         public string Designation { get; set; }
@@ -99,6 +105,10 @@ namespace GBL_BusinessLogic.Entity
 
         public string ThumbnailImage { get; set; }
         public string ThumbnailAltText { get; set; }
+        public string BackgroundImage { get; set; }
+        public string BackgroundAltText { get; set; }
+        public string MastheadImage { get; set; }
+        public string MastheadAltText { get; set; }
 
         public string ExternalUrl { get; set; }
         public string MediafilePath { get; set; }
@@ -111,6 +121,7 @@ namespace GBL_BusinessLogic.Entity
         public string Tag_list { get; set; }
         public string Publication { get; set; }
         public string Search_url { get; set; }
+        public string BreadcrumbTitle { get; set; }
     }
 
 }

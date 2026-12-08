@@ -1,3 +1,5 @@
+ 
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,12 +13,41 @@ namespace GBL_MVC.Routes
         {
             // ✅ Custom routes first
 
+            app.MapControllerRoute(
+                name: "CSR-inside",
+                pattern: "CSR/{title}",
+                defaults: new { controller = "CSR", action = "Index" }
+            );
+            
+            app.MapControllerRoute(
+                name: "businesses-inside",
+                pattern: "Businesses/{title}",
+                defaults: new { controller = "Businesses", action = "Inside" }
+            );
 
 
             app.MapControllerRoute(
                     name: "aboutus",
                     pattern: "about-us",
-                    defaults: new { controller = "About", action = "AboutUs", title = "about-us" }
+                    defaults: new { controller = "AboutUs", action = "Index", title = "about-us" }
+                );
+
+            app.MapControllerRoute(
+                    name: "our-legacy",
+                    pattern: "about-us/our-legacy",
+                    defaults: new { controller = "AboutUs", action = "OurLegacy", title = "our-legacy" }
+                );
+
+            app.MapControllerRoute(
+                    name: "leadership",
+                    pattern: "about-us/leadership",
+                    defaults: new { controller = "AboutUs", action = "Leadership", title = "leadership" }
+                );
+
+            app.MapControllerRoute(
+                    name: "our-vision",
+                    pattern: "about-us/our-vision",
+                    defaults: new { controller = "AboutUs", action = "OurVision", title = "our-vision" }
                 );
 
 
@@ -24,14 +55,75 @@ namespace GBL_MVC.Routes
             app.MapControllerRoute(
                     name: "learning-and-development",
                     pattern: "careers/learning-and-development",
-                    defaults: new { controller = "Career", action = "LearningDevelopment", title = "learning-and-development" }
+                    defaults: new { controller = "Career", action = "LearningDevindex", title = "learning-and-development" }
             );
+
+            // // Static design reference (same markup as careers LD; no CMS)
+            // app.MapControllerRoute(
+            //         name: "learning-development-design",
+            //         pattern: "learningDevelopment",
+            //         defaults: new { controller = "LearningDevelopment", action = "Index" }
+            // );
 
             app.MapControllerRoute(
                    name: "social",
                    pattern: "sustainability/social",
-                   defaults: new { controller = "Career", action = "LearningDevelopment", title = "social" }
+                   defaults: new { controller = "Career", action = "LearningDevelopment", title = "sustainability/social" }
            );
+    app.MapControllerRoute(
+                   name: "diversity-and-inclusion",
+                   pattern: "careers/diversity-and-inclusion",
+                      defaults: new { controller = "CSR", action = "Index", title = "diversity-and-inclusion"}
+               
+           );
+ app.MapControllerRoute(
+                   name: "wellbeing-and-benefits",
+                   pattern: "careers/wellbeing-and-benefits",
+                   defaults: new { controller = "Career", action = "LearningDevelopment", title = "wellbeing-and-benefits" }
+           );
+app.MapControllerRoute(
+                   name: "circular-products",
+                   pattern: "sustainability/circular-products",
+                   defaults: new { controller = "Career", action = "LearningDevelopment", title = "sustainability/circular-products" }
+           );
+           app.MapControllerRoute(
+                   name: "regenerative-processes",
+                   pattern: "sustainability/regenerative-processes",
+                   defaults: new { controller = "Career", action = "LearningDevelopment", title = "sustainability/regenerative-processes" }
+           );
+
+                   app.MapControllerRoute(
+                   name: "health-and-safety",
+                   pattern: "sustainability/health-and-safety",
+                   defaults: new { controller = "Career", action = "LearningDevelopment", title = "sustainability/health-and-safety" }
+           );
+  app.MapControllerRoute(
+                   name: "OurStrategy",
+                   pattern: "about-us/our-strategy",
+                   defaults: new { controller = "Career", action = "LearningDevelopment", title = "about-us/our-strategy" }
+           );
+
+  app.MapControllerRoute(
+                   name: "Manufacturing",
+                   pattern: "about-us/manufacturing",
+                   defaults: new { controller = "Career", action = "LearningDevelopment", title = "about-us/manufacturing" }
+           );
+
+
+  app.MapControllerRoute(
+                   name: "Quality-Safety",
+                   pattern: "about-us/quality-and-safety",
+                   defaults: new { controller = "Career", action = "LearningDevelopment", title = "about-us/quality-and-safety" }
+           );
+
+
+  app.MapControllerRoute(
+                   name: "Subsidiaries",
+                   pattern: "about-us/manufacturing/our-subsidiaries",
+                   defaults: new { controller = "CSR", action = "Index", title = "our-subsidiaries"}
+           );
+
+
 
             app.MapControllerRoute(
                    name: "careers",
@@ -82,11 +174,46 @@ namespace GBL_MVC.Routes
                  defaults: new { controller = "Sustainability", action = "SustainabilityReports", title = "sustainability-reports" }
             );
 
+            app.MapControllerRoute(
+                name: "sustainability-governance",
+                pattern: "sustainability/governance",
+                defaults: new
+                {
+                    controller = "Sustainability",
+                    action = "Governance",
+                    title = "sustainability/governance"
+                }
+            );
+
+            app.MapControllerRoute(
+                name: "awards-certifications",
+                pattern: "awards",
+                defaults: new { controller = "AwardsCertifications", action = "Index", title = "awards" }
+            );
+
+            app.MapControllerRoute(
+                name: "awards-and-certifications",
+                pattern: "/about-us/awards-and-certifications",
+                defaults: new { controller = "AwardsCertifications", action = "Index", title = "about-us/awards-and-certifications" }
+            );
+
+            // app.MapControllerRoute(
+            //     name: "sustainability-awards",
+            //     pattern: "sustainability/awards",
+            //     defaults: new { controller = "AwardsCertifications", action = "Index", title = "sustainability/awards" }
+            // );
+
 
             app.MapControllerRoute(
                  name: "press-release",
                  pattern: "media/press-release",
                  defaults: new { controller = "Media", action = "PressReleases", title = "press-release" }
+            );
+
+            app.MapControllerRoute(
+                name: "investors",
+                pattern: "investors",
+                defaults: new { controller = "InvestorRelations", action = "Index", title = "investors" }
             );
 
             app.MapControllerRoute(
@@ -97,7 +224,7 @@ namespace GBL_MVC.Routes
 
             app.MapControllerRoute(
                 name: "investor-shareholding-pattern",
-                pattern: "investor-relations/shareholding-pattern",
+                pattern: "investors/shareholding-pattern",
                 defaults: new
                 {
                     controller = "Investors",
@@ -105,10 +232,30 @@ namespace GBL_MVC.Routes
                     title = "shareholding-pattern"
                 }
             );
+   app.MapControllerRoute(
+                name: "investors-disclosures",
+                pattern: "investors/disclosures",
+                defaults: new
+                {
+                    controller = "Investors",
+                    action = "Pdflisting",
+                    title = "disclosures"
+                }
+            );
+ app.MapControllerRoute(
+                name: "postal-ballot",
+                pattern: "investors/postal-ballot",
+                defaults: new
+                {
+                    controller = "Investors",
+                    action = "Pdflisting",
+                    title = "postal-ballot"
+                }
+            );
 
             app.MapControllerRoute(
                 name: "investor-subsidiaries",
-                pattern: "investor-relations/subsidiaries",
+                pattern: "investors/subsidiaries",
                 defaults: new
                 {
                     controller = "Investors",
@@ -118,11 +265,119 @@ namespace GBL_MVC.Routes
             );
 
             app.MapControllerRoute(
+                name: "investor-policies",
+                pattern: "investors/policies",
+                defaults: new
+                {
+                    controller = "Investors",
+                    action = "Pdflisting",
+                    title = "policies"
+                }
+            );
+
+            app.MapControllerRoute(
+                name: "investor-code-of-conduct",
+                pattern: "investors/code-of-conduct",
+                defaults: new
+                {
+                    controller = "Investors",
+                    action = "Pdflisting",
+                    title = "code-of-conduct"
+                }
+            );
+
+            app.MapControllerRoute(
+                name: "corporate-governance",
+                pattern: "investors/corporate-governance",
+                defaults: new
+                {
+                    controller = "CorporateGovernance",
+                    action = "Index",
+                    title = "corporate-governance"
+                }
+            );
+
+            // Sectioned IR pages: CMS children become tabs (first 2 = articles + year filter).
+            // Point additional URLs at CorporateGovernance/Index to reuse this layout.
+            app.MapControllerRoute(
+                name: "investor-general-meeting",
+                pattern: "investors/general-meeting/{*title}",
+                defaults: new { controller = "CorporateGovernance", action = "Index" }
+            );
+
+            app.MapControllerRoute(
+                name: "Notice-of-meeting",
+                pattern: "investors/notice-of-meeting",
+                defaults: new
+                {
+                    controller = "CorporateGovernance",
+                    action = "Index",
+                    title = "notice-of-meeting"
+                }
+            );
+            app.MapControllerRoute(
+                name: "annual-reports-load",
+                pattern: "AnnualReports/LoadReports",
+                defaults: new { controller = "AnnualReports", action = "LoadReports" }
+            );
+
+            app.MapControllerRoute(
+                name: "investor-annual-report",
+                pattern: "investors/annual-reports",
+                defaults: new
+                {
+                    controller = "AnnualReports",
+                    action = "Index",
+                    title = "annual-reports"
+                }
+            );
+
+            app.MapControllerRoute(
+                name: "investor-annual-report-singular",
+                pattern: "investors/annual-report",
+                defaults: new
+                {
+                    controller = "AnnualReports",
+                    action = "Index",
+                    title = "annual-report"
+                }
+            );
+
+            app.MapControllerRoute(
+                name: "investor-quarterly-reports",
+                pattern: "investors/quarterly-reports",
+                defaults: new
+                {
+                    controller = "QuarterlyReports",
+                    action = "Index",
+                    title = "quarterly-reports"
+                }
+            );
+
+            app.MapControllerRoute(
+                name: "quarterly-reports",
+                pattern: "quarterly-reports",
+                defaults: new
+                {
+                    controller = "QuarterlyReports",
+                    action = "Index",
+                    title = "quarterly-reports"
+                }
+            );
+
+                 
+
+            app.MapControllerRoute(
                name: "media-coverage",
                pattern: "media/media-coverage",
                defaults: new { controller = "Media", action = "MediaCoverage", title = "media-coverage" }
           );
 
+            app.MapControllerRoute(
+               name: "stories-of-change",
+               pattern: "media/stories-of-change",
+               defaults: new { controller = "Media", action = "MediaCoverage", title = "stories-of-change" }
+          );
 
 
             app.MapControllerRoute(
@@ -139,6 +394,11 @@ namespace GBL_MVC.Routes
 
 
             app.MapControllerRoute(
+                 name: "stories-inside",
+                 pattern: "media/stories-of-change/{title?}",
+                 defaults: new { controller = "Media", action = "PressReleasesInside" }
+            );
+            app.MapControllerRoute(
                     name: "careers",
                     pattern: "careers",
                     defaults: new { controller = "Careers", action = "Index", title = "careers" }
@@ -149,6 +409,30 @@ namespace GBL_MVC.Routes
                 name: "LoadMoreSearch",
                 pattern: "Search/LoadMoreSearch",
                 defaults: new { controller = "Search", action = "LoadMoreSearch" }
+            );
+
+            app.MapControllerRoute(
+                name: "SearchSuggest",
+                pattern: "search/suggest",
+                defaults: new { controller = "Search", action = "Suggest" }
+            );
+
+            app.MapControllerRoute(
+                name: "SearchPopular",
+                pattern: "search/popular",
+                defaults: new { controller = "Search", action = "Popular" }
+            );
+
+            app.MapControllerRoute(
+                name: "SearchBrowse",
+                pattern: "search/browse",
+                defaults: new { controller = "Search", action = "Browse" }
+            );
+
+            app.MapControllerRoute(
+                name: "SearchTrack",
+                pattern: "search/track",
+                defaults: new { controller = "Search", action = "Track" }
             );
 
             app.MapControllerRoute(
@@ -254,24 +538,24 @@ namespace GBL_MVC.Routes
             app.MapControllerRoute(
                 name: "legal-disclaimer",
                 pattern: "disclaimer",
-                defaults: new { controller = "pagearticle", action = "article", id = "disclaimer" }
+                defaults: new { controller = "pagearticle", action = "article", title = "disclaimer" }
             );
 
             app.MapControllerRoute(
                 name: "privacy-policy",
                 pattern: "privacy-policy",
-                defaults: new { controller = "pagearticle", action = "article", id = "privacy-policy" }
+                defaults: new { controller = "pagearticle", action = "article", title = "privacy-policy" }
             );
 
             app.MapControllerRoute(
              name: "terms-of-use",
              pattern: "terms-of-use",
-             defaults: new { controller = "pagearticle", action = "article", id = "terms-of-use" }
+             defaults: new { controller = "pagearticle", action = "article", title = "terms-of-use" }
          );
             app.MapControllerRoute(
               name: "sitemap",
               pattern: "sitemap",
-              defaults: new { controller = "pagearticle", action = "article", id = "sitemap" }
+              defaults: new { controller = "pagearticle", action = "article", title = "sitemap" }
           );
 
 

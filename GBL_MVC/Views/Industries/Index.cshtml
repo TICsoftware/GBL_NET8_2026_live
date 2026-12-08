@@ -4,8 +4,12 @@
     var title = string.IsNullOrWhiteSpace(content.Title) ? "Industries we serve" : content.Title;
     var breadcrumb = string.IsNullOrWhiteSpace(content.BreadcrumbTitle) ? title : content.BreadcrumbTitle;
     var windowTitle = string.IsNullOrWhiteSpace(content.WindowTitle) ? title : content.WindowTitle;
-    var masthead = content.MastheadImage ?? "";
-    var mobileMasthead = string.IsNullOrWhiteSpace(content.MobileMastheadImage) ? masthead : content.MobileMastheadImage;
+    var defaultDesktop = Url.Content("~/Assets/images/banners/industries-we-serve-desktop.webp");
+    var defaultMobile = Url.Content("~/Assets/images/banners/industries-we-serve-mob.webp");
+    var masthead = !string.IsNullOrWhiteSpace(content.MastheadImage) ? content.MastheadImage! : defaultDesktop;
+    var mobileMasthead = !string.IsNullOrWhiteSpace(content.MobileMastheadImage)
+        ? content.MobileMastheadImage!
+        : (!string.IsNullOrWhiteSpace(content.MastheadImage) ? content.MastheadImage! : defaultMobile);
     var mastheadAlt = content.MastheadAlt ?? title;
     ViewData["Title"] = windowTitle;
 }
@@ -27,19 +31,13 @@
          <div class="inside-banner-inner banner-animation relative">
             <div class="overflow-hidden h-[75vh] sm:h-[700px] relative innerbanner-image-wrapper">
                <picture>
-                  @if (!string.IsNullOrWhiteSpace(masthead))
-                  {
-                      <source media="(min-width:1024px)" srcset="@masthead">
-                  }
-                  @if (!string.IsNullOrWhiteSpace(mobileMasthead))
-                  {
-                      <source media="(min-width:992px)" srcset="@mobileMasthead">
-                      <img src="@mobileMasthead"
-                           alt="@mastheadAlt"
-                           class="innerbanner-image absolute left-0 top-0 w-full h-full object-cover"
-                           loading="eager"
-                           fetchpriority="high">
-                  }
+                  @* Desktop masthead; always keep an <img> fallback so the banner never renders empty *@
+                  <source media="(min-width:1024px)" srcset="@masthead">
+                  <img src="@mobileMasthead"
+                       alt="@mastheadAlt"
+                       class="innerbanner-image absolute left-0 top-0 w-full h-full object-cover"
+                       loading="eager"
+                       fetchpriority="high">
                </picture>
                <div class="innerbanner-overlay"></div>
             </div>
@@ -88,66 +86,7 @@
               <h2 class="text-h2">Industry Portfolios</h2>
             </div>
 
-            <div class="filter-outer section-spacing-sm">
-                  <button type="button"
-                          class="filter-mobile-trigger"
-                          data-open-industry-filter
-                          aria-controls="industry-filter"
-                          aria-expanded="false">
-                     <span class="filter-mobile-trigger__icon" aria-hidden="true"></span>
-                     Refine by Filters
-                  </button>
-                  <div class="filter-mobile-backdrop" data-close-industry-filter></div>
-                  <form class="filter-inner" id="industry-filter" action="#" method="get">
-                     <div class="filter-mobile-sheet-head">
-                        <h2 class="filter-mobile-sheet-head__title">Set Filters</h2>
-                        <button type="button" class="filter-mobile-close" data-close-industry-filter aria-label="Close filters">&times;</button>
-                     </div>
-                     <div class="industry-filters-desktop">
-                     <div class="cselect">
-                        <label class="cselect-sr" for="filter-industry">Industry</label>
-                        <select id="filter-industry" name="industry" class="cselect-native">
-                           <option value="">Industry</option>
-                           @foreach (var item in Model.IndustryFilters)
-                           {
-                               <option value="@item.Id" selected="@(Model.IndustryId == item.Id)">@item.Name</option>
-                           }
-                        </select>
-                     </div>
-
-                     <div class="cselect">
-                        <label class="cselect-sr" for="filter-application">Application</label>
-                        <select id="filter-application" name="application" class="cselect-native">
-                           <option value="">Application</option>
-                           @foreach (var item in Model.ApplicationFilters)
-                           {
-                               <option value="@item.Id" selected="@(Model.ApplicationId == item.Id)">@item.Name</option>
-                           }
-                        </select>
-                     </div>
-
-                     <div class="cselect">
-                        <label class="cselect-sr" for="filter-product-categories">Product Categories</label>
-                        <select id="filter-product-categories" name="productCategories" class="cselect-native">
-                           <option value="">Product Categories</option>
-                           @foreach (var item in Model.CategoryFilters)
-                           {
-                               <option value="@item.Id" selected="@(Model.CategoryId == item.Id)">@item.Name</option>
-                           }
-                        </select>
-                     </div>
-
-                     <button type="submit" class="filter-submit">
-                        <span class="filter-submit-arrow" aria-hidden="true">&rarr;</span>
-                        Filter
-                     </button>
-                     </div>
-                     <div class="filter-mobile-sheet-foot">
-                        <button type="button" class="filter-mobile-clear" data-clear-industry-filter>Clear Filters</button>
-                        <button type="button" class="filter-mobile-apply" data-apply-industry-filter>Apply Filters</button>
-                     </div>
-                  </form>
-            </div>
+            @await Html.PartialAsync("~/Views/CommonComponent/_products_Finder.cshtml")
          </div>
       </div>
 
@@ -202,6 +141,12 @@
                     id="btnLoadMoreIndustries"
                     style="@(Model.TotalRecords > Model.PageSize ? "" : "display:none;")">
                <span class="site-btn__label">Load more</span>
+                  <span class="site-btn__arrow" aria-hidden="true">
+                     <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                              stroke-linejoin="round" />
+                     </svg>
+                  </span>
             </button>
          </div>
       </div>

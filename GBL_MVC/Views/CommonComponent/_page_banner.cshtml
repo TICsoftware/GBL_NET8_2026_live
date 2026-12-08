@@ -3,16 +3,25 @@
 @model ContentViewModel
 
 @{
-    var desktopImg = !string.IsNullOrWhiteSpace(Model?.MastheadImage) ? Model.MastheadImage :"/Assets/images/banners/blank-banner.webp";
-    var mobileImg = !string.IsNullOrWhiteSpace(Model?.MobileMastheadImage) ? Model.MobileMastheadImage :"/Assets/images/banners/blank-banner.webp";
-    var title = !string.IsNullOrWhiteSpace(Model?.ContHmpgTitle) ? Model.ContHmpgTitle : Model?.ContTitle ?? "";
-    var crumb = !string.IsNullOrWhiteSpace(Model?.BreadcrumPath) ? Model.BreadcrumPath.CleanParagraphTags() : "Products";
+    var desktopImg = !string.IsNullOrWhiteSpace(Model?.MastheadImage) ? Model.MastheadImage : "/Assets/images/banners/blank-banner.webp";
+    var mobileImg = !string.IsNullOrWhiteSpace(Model?.MobileMastheadImage) ? Model.MobileMastheadImage : "/Assets/images/banners/blank-banner.webp";
+    var contentTitle = !string.IsNullOrWhiteSpace(Model?.ContTitle) ? Model.ContTitle : Model?.ContHmpgTitle ?? "";
+    var title = !string.IsNullOrWhiteSpace(Model?.BannerTitle) ? Model.BannerTitle : contentTitle;
+    var requestPath = Context?.Request?.Path.Value ?? Model?.PageName ?? "";
+    var crumbFromCms = !string.IsNullOrWhiteSpace(Model?.BreadcrumPath) ? Model.BreadcrumPath.CleanParagraphTags() : "";
+    var crumb = BreadcrumbHelper.ForSustainability(requestPath, Model, crumbFromCms);
+    // var crumb = "";
+    if (string.IsNullOrWhiteSpace(crumb))
+    {
+        crumb = string.IsNullOrWhiteSpace(crumbFromCms) ? "Products" : crumbFromCms;
+    }
     var alt = !string.IsNullOrWhiteSpace(Model?.Masthead_image_Alt_text) ? Model.Masthead_image_Alt_text : title;
 }
 
 <section class="relative inside-banner-outer ">
     <div class="inside-banner-inner banner-animation relative">
         <!-- Banner -->
+        
         <div class="overflow-hidden h-[75vh] sm:h-131.25 relative innerbanner-image-wrapper">
             <!-- Parallax Image -->
             <picture>
@@ -36,6 +45,10 @@
                 <div class="max-w-4xl text-left  ">
                     @if (!string.IsNullOrWhiteSpace(title))
                     {
+                        if(!string.IsNullOrWhiteSpace(Model?.BreadcrumbTitle))
+                        {
+                          <span class="addon-section-title">@Model.BreadcrumbTitle.Trim()</span> 
+                        }
                         <h1 class="innerbanner-title text-h1 text-white">
                             @Html.Raw(title.CleanParagraphTags())
                         </h1>
@@ -49,7 +62,3 @@
         </div>
     </div>
 </section>
-
-
-
-

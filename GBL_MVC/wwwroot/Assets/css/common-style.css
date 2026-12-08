@@ -54,7 +54,7 @@ Title left | copy + CTA right
 .section-intro {
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(1.5rem, 4vw, 4rem);
+  /* gap: clamp(1.5rem, 4vw, 4rem); */
   align-items: start;
   justify-content: space-between;
 }
@@ -71,6 +71,28 @@ Title left | copy + CTA right
   gap: 1rem;
 }
 
+.left-right-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 700fr) minmax(0, 730fr);
+  gap: clamp(0rem, 4vw, 4rem);
+  align-items: start;
+  margin-bottom: 3rem;
+}
+.left-right-heading .text-h2 {
+  margin: 0 0 10px;
+}
+.left-right-heading > p:first-of-type{
+ font-size: var(--text-22, 1.375rem);
+}
+.left-right-heading p {
+  font-size: var(--text-p);
+  line-height: 1.45;
+  color: var(--color-gray-dark);
+}
+
+.left-right-heading p:last-child{ margin-bottom:0;}
+
+
 .section-intro__content p {
   margin: 0;
   font-size: var(--text-intro);
@@ -78,7 +100,7 @@ Title left | copy + CTA right
   color: #ccc;
 }
 
-.breadcrumb-nav{ margin-bottom:1rem;}
+.breadcrumb-nav{ margin-bottom:0rem;}
 
 .breadcrumb-nav,
 .breadcrumb-nav ol,
@@ -95,6 +117,10 @@ Title left | copy + CTA right
 
   .section-intro__title {
     flex: 0 1 38%;
+    min-width: 0;
+  }
+  .section-nointro__title {
+    flex: 0 1 100%;
     min-width: 0;
   }
 
@@ -117,7 +143,7 @@ Title left | copy + CTA right
 @media (max-width: 767px) {
   .section-intro {
     grid-template-columns: 1fr;
-    gap: 1rem;
+   
   }
 
   .section-intro__title .text-h2 {
@@ -244,7 +270,7 @@ INNER BANNER CSS
     display:inline-flex;
     align-items:center;
     gap:4px;
-    padding:6px 6px 6px 18px;
+    padding: 0.35rem 1rem;
     background:var(--color-primary);
     color:#fff;
     border-radius:10px;
@@ -278,7 +304,7 @@ INNER BANNER CSS
 }
 
 .fill-site-link:hover{
-    background:#ED1C24;
+   background: linear-gradient(90deg, #adb67c, #67815a);
 }
 
 .fill-site-link:hover .fill-site-link-arrow{
@@ -314,7 +340,7 @@ INNER BANNER CSS
   margin: 0;
   width: auto;
   max-width: 100%;
-  min-height: 2.75rem;
+  min-height: 2.25rem;
   padding: 0.6rem var(--btn-pad-x);
   overflow: hidden;
   box-sizing: border-box;
@@ -671,6 +697,17 @@ a:active > .site-btn--line::after {
   backface-visibility: hidden;
   transform: translate3d(0, 0, 0);
 }
+/* Split images that used to stick: fill the frame and do not shift */
+.parallax-wrap[data-parallax="off"] .parallax-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  transform: none;
+  will-change: auto;
+}
 .bg-parallax-section .parallax-wrap{
   position:absolute;
   inset:0;
@@ -729,7 +766,7 @@ IMAGE card COMMON CSS
 .image-card img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4.75 / 3;
   object-fit: cover;
 }
 
@@ -739,6 +776,10 @@ IMAGE card COMMON CSS
 
 
 @media all and (max-width: 1179px) {
+
+  .breadcrumb-nav, .breadcrumb-nav ol, .breadcrumb-nav li, .breadcrumb-nav a {
+    font-size: 13px;
+}
   
   .breadcrumb-nav ol {
     flex-wrap: wrap;

@@ -30,6 +30,7 @@ namespace GBL_BusinessLogic.BAL
                 ContId = row.Field<int?>("cont_id") ?? 0,
                 ContTitle = row.Field<string>("cont_title") ?? "",
                 ContHmpgTitle = row.Field<string>("cont_hmpg_title") ?? "",
+                BannerTitle = GetColumnString(row, "banner_title"),
                 Cont_intro = row.Field<string>("cont_intro") ?? "",
                 Cont_hmpg_intro = row.Field<string>("cont_hmpg_intro") ?? "",
                 Content = row.Table.Columns.Contains("content")
@@ -47,6 +48,10 @@ namespace GBL_BusinessLogic.BAL
                 Hmpg_thumbnail = row.Field<string>("Hmpg_thumbnail") ?? "",
                 Hmpg_thumbnail_alt_text = row.Field<string>("Hmpg_thumbnail_alt_text") ?? "",
                 Masthead_image_Alt_text = row.Field<string>("Masthead_alt_text") ?? "",
+                BackgroundImage = GetColumnString(row, "background_image_path"),
+                Background_image_Alt_text = FirstNonEmpty(
+                    GetColumnString(row, "Background_alt_text"),
+                    GetColumnString(row, "background_alt_text")),
                 CanonicalUrl = Config_Application_Website.GetMetaUrl(baseurl, canUrl),
                 ParentLink = row.Field<string>("parentLink") ?? "",
 
@@ -61,6 +66,7 @@ namespace GBL_BusinessLogic.BAL
                     ? row.Field<string>("Cont_Publication") ?? ""
                     : (row.Table.Columns.Contains("Publication") ? row.Field<string>("Publication") ?? "" : ""),
                 External_url = row.Field<string>("cont_external_url") ?? "",
+                BreadcrumbTitle = Convert.ToString(row["cont_breadcrumb_title"]) ?? "",
             };
         }
 
@@ -69,25 +75,32 @@ namespace GBL_BusinessLogic.BAL
             return table.AsEnumerable()
                 .GroupBy(x => new
                 {
+                    cont_id = Convert.ToInt32(x["cont_id"]),
                     GroupId = x.Field<Guid>("context_group_id").ToString(),
                     Sequence = Convert.ToInt32(x["component_sequence"]),
                     IsBlock = Convert.ToInt32(x["is_block"])
                 })
                 .Select(group => new ComponentGroup
                 {
+                    cont_id = group.Key.cont_id,
                     GroupId = group.Key.GroupId,
-
+                    Sequence = group.Key.Sequence,
                     Fields = group.Select(row => new ComponentField
                     {
+                        cont_id = group.Key.cont_id,
                         GroupId = group.Key.GroupId,
                         FieldName = row.Field<string>("field_name") ?? "",
                         FieldKey = row.Field<string>("name_key") ?? "",
                         FieldValue = row.Field<string>("field_value") ?? "",
-                        ImagePath = row.Field<string>("component_image_path") ?? "",
+                        ImagePath = FirstNonEmpty(
+                            GetColumnString(row, "component_image_path"),
+                            GetColumnString(row, "File_path"),
+                            GetColumnString(row, "field_media_path")),
                         sequence = group.Key.Sequence,
-                        IsBlock = group.Key.IsBlock
-                    }).ToList()
+                        IsBlock = group.Key.IsBlock,
+                        context_parent_id = row.Table.Columns.Contains("context_parent_id") ? row.Field<int>("context_parent_id") : 0,
 
+                    }).ToList()
                 }).OrderBy(x => x.Fields.First().sequence).ToList();
         }
 
@@ -121,8 +134,10 @@ namespace GBL_BusinessLogic.BAL
                 return new ComponentModel
                 {
                     GroupId = group.GroupId,
-                    Title = Config_Application_Website.GetValue(dict, "Title", "Component Title"),
-                    Intro = Config_Application_Website.GetValue(dict, "Intro", "Component Intro"),
+                    cont_id = group.cont_id,
+                    context_parent_id = group.Fields.FirstOrDefault()?.context_parent_id ?? 0,
+                    Title = Config_Application_Website.GetValue(dict, "Title", "Component Title", "component title", "Component main title", "Main title"),
+                    Intro = Config_Application_Website.GetValue(dict, "Intro", "Component Intro", "component intro", "Component intro"),
                     HmpgIntro = Config_Application_Website.GetValue(dict, "Landing intro", "Component Landing intro"),
                     DisplayTitle = Config_Application_Website.GetValue(dict, "Component Display title"),
                     BlockDisplayTitle = Config_Application_Website.GetValue(dict, "Display title"),
@@ -133,6 +148,17 @@ namespace GBL_BusinessLogic.BAL
                     ComponentbackgroundAltText = Config_Application_Website.GetValue(dict, "Component background image alt"),
                     ThumbnailImage = Config_Application_Website.GetPath(group, "Thumbnail Image"),
                     ThumbnailAltText = Config_Application_Website.GetValue(dict, "thumbnail image alt"),
+                    MastheadImage = Config_Application_Website.GetPath(
+                        group,
+                        "Masthead Image",
+                        "masthead image",
+                        "Masthead image"),
+                    MastheadAltText = Config_Application_Website.GetValue(
+                        dict,
+                        "Masthead image alt",
+                        "masthead image alt",
+                        "Masthead Image alt",
+                        "Masthead_alt_text"),
                     Url = Config_Application_Website.GetValue(dict, "Url", "Component URL"),
                     Url_Text = Config_Application_Website.GetValue(dict, "Url text", "Component URL text"),
                     component_Url2 = Config_Application_Website.GetValue(dict, "component url 2", "Component URL 2"),
@@ -144,7 +170,7 @@ namespace GBL_BusinessLogic.BAL
                     Component_Icon2_Image = Config_Application_Website.GetPath(group, "component icon 2"),
                     Component_Icon3_Image = Config_Application_Website.GetPath(group, "component icon image 3"),
                     Component_Icon_alt_Image = Config_Application_Website.GetPath(group, "component icon image alt"),
-                    Popup_Content = Config_Application_Website.GetValue(dict, "popup content"),
+                    Popup_Content = Config_Application_Website.GetValue(dict, "popup content", "popup intro", "Popup intro"),
                     Popup_Display_Title = Config_Application_Website.GetValue(dict, "Popup Display title"),
                     Sequence = Config_Application_Website.GetIntValue(dict, "Sequence"),
                     IsBlock = group.Fields.First().IsBlock,
@@ -153,6 +179,8 @@ namespace GBL_BusinessLogic.BAL
                     Component_Button_Title2 = Config_Application_Website.GetValue(dict, "component button title 2", "Component Button Title 2"),
                     Component_right_image = Config_Application_Website.GetPath(group, "Component right image"),
                     Component_Right_image_alt = Config_Application_Website.GetValue(dict, "Component Right image alt"),
+                    Component_RHS_intro = Config_Application_Website.GetValue(dict, "Component RHS intro", "component RHS intro", "RHS intro"),
+                    Component_LHS_intro = Config_Application_Website.GetValue(dict, "Component LHS intro", "component LHS intro", "LHS intro"),
                     Component_Designation = Config_Application_Website.GetValue(dict, "component designation"),
                     Component_Designation2 = Config_Application_Website.GetValue(dict, "Component designation 2"),
                     Designation = Config_Application_Website.GetValue(dict, "Designation"),
@@ -182,5 +210,86 @@ namespace GBL_BusinessLogic.BAL
             .ToList();
 
         }
+
+        protected static string GetColumnString(DataRow row, string columnName)
+        {
+            if (row?.Table == null || !row.Table.Columns.Contains(columnName) || row[columnName] == DBNull.Value)
+            {
+                return "";
+            }
+
+            return row[columnName]?.ToString()?.Trim() ?? "";
+        }
+
+        protected static string FirstNonEmpty(params string[] values)
+        {
+            foreach (var value in values)
+            {
+                if (!string.IsNullOrWhiteSpace(value)) return value;
+            }
+
+            return "";
+        }
+
+        /// <summary>
+        /// Builds a separate ComponentModel list for every distinct component_sequence.
+        /// </summary>
+        public Dictionary<int, List<ComponentModel>> MapComponentsBySequence(List<ComponentGroup> groupedData)
+        {
+            var result = new Dictionary<int, List<ComponentModel>>();
+            if (groupedData == null || groupedData.Count == 0)
+                return result;
+
+            foreach (var seq in groupedData.Select(g => g.Sequence).Distinct().OrderBy(s => s))
+            {
+                var list = MapComponents(groupedData, seq);
+                foreach (var item in list)
+                {
+                    if (item.Sequence <= 0)
+                        item.Sequence = seq;
+                }
+                result[seq] = list;
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Builds a separate ComponentModel list for every distinct context_master_id.
+        /// </summary>
+        public Dictionary<int, List<ComponentModel>> MapComponentsByContextMasterId(List<ComponentGroup> groupedData)
+        {
+            var result = new Dictionary<int, List<ComponentModel>>();
+            if (groupedData == null || groupedData.Count == 0)
+                return result;
+
+            var mapped = groupedData
+                .Select(g => g.Sequence)
+                .Distinct()
+                .OrderBy(seq => seq)
+                .SelectMany(seq =>
+                {
+                    var list = MapComponents(groupedData, seq);
+                    foreach (var item in list)
+                    {
+                        if (item.Sequence <= 0)
+                            item.Sequence = seq;
+                    }
+                    return list;
+                })
+                .ToList();
+
+            foreach (var parentId in mapped.Select(x => x.context_parent_id).Distinct().OrderBy(id => id))
+            {
+                result[parentId] = mapped
+                    .Where(x => x.context_parent_id == parentId)
+                    .OrderBy(x => x.IsBlock)
+                    .ThenBy(x => x.Sequence)
+                    .ToList();
+            }
+
+            return result;
+        }
+
     }
 }

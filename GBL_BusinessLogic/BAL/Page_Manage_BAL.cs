@@ -44,6 +44,7 @@ namespace GBL_BusinessLogic.BAL
                 {
                     ContId = Convert.ToInt32(row["cont_id"]),
                     ContTitle = Convert.ToString(row["cont_title"]),
+                    BannerTitle = row.Table.Columns.Contains("banner_title") ? Convert.ToString(row["banner_title"]) ?? "" : "",
                     Cont_intro = Convert.ToString(row["cont_intro"]),
                     Cont_hmpg_intro = Convert.ToString(row["cont_hmpg_intro"]),
                     Content = Convert.ToString(row["content"]),
@@ -59,7 +60,8 @@ namespace GBL_BusinessLogic.BAL
                     Hmpg_thumbnail = row.Field<string>("Hmpg_thumbnail") ?? "",
                     Hmpg_thumbnail_alt_text = row.Field<string>("Hmpg_thumbnail_alt_text") ?? "",
                     CanonicalUrl = Config_Application_Website.GetMetaUrl(baseurl, canUrl),
-                    cont_meta_image = Config_Application_Website.GetMetaUrl(baseurl, Image)
+                    cont_meta_image = Config_Application_Website.GetMetaUrl(baseurl, Image),
+                    BreadcrumbTitle = Convert.ToString(row["cont_breadcrumb_title"]) ?? "",
                 };
 
 
@@ -195,6 +197,8 @@ namespace GBL_BusinessLogic.BAL
 
             return model;
         }
+
+        
 
 
     }

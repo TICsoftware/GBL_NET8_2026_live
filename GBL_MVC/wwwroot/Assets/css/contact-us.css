@@ -67,20 +67,35 @@ lines up to one 4-column rhythm across groups.
   display: grid;
   grid-template-columns: repeat(var(--span), minmax(0, 1fr));
   gap: var(--office-gap);
+  padding-bottom: 1.25rem;
 }
 
 /* ---------- Card ---------- */
 .office-card {
   display: flex;
   flex-direction: column;
+  position: relative;
+  isolation: isolate;
   height: 100%;
+  overflow: visible;
   background: var(--color-white);
-  box-shadow: 0 2px 16px rgba(40, 43, 49, 0.1);
-  transition: box-shadow 0.35s var(--ease), transform 0.35s var(--ease);
+  transition: transform 0.35s var(--ease);
+}
+
+.office-card::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  width: 96%;
+  bottom: -20px;
+  z-index: -1;
+  height: 22px;
+  pointer-events: none;
+  background: url("../images/card-shadow.png") center / 100% 100% no-repeat;
+  opacity: 0.25;
 }
 
 .office-card:hover {
-  box-shadow: 0 10px 28px rgba(40, 43, 49, 0.14);
   transform: translateY(-3px);
 }
 
@@ -306,20 +321,35 @@ lines up to one 4-column rhythm across groups.
   display: grid;
   grid-template-columns: repeat(var(--span), minmax(0, 1fr));
   gap: var(--office-gap);
+  padding-bottom: 1.25rem;
 }
 
 /* ---------- Card ---------- */
 .office-card {
   display: flex;
   flex-direction: column;
+  position: relative;
+  isolation: isolate;
   height: 100%;
+  overflow: visible;
   background: var(--color-white);
-  box-shadow: 0 2px 16px rgba(40, 43, 49, 0.1);
-  transition: box-shadow 0.35s var(--ease), transform 0.35s var(--ease);
+  transition: transform 0.35s var(--ease);
+}
+
+.office-card::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  width: 96%;
+  bottom: -20px;
+  z-index: -1;
+  height: 22px;
+  pointer-events: none;
+  background: url("../images/card-shadow.png") center / 100% 100% no-repeat;
+  opacity: 0.25;
 }
 
 .office-card:hover {
-  box-shadow: 0 10px 28px rgba(40, 43, 49, 0.14);
   transform: translateY(-3px);
 }
 
@@ -545,20 +575,35 @@ lines up to one 4-column rhythm across groups.
   display: grid;
   grid-template-columns: repeat(var(--span), minmax(0, 1fr));
   gap: var(--office-gap);
+  padding-bottom: 1.25rem;
 }
 
 /* ---------- Card ---------- */
 .office-card {
   display: flex;
   flex-direction: column;
+  position: relative;
+  isolation: isolate;
   height: 100%;
+  overflow: visible;
   background: var(--color-white);
-  box-shadow: 0 2px 16px rgba(40, 43, 49, 0.1);
-  transition: box-shadow 0.35s var(--ease), transform 0.35s var(--ease);
+  transition: transform 0.35s var(--ease);
+}
+
+.office-card::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  width: 96%;
+  bottom: -20px;
+  z-index: -1;
+  height: 22px;
+  pointer-events: none;
+  background: url("../images/card-shadow.png") center / 100% 100% no-repeat;
+  opacity: 0.25;
 }
 
 .office-card:hover {
-  box-shadow: 0 10px 28px rgba(40, 43, 49, 0.14);
   transform: translateY(-3px);
 }
 
@@ -784,20 +829,35 @@ lines up to one 4-column rhythm across groups.
   display: grid;
   grid-template-columns: repeat(var(--span), minmax(0, 1fr));
   gap: var(--office-gap);
+  padding-bottom: 1.25rem;
 }
 
 /* ---------- Card ---------- */
 .office-card {
   display: flex;
   flex-direction: column;
+  position: relative;
+  isolation: isolate;
   height: 100%;
+  overflow: visible;
   background: var(--color-white);
-  box-shadow: 0 2px 16px rgba(40, 43, 49, 0.1);
-  transition: box-shadow 0.35s var(--ease), transform 0.35s var(--ease);
+  transition: transform 0.35s var(--ease);
+}
+
+.office-card::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  width: 96%;
+  bottom: -20px;
+  z-index: -1;
+  height: 22px;
+  pointer-events: none;
+  background: url("../images/card-shadow.png") center / 100% 100% no-repeat;
+  opacity: 0.25;
 }
 
 .office-card:hover {
-  box-shadow: 0 10px 28px rgba(40, 43, 49, 0.14);
   transform: translateY(-3px);
 }
 
@@ -818,6 +878,7 @@ lines up to one 4-column rhythm across groups.
   flex-direction: column;
   flex: 1 1 auto;
   padding: 1.25rem 1.1rem 1.25rem;
+  background: #f8f8f8;
 }
 
 .office-card__name {
@@ -969,6 +1030,44 @@ Pill-style fields on a light-gray panel. HTML + CSS only (no JS).
   font-weight: 700;
   line-height: 1.15;
   color: var(--color-primary);
+}
+
+/* Image left (5 cols), form right (7 cols). The image always matches the form's height
+   (object-fit: cover), so it stays aligned when error messages make the form taller.
+   Source image: portrait 4:5 (~1200x1500), subject near the centre. */
+.contact-query__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: stretch;
+}
+
+.contact-query__media {
+  position: relative;
+  overflow: hidden;
+  min-height: 100%;
+  background: var(--color-gray);
+}
+
+.contact-query__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Tablet / mobile: image becomes a 16:9 banner above the form */
+@media (max-width: 991px) {
+  .contact-query__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-query__media {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
 }
 
 /* Gray panel */
@@ -1350,6 +1449,8 @@ select.cf-field__control:valid ~ .cf-field__label {
   display: block;
 }
 
+.contact-offices-outer {padding-bottom: 0;}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 767px) {
   .contact-form__grid {
@@ -1390,5 +1491,29 @@ select.cf-field__control:valid ~ .cf-field__label {
   .cf-field__label,
   .cf-field__chevron {
     transition: none;
+  }
+}
+
+.office-group,
+#submit-query {
+  scroll-margin-top: calc(var(--header-bar-h, 88px) + 1rem);
+}
+
+.office-group,
+#submit-query {
+  scroll-margin-top: calc(var(--header-bar-h, 88px) + 1rem);
+}
+
+
+
+/* 125% zoom */
+@media screen and (min-width: 1025px) and (-webkit-min-device-pixel-ratio:1.25),screen and (min-width:1025px) and (min-resolution:120dpi) {
+  .office-group__title {font-size: var(--text-p);}
+}
+
+
+@media (min-width: 1200px) and (max-width: 1366px) {
+.office-group__title {
+    font-size: 15px;
   }
 }

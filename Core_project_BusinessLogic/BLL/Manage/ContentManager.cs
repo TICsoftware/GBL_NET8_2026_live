@@ -391,8 +391,16 @@ public class ContentManager : Content_DAL
                 objcontent.window_title = ds.Tables[0].Rows[0]["cont_window_title"].ToString() ?? "";
                 objcontent.sequence = ds.Tables[0].Rows[0]["cont_sequence"] == DBNull.Value ? 0 : Convert.ToInt32(ds.Tables[0].Rows[0]["cont_sequence"].ToString());
                 objcontent.displaydate = ds.Tables[0].Rows[0]["cont_displaydate"] == DBNull.Value ? null : Convert.ToDateTime(ds.Tables[0].Rows[0]["cont_displaydate"].ToString());
+                objcontent.banner_title = ds.Tables[0].Rows[0]["banner_title"] == DBNull.Value ? "" : ds.Tables[0].Rows[0]["banner_title"].ToString();
                 objcontent.search_url = ds.Tables[0].Rows[0]["cont_search_url"].ToString() ?? "";
-                objcontent.isSearch = Convert.ToInt32((bool)ds.Tables[0].Rows[0]["isSearch"] ? 1 : 0);
+                if (ds.Tables[0].Rows[0]["isSearch"] == DBNull.Value)
+                {
+                    objcontent.isSearch = 0;
+                }
+                else
+                {
+                    objcontent.isSearch = Convert.ToInt32((bool)ds.Tables[0].Rows[0]["isSearch"] ? 1 : 0);
+                }
                 objcontent.hmpg_intro = ds.Tables[0].Rows[0]["cont_hmpg_intro"].ToString() ?? "";
                 objcontent.intro = ds.Tables[0].Rows[0]["cont_intro"].ToString() ?? "";
                 objcontent.content = ds.Tables[0].Rows[0]["content"].ToString() ?? "";
@@ -401,10 +409,10 @@ public class ContentManager : Content_DAL
                 objcontent.page_schema = ds.Tables[0].Rows[0]["page_schema"].ToString() ?? "";
                 objcontent.metaexpiry = ds.Tables[0].Rows[0]["cont_metaexpiry"] == DBNull.Value ? null : Convert.ToDateTime(ds.Tables[0].Rows[0]["cont_metaexpiry"].ToString());
                 objcontent.external_url = ds.Tables[0].Rows[0]["cont_external_url"].ToString() ?? "";
-                objcontent.IsExternal = Convert.ToInt32(ds.Tables[0].Rows[0]["cont_IsExternal"].ToString());
+                objcontent.IsExternal = ds.Tables[0].Rows[0]["cont_IsExternal"] == DBNull.Value ? 0 : Convert.ToInt32(ds.Tables[0].Rows[0]["cont_IsExternal"].ToString());
                 objcontent.ByLine = ds.Tables[0].Rows[0]["cont_ByLine"].ToString() ?? "";
                 objcontent.Publication = ds.Tables[0].Rows[0]["Cont_Publication"].ToString() ?? "";
-                objcontent.top_icon = Convert.ToInt32(ds.Tables[0].Rows[0]["cont_top_icon"].ToString());
+                objcontent.top_icon = ds.Tables[0].Rows[0]["cont_top_icon"] == DBNull.Value ? 0 : Convert.ToInt32(ds.Tables[0].Rows[0]["cont_top_icon"].ToString());
                 objcontent.Thumb_image_id = ds.Tables[0].Rows[0]["Hmpg_thumbnail_Media_id"] == DBNull.Value ? 0 : Convert.ToInt32(ds.Tables[0].Rows[0]["Hmpg_thumbnail_Media_id"].ToString());
                 objcontent.Thumb_image_alttext = ds.Tables[0].Rows[0]["Hmpg_thumbnail_alt_text"].ToString() ?? "";
                 objcontent.Small_Icon_Thumb_image_id = ds.Tables[0].Rows[0]["Small_icon_Media_id"] == DBNull.Value ? 0 : Convert.ToInt32(ds.Tables[0].Rows[0]["Small_icon_Media_id"].ToString());
@@ -510,13 +518,51 @@ public class ContentManager : Content_DAL
     }
 
 
-    public Manage_List_CMS_page CMS_Published_List(int cont_id, string search, int language_id, int current_page, int Content_Type_ID = 1, int pagesize = 25)
+    public Manage_List_CMS_page CMS_Published_List(int cont_id, string search, int language_id, int current_page, int Content_Type_ID = 1, int pagesize = 25, string breadcrumbSearch = "")
     {
         DataSet ds = new();
         Manage_List_CMS_page obj = new();
         try
         {
-            ds = List_Published_DAL(cont_id, search, language_id, current_page, Content_Type_ID, pagesize);
+            ds = List_Published_DAL(cont_id, search, language_id, current_page, Content_Type_ID, pagesize, breadcrumbSearch);
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+                obj.sections = new();
+                foreach (DataRow dr in ds.Tables[0].Rows)
+                {
+                    obj.sections.Add(
+                        new CMS_Page_detail
+                        {
+                            Id = Convert.ToInt32(dr["cont_id"]),
+                            Title = dr["cont_title"].ToString(),
+                            Breadcrumb_title = dr["cont_breadcrumb_title"] == DBNull.Value ? "" : dr["cont_breadcrumb_title"].ToString(),
+                            Parent_title = dr["parent_title"].ToString(),
+                            Language = dr["Language_Name"].ToString(),
+                            Created_date = Convert.ToDateTime(dr["cont_createdate"].ToString()),
+                            Updated_date = dr["cont_updatedt"] == DBNull.Value ? null : Convert.ToDateTime(dr["cont_updatedt"].ToString()),
+                            Status = Convert.ToInt32(dr["cont_status"]),
+                            IsReprocessed = dr["reprocess_Id"] == DBNull.Value ? 0 : 1
+                        });
+                }
+                obj.Sections_no_of_pages = Convert.ToInt32(ds.Tables[1].Rows[0]["Section_page_count"].ToString());
+            }
+
+            return obj;
+        }
+        catch (System.Exception)
+        {
+            throw;
+        }
+    }
+
+    
+    public Manage_List_CMS_page List_Inactive_Content_BAL(int cont_id, string search, int language_id, int current_page, int Content_Type_ID = 1, int pagesize = 25)
+    {
+        DataSet ds = new();
+        Manage_List_CMS_page obj = new();
+        try
+        {
+            ds = List_Inactive_Content_DAL(cont_id, search, language_id, current_page, Content_Type_ID, pagesize);
             if (ds.Tables[0].Rows.Count > 0)
             {
                 obj.sections = new();
@@ -545,6 +591,7 @@ public class ContentManager : Content_DAL
             throw;
         }
     }
+
 
     public void Update_Content_Status_BAL(int cont_id, int status, int userid)
     {
@@ -701,8 +748,16 @@ public class ContentManager : Content_DAL
                 objcontent.window_title = ds.Tables[0].Rows[0]["cont_window_title"].ToString() ?? "";
                 objcontent.sequence = ds.Tables[0].Rows[0]["cont_sequence"] == DBNull.Value ? 0 : Convert.ToInt32(ds.Tables[0].Rows[0]["cont_sequence"].ToString());
                 objcontent.displaydate = ds.Tables[0].Rows[0]["cont_displaydate"] == DBNull.Value ? null : Convert.ToDateTime(ds.Tables[0].Rows[0]["cont_displaydate"].ToString());
+                objcontent.banner_title = ds.Tables[0].Rows[0]["banner_title"] == DBNull.Value ? "" : ds.Tables[0].Rows[0]["banner_title"].ToString();
                 objcontent.search_url = ds.Tables[0].Rows[0]["cont_search_url"].ToString() ?? "";
-                objcontent.isSearch = Convert.ToInt32((bool)ds.Tables[0].Rows[0]["isSearch"] ? 1 : 0);
+                if (ds.Tables[0].Rows[0]["isSearch"] == DBNull.Value)
+                {
+                    objcontent.isSearch = 0;
+                }
+                else
+                {
+                    objcontent.isSearch = Convert.ToInt32((bool)ds.Tables[0].Rows[0]["isSearch"] ? 1 : 0);
+                }
                 objcontent.hmpg_intro = ds.Tables[0].Rows[0]["cont_hmpg_intro"].ToString() ?? "";
                 objcontent.intro = ds.Tables[0].Rows[0]["cont_intro"].ToString() ?? "";
                 objcontent.content = ds.Tables[0].Rows[0]["content"].ToString() ?? "";
@@ -711,10 +766,10 @@ public class ContentManager : Content_DAL
                 objcontent.page_schema = ds.Tables[0].Rows[0]["page_schema"].ToString() ?? "";
                 objcontent.metaexpiry = ds.Tables[0].Rows[0]["cont_metaexpiry"] == DBNull.Value ? null : Convert.ToDateTime(ds.Tables[0].Rows[0]["cont_metaexpiry"].ToString());
                 objcontent.external_url = ds.Tables[0].Rows[0]["cont_external_url"].ToString() ?? "";
-                objcontent.IsExternal = Convert.ToInt32(ds.Tables[0].Rows[0]["cont_IsExternal"].ToString());
+                objcontent.IsExternal = ds.Tables[0].Rows[0]["cont_IsExternal"] == DBNull.Value ? 0 : Convert.ToInt32(ds.Tables[0].Rows[0]["cont_IsExternal"].ToString());
                 objcontent.ByLine = ds.Tables[0].Rows[0]["cont_ByLine"].ToString() ?? "";
                 objcontent.Publication = ds.Tables[0].Rows[0]["Cont_Publication"].ToString() ?? "";
-                objcontent.top_icon = Convert.ToInt32(ds.Tables[0].Rows[0]["cont_top_icon"].ToString());
+                objcontent.top_icon = ds.Tables[0].Rows[0]["cont_top_icon"] == DBNull.Value ? 0 : Convert.ToInt32(ds.Tables[0].Rows[0]["cont_top_icon"].ToString());
                 objcontent.Thumb_image_id = ds.Tables[0].Rows[0]["Hmpg_thumbnail_Media_id"] == DBNull.Value ? 0 : Convert.ToInt32(ds.Tables[0].Rows[0]["Hmpg_thumbnail_Media_id"].ToString());
                 objcontent.Thumb_image_alttext = ds.Tables[0].Rows[0]["Hmpg_thumbnail_alt_text"].ToString() ?? "";
                 objcontent.Small_Icon_Thumb_image_id = ds.Tables[0].Rows[0]["Small_icon_Media_id"] == DBNull.Value ? 0 : Convert.ToInt32(ds.Tables[0].Rows[0]["Small_icon_Media_id"].ToString());
@@ -854,6 +909,55 @@ public class ContentManager : Content_DAL
                 }
             }
             return objsections;
+        }
+        catch (System.Exception)
+        {
+            throw;
+        }
+    }
+
+    public int Add_Files_bal(List<CMS_File_details> Uploadfiles, int userid, out string message)
+    {
+        int status = 0;
+        DataTable dt = new();
+        message = "";
+        try
+        {
+            foreach (CMS_File_details objfile in Uploadfiles)
+            {
+                dt = Add_File_dal(objfile, userid);
+                if (dt.Rows.Count > 0)
+                {
+                    status = Convert.ToInt32(dt.Rows[0]["result"]);
+                    if (status == 0)
+                    {
+                        message = message + "<br/>" + objfile.Uploadfilename + " already exists";
+                    }
+                }
+            }
+            return status;
+        }
+        catch (System.Exception)
+        {
+            throw;
+        }
+
+    }
+
+
+    public int Publish_Content_BAL(int cont_id, int user_id, out string cont_title)
+    {
+        DataTable dt = new();
+        cont_title = "";
+        try
+        {
+            dt = Publish_Content_DAL(cont_id, user_id);
+            if (dt.Rows.Count > 0)
+            {
+                cont_title = dt.Rows[0]["cont_title"].ToString() ?? "";
+                return Convert.ToInt32(dt.Rows[0]["result"].ToString());
+            }
+            return 0;
         }
         catch (System.Exception)
         {

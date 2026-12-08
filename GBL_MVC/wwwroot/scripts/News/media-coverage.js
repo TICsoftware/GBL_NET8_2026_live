@@ -40,6 +40,16 @@ $(function () {
         }
     }
 
+    function refreshNewsCardEffects(root) {
+        if (typeof window.refreshNewsCardFill === "function") {
+            window.refreshNewsCardFill(root || $grid[0]);
+            return;
+        }
+        if (typeof window.bindNewsCardFill === "function") {
+            window.bindNewsCardFill(root || $grid[0]);
+        }
+    }
+
     function loadArticles(reset) {
         if (loading || !loadUrl) return;
 
@@ -62,11 +72,19 @@ $(function () {
             success: function (response) {
                 if (currentRequestId !== requestId) return;
 
+                const previous = reset ? [] : $grid.children().toArray();
+
                 if (reset) {
                     $grid.html(response.html);
                 } else {
                     $grid.append(response.html);
                 }
+
+                const fresh = reset
+                    ? $grid.find(".industry-product-card").toArray()
+                    : $grid.children().toArray().filter(function (el) {
+                        return previous.indexOf(el) === -1;
+                    });
 
                 page = requestedPage;
                 totalCount = parseInt(response.totalCount, 10) || 0;
@@ -74,10 +92,20 @@ $(function () {
                 $grid.attr("data-total-count", totalCount);
 
                 updateButton();
+
+                if (reset && typeof window.refreshNewsCardMotion === "function") {
+                    window.refreshNewsCardMotion($grid[0]);
+                } else if (typeof window.bindNewsCardScroll === "function") {
+                    window.bindNewsCardScroll(fresh);
+                } else if (typeof window.animateNewsCards === "function") {
+                    window.animateNewsCards(fresh);
+                } else {
+                    refreshNewsCardEffects($grid[0]);
+                }
             },
             error: function (xhr) {
                 console.error(
-                    "Error loading press releases:",
+                    "Error loading media coverage:",
                     xhr.responseText
                 );
             },

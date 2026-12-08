@@ -45,6 +45,7 @@
    <link rel="stylesheet" href="~/Assets/css/insidepage-style.css" asp-append-version="true" />
    <link rel="stylesheet" href="~/Assets/css/swiper-bundle.min.css" asp-append-version="true" />
    <link rel="stylesheet" href="~/Assets/css/careers-style.css" asp-append-version="true" />
+   <link rel="stylesheet" href="~/Assets/css/leadership.css" asp-append-version="true" />
 }
 
 
@@ -63,6 +64,11 @@
    <section class="relative overflow-hidden section-spacing page-intro-outer bg-gray">
       <div class="container">
          <div class="page-intro-inner intro-lg text-center">
+             @if (!string.IsNullOrWhiteSpace(Model.Content.Cont_intro))
+            {
+                @Html.Raw(Model.Content.Cont_intro)
+            }
+          
             @Html.Raw(Model.Content.Content)
          </div>
       </div>
@@ -79,13 +85,142 @@
 }
 <!--Why Join END-->
 
-
 <!--Life at Godavari-->
 @if (Model?.Life_at_Godavari_List != null && Model.Life_at_Godavari_List.Any())
 {
    @await Html.PartialAsync("~/Views/CommonComponent/_careers_left_right_image_intro.cshtml", Model.Life_at_Godavari_List)
 }
 <!--Life at Godavari END-->
+<!-- Our People-Centric Culture -->
+@if (Model?.People_Centric_Culture_List != null && Model.People_Centric_Culture_List.Any())
+{
+   var culture = Model.People_Centric_Culture_List.FirstOrDefault(x => x.IsBlock == 0)
+      ?? Model.People_Centric_Culture_List.First();
+   var cultureImage = !string.IsNullOrWhiteSpace(culture.ComponentThumbnail)
+      ? culture.ComponentThumbnail
+      : culture.ThumbnailImage;
+   var cultureAlt = !string.IsNullOrWhiteSpace(culture.ComponentThumbnailAltText)
+      ? culture.ComponentThumbnailAltText
+      : culture.Title;
+
+   <section class="peopleCulture" aria-labelledby="people-culture-title">
+      <div class="peopleCulture-layout">
+         <div class="peopleCulture-copy">
+            <h2 id="people-culture-title" class="text-h2">@culture.Title</h2>
+            @if (!string.IsNullOrWhiteSpace(culture.Intro))
+            {
+               @Html.Raw(culture.Intro)
+            }
+         </div>
+         @if (!string.IsNullOrWhiteSpace(cultureImage))
+         {
+            <div class="peopleCulture-mosaic">
+               <img src="@cultureImage" alt="@cultureAlt">
+            </div>
+         }
+      </div>
+   </section>
+}
+<!-- Our People-Centric Culture END --> 
+
+<!-- People of Godavari -->
+@if (Model?.People_of_Godavari_List != null && Model.People_of_Godavari_List.Any())
+{
+   var peopleSection = Model.People_of_Godavari_List.FirstOrDefault(x => x.IsBlock == 0)
+      ?? Model.People_of_Godavari_List.First();
+   var peopleCards = Model.People_of_Godavari_List
+      .Where(x => x.IsBlock == 1)
+      .OrderBy(x => x.Sequence)
+      .ToList();
+
+   <section class="peopleOf section-spacing" aria-labelledby="people-of-title">
+      <div class="container">
+         <div class="peopleOf-head">
+            <h2 id="people-of-title" class="text-h2">@peopleSection.Title</h2>
+            @if (peopleCards.Count > 1)
+            {
+               <div class="peopleOf-nav">
+                  <button type="button" class="peopleOf-btn peopleOf-btn--prev" aria-label="Previous story">
+                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M15 5L8 12l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                     </svg>
+                  </button>
+                  <button type="button" class="peopleOf-btn peopleOf-btn--next" aria-label="Next story">
+                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                     </svg>
+                  </button>
+               </div>
+            }
+         </div>
+      </div>
+
+      @if (peopleCards.Any())
+      {
+         <div class="container-fluid peopleOf-bleed">
+            <div class="swiper peopleOf-swiper">
+               <div class="swiper-wrapper">
+                  @foreach (var item in peopleCards)
+                  {
+                     var cardImage = !string.IsNullOrWhiteSpace(item.ThumbnailImage)
+                        ? item.ThumbnailImage
+                        : item.ComponentThumbnail;
+                     var cardAlt = !string.IsNullOrWhiteSpace(item.ThumbnailAltText)
+                        ? item.ThumbnailAltText
+                        : item.Title;
+
+                     <article class="swiper-slide peopleOf-card" role="button" tabindex="0" aria-haspopup="dialog">
+                        <div class="peopleOf-card__frame">
+                           <div class="peopleOf-card__media">
+                              @if (!string.IsNullOrWhiteSpace(cardImage))
+                              {
+                                 <img src="@cardImage" alt="@cardAlt">
+                              }
+                           </div>
+                           <div class="peopleOf-card__body">
+                              <h3>@item.Title</h3>
+                              @if (!string.IsNullOrWhiteSpace(item.Intro))
+                              {
+                                 <p class="peopleOf-card__quote">@Html.Raw(item.Intro.CleanParagraphTags())</p>
+                              }
+                              <div class="peopleOf-card__story" hidden>
+                                 @if (!string.IsNullOrWhiteSpace(item.Popup_Content))
+                                 {
+                                    @Html.Raw(item.Popup_Content)
+                                 }
+                              </div>
+                           </div>
+                        </div>
+                     </article>
+                  }
+               </div>
+            </div>
+         </div>
+      }
+   </section>
+
+   <dialog class="leader-modal" id="people-modal" aria-labelledby="people-modal-name">
+      <div class="leader-modal__backdrop" data-people-close></div>
+      <div class="leader-modal__panel">
+         <button type="button" class="leader-modal__close" data-people-close aria-label="Close story">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+         </button>
+         <div class="leader-modal__scroll" data-lenis-prevent tabindex="-1">
+            <div class="leader-modal__media">
+               <div class="leader-modal__photo">
+                  <img src="" alt="" data-people-modal-photo>
+               </div>
+            </div>
+            <div class="leader-modal__content">
+               <h2 class="leader-modal__name" id="people-modal-name" data-people-modal-name></h2>
+               <p class="leader-modal__role" data-people-modal-quote></p>
+               <span class="leader-modal__rule" aria-hidden="true"></span>
+               <div class="leader-modal__bio" data-people-modal-story></div>
+            </div>
+         </div>
+      </div>
+   </dialog>
+}
 
 <!--Ready to Shape the Future-->
 @if (Model?.Career_CTA_List != null && Model.Career_CTA_List.Any())

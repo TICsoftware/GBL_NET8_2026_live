@@ -6,6 +6,9 @@
     var content = Model?.Content;
     var totalCount = Model?.TotalCount ?? 0;
     var pageSize = GBL_BusinessLogic.BAL.Investors_BAL.DefaultPageSize;
+    var years = Model?.Year_List ?? new List<GBL_BusinessLogic.Entity.DropdownModel>();
+    var selectedYear = Model?.SelectedYear ?? "";
+    var sectionTitle = content?.ContTitle ?? "Documents";
 }
 
 @section head {
@@ -35,7 +38,8 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/Assets/css/insidepage-style.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/Assets/css/news-style.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Assets/css/industries-filter.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Assets/css/corporate-governance-intro.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Assets/css/investor-pdf.css" asp-append-version="true" />
 }
 
@@ -44,23 +48,50 @@
     @await Html.PartialAsync("~/Views/CommonComponent/_page_banner.cshtml", Model.Content)
 }
 
-<section class="cg-docs section-spacing">
+<section class="cg-docs section-spacing bg-gray">
     <div class="container">
-        <p class="fh-year-filter__empty" data-investor-empty hidden>No documents found.</p>
+        <div class="cg-docs__head justify-end">
+            @* <h2 class="text-h2 title-animation">@sectionTitle</h2> *@
+            @if (years.Count > 0)
+            {
+                <div class="cg-year-filter">
+                    <label class="fh-year-filter__label" for="investor-year">Filter by year</label>
+                    <div class="cselect">
+                        <select id="investor-year" name="year" class="cselect-native" data-investor-year>
+                            @foreach (var year in years)
+                            {
+                                if (year.Value == selectedYear)
+                                {
+                                    <option value="@year.Value" selected>@year.Text</option>
+                                }
+                                else
+                                {
+                                    <option value="@year.Value">@year.Text</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+            }
+        </div>
 
+        <p class="fh-year-filter__empty" data-investor-empty @(totalCount == 0 ? null : "hidden")>No documents found.</p>
+
+        @* Server already filters by FY via Get_Investor_Pdf_Articles_List — do not re-hide in the partial. *@
         <ul id="DivContent"
             class="cg-docs__grid card-list-items"
             data-investor-grid
             data-page-size="@pageSize"
             data-total-count="@totalCount"
             data-content-id="@(content?.ContId ?? 0)"
+            data-year="@selectedYear"
             data-load-url="@Url.Action("LoadPdfs", "Investors")">
             @await Html.PartialAsync("_investor_pdf_list", Model?.SectionArticles_List ?? new List<GBL_BusinessLogic.Entity.ArticleModel>())
         </ul>
 
-        <div class="news-load-more" data-investor-load-more-wrap @(totalCount > pageSize ? null : "hidden")>
+        <div class="news-load-more" data-investor-load-more-wrap hidden>
             <button type="button" class="site-btn site-btn--fill" data-investor-load-more>
-                <span class="site-btn__label">Load More</span>
+                <span class="site-btn__label">Load more</span>
                 <span class="site-btn__arrow" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none">
                         <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"

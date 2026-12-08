@@ -47,6 +47,9 @@ public class cms_Content
     public string? Hmpg_intro { get; set; }
 
     [ValidateNever]
+    public string? Banner_title { get; set; }
+
+    [ValidateNever]
     public string? Content { get; set; }
 
     [Required(ErrorMessage = "Page name is required.")]
@@ -170,6 +173,7 @@ public class Page_detail
 {
     public int Id { get; set; }
     public string? Title { get; set; }
+    public string? Breadcrumb_title { get; set; }
     public string? Parent_title { get; set; }
     public string? Language { get; set; }
     public DateTime Created_date { get; set; }
@@ -183,6 +187,7 @@ public class CMS_pages
 {
     public int? current_page { get; set; }
     public string? searchquery { get; set; }
+    public string? breadcrumbquery { get; set; }
     public int section_id { get; set; }
     public int subSection_id { get; set; }
     public int language_id { get; set; }
@@ -198,6 +203,7 @@ public class CMS_pages
     public List<Page_detail>? articles_list { get; set; }
     public int? article_no_of_pages { get; set; }
     public int Content_Type_ID { get; set; }
+    public int Content_Status { get; set; }
     public List<SelectListItem>? Language_sections { get; set; }
     public List<SelectListItem>? Language_subSections { get; set; }
 }

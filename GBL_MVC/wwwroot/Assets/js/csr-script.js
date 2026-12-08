@@ -1,0 +1,270 @@
+document.addEventListener("DOMContentLoaded", function () {
+  var stats = document.querySelector(".csr-stats");
+  if (!stats) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+
+  var items = stats.querySelectorAll(".csr-stat");
+  if (!items.length) return;
+
+  gsap.registerPlugin(ScrollTrigger);
+  var stScroller = window.matchMedia("(max-width: 992px)").matches
+    ? window
+    : document.documentElement;
+
+  var tl = gsap.timeline({
+    defaults: { force3D: true, ease: "power2.out" },
+    scrollTrigger: {
+      id: "csr-impact-rise",
+      trigger: stats,
+      scroller: stScroller,
+      start: "top 90%",
+      end: "top 45%",
+      scrub: 1.15,
+      invalidateOnRefresh: true
+    }
+  });
+
+  items.forEach(function (item, i) {
+    tl.fromTo(
+      item,
+      { autoAlpha: 0, y: 80 },
+      { autoAlpha: 1, y: 0, duration: 1, immediateRender: true },
+      i * 0.16
+    );
+  });
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+  var panel = document.querySelector(".csr-progress__panel");
+  if (!panel) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+
+  var pieces = [];
+  var copy = panel.querySelector(".csr-progress__copy");
+  if (copy) pieces.push(copy);
+  panel.querySelectorAll(".csr-sdg").forEach(function (tile) {
+    pieces.push(tile);
+  });
+  if (!pieces.length) return;
+
+  gsap.registerPlugin(ScrollTrigger);
+  var stScroller = window.matchMedia("(max-width: 992px)").matches
+    ? window
+    : document.documentElement;
+
+  var tl = gsap.timeline({
+    defaults: { force3D: true, ease: "power2.out" },
+    scrollTrigger: {
+      id: "csr-progress-rise",
+      trigger: panel,
+      scroller: stScroller,
+      start: "top 90%",
+      end: "top 50%",
+      scrub: 1.15,
+      invalidateOnRefresh: true
+    }
+  });
+
+  pieces.forEach(function (piece, i) {
+    tl.fromTo(
+      piece,
+      { autoAlpha: 0, y: 70 },
+      { autoAlpha: 1, y: 0, duration: 1, immediateRender: true },
+      i * 0.18
+    );
+  });
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+  var grid = document.querySelector(".csr-approach .csr-grid");
+  if (!grid) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+
+  var cards = grid.querySelectorAll(".csr-approach-card");
+  if (cards.length < 2) return;
+
+  gsap.registerPlugin(ScrollTrigger);
+  var stScroller = window.matchMedia("(max-width: 992px)").matches
+    ? window
+    : document.documentElement;
+
+  var tl = gsap.timeline({
+    defaults: { force3D: true, ease: "power2.out" },
+    scrollTrigger: {
+      id: "csr-approach-card-rise",
+      trigger: grid,
+      scroller: stScroller,
+      start: "top 90%",
+      end: "top 68%",
+      scrub: 0.4,
+      invalidateOnRefresh: true
+    }
+  });
+
+  cards.forEach(function (card, i) {
+    tl.fromTo(
+      card,
+      { autoAlpha: 0, y: 140 },
+      { autoAlpha: 1, y: 0, duration: 0.85, immediateRender: true },
+      i * 0.1
+    );
+  });
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+  var grid = document.querySelector(".csr-focus-grid");
+  if (!grid) return;
+
+  var cards = Array.from(grid.querySelectorAll(":scope > .csr-focus-card"));
+  if (cards.length < 2) return;
+
+  var riseTl = null;
+
+  function playCardRise() {
+    if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.registerPlugin(ScrollTrigger);
+    if (riseTl) {
+      if (riseTl.scrollTrigger) riseTl.scrollTrigger.kill();
+      riseTl.kill();
+      riseTl = null;
+    }
+    gsap.set(cards, { clearProps: "transform,opacity,visibility" });
+    var stScroller = window.matchMedia("(max-width: 992px)").matches
+      ? window
+      : document.documentElement;
+    riseTl = gsap.timeline({
+      defaults: { force3D: true, ease: "power2.out" },
+      scrollTrigger: {
+        id: "csr-focus-card-rise",
+        trigger: grid,
+        scroller: stScroller,
+        start: "top 90%",
+        end: "top 52.6%",
+        scrub: 0.715,
+        invalidateOnRefresh: true
+      }
+    });
+    cards.forEach(function (card, i) {
+      riseTl.fromTo(
+        card,
+        { autoAlpha: 0, y: 140 },
+        { autoAlpha: 1, y: 0, duration: 0.85, immediateRender: true },
+        i * 0.1
+      );
+    });
+  }
+
+  function killCardRise() {
+    if (riseTl) {
+      if (riseTl.scrollTrigger) riseTl.scrollTrigger.kill();
+      riseTl.kill();
+      riseTl = null;
+    }
+    if (typeof gsap !== "undefined") {
+      gsap.set(cards, { clearProps: "transform,opacity,visibility" });
+    }
+  }
+
+  if (typeof Swiper === "undefined") {
+    playCardRise();
+    return;
+  }
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var swiper = null;
+  var controlsEl = null;
+  var wrapperEl = null;
+  var isSlider = null;
+  var resizeTimer = 0;
+  var SLIDER_MAX = 767;
+
+  function wrap() {
+    if (wrapperEl) return;
+    wrapperEl = document.createElement("div");
+    wrapperEl.className = "swiper-wrapper";
+    cards.forEach(function (card) {
+      card.classList.add("swiper-slide");
+      wrapperEl.appendChild(card);
+    });
+    grid.appendChild(wrapperEl);
+    grid.classList.add("swiper", "csr-focus-grid--slider");
+
+    controlsEl = document.createElement("div");
+    controlsEl.className = "csr-focus-slider-controls";
+    controlsEl.innerHTML =
+      '<button type="button" class="csr-focus-nav csr-focus-nav--prev" aria-label="Previous focus area">' +
+      '<span aria-hidden="true">&larr;</span></button>' +
+      '<div class="swiper-pagination csr-focus-pagination"></div>' +
+      '<button type="button" class="csr-focus-nav csr-focus-nav--next" aria-label="Next focus area">' +
+      '<span aria-hidden="true">&rarr;</span></button>';
+    grid.insertAdjacentElement("afterend", controlsEl);
+  }
+
+  function unwrap() {
+    if (!wrapperEl) return;
+    cards.forEach(function (card) {
+      card.classList.remove("swiper-slide");
+      grid.appendChild(card);
+    });
+    wrapperEl.remove();
+    wrapperEl = null;
+    if (controlsEl) {
+      controlsEl.remove();
+      controlsEl = null;
+    }
+    grid.classList.remove("swiper", "csr-focus-grid--slider");
+  }
+
+  function enable() {
+    if (swiper) return;
+    wrap();
+    swiper = new Swiper(grid, {
+      slidesPerView: 1,
+      spaceBetween: 16,
+      speed: reduceMotion ? 0 : 450,
+      watchOverflow: true,
+      navigation: {
+        prevEl: controlsEl.querySelector(".csr-focus-nav--prev"),
+        nextEl: controlsEl.querySelector(".csr-focus-nav--next"),
+      },
+      pagination: {
+        el: controlsEl.querySelector(".csr-focus-pagination"),
+        clickable: true,
+      },
+    });
+  }
+
+  function disable() {
+    if (swiper) {
+      swiper.destroy(true, true);
+      swiper = null;
+    }
+    unwrap();
+  }
+
+  function apply() {
+    var want = window.innerWidth <= SLIDER_MAX;
+    if (want === isSlider) {
+      if (want && swiper) swiper.update();
+      return;
+    }
+    isSlider = want;
+    if (want) {
+      killCardRise();
+      enable();
+    } else {
+      disable();
+      playCardRise();
+    }
+  }
+
+  apply();
+  window.addEventListener("resize", function () {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(apply, 120);
+  });
+});

@@ -48,13 +48,17 @@ public class InvestorsController : Controller
     public async Task<IActionResult> LoadPdfs(
         int contentId,
         int pageNumber = 1,
-        int pageSize = Investors_BAL.DefaultPageSize)
+        int pageSize = Investors_BAL.DefaultPageSize,
+        int? year = null)
     {
         try
         {
             if (pageSize < 1) pageSize = Investors_BAL.DefaultPageSize;
 
-            var result = _bal.GetPdfListing_page_wise_BAL(contentId, pageNumber, pageSize);
+            var result = _bal.GetPdfListing_page_wise_BAL(contentId, pageNumber, pageSize, year);
+
+            // FY is applied in the SP; keep partial unfiltered so title/date FY mismatch cannot hide rows.
+            ViewData["PdfYear"] = null;
 
             var html = await _partialViewRenderer.RenderPartialToStringAsync(
                 this,

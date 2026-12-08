@@ -10,7 +10,7 @@ using GBL_BusinessLogic;
 
 namespace GBL_BusinessLogic.BAL
 {
-    public class Media_BAL : BasePageBAL
+    public class Media_BAL : Media_DAL
     {
         public Media_BAL(IConfiguration configuration) : base(configuration)
         {
@@ -179,6 +179,69 @@ namespace GBL_BusinessLogic.BAL
             return list;
         }
 
+        public MediaModel GetMediaKit_BAL(string pagename, int languageId, int geographyId)
+        {
+            Dictionary<int, List<ComponentModel>> Component_Lists = [];
+            var model = new MediaModel();
+            var ds = GetContentComponentData_DAL(pagename, languageId, geographyId);
+
+            if (ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+            {
+                model.Content = MapContent(ds.Tables[0].Rows[0]);
+
+                var ds_subsection = GetSubSections_AllComponents_DAL(model.Content.ContId, languageId);
+
+                if (ds_subsection.Tables.Count >= 1 && ds_subsection.Tables[0].Rows.Count > 0)
+                {
+                    model.Section_List = Config_Application_Website.MapArticleList(ds_subsection.Tables[0]);
+
+                    if (ds_subsection.Tables.Count >= 2 && ds_subsection.Tables[1].Rows.Count > 0)
+                    {
+                        var groupedData = GetGroupedComponents(ds_subsection.Tables[1]);
+                        Component_Lists = MapComponentsByContextMasterId(groupedData);
+                        model.Subsections_Components = Component_Lists
+                                .OrderBy(kv => kv.Key)
+                                .SelectMany(kv => kv.Value)
+                                .ToList();
+                    }
+                }
+
+
+
+            }
+            Component_Lists = [];
+            var ds_leadership = GetLeadershipComponents_DAL(502, languageId, geographyId);
+            if (ds_leadership.Tables.Count >= 1 && ds_leadership.Tables[0].Rows.Count > 0)
+            {
+                var groupedData = GetGroupedComponents(ds_leadership.Tables[0]);
+                Component_Lists = MapComponentsBySequence(groupedData);
+
+                // Flat ordered list (all sequences) for views that still use Subsections_Components
+                model.Leadership_Components = Component_Lists
+                    .OrderBy(kv => kv.Key)
+                    .SelectMany(kv => kv.Value)
+                    .ToList();
+            }
+
+            var ds_reports = Get_Annual_Sustainability_Reports_DAL(languageId, geographyId);
+            List<ArticleModel> articles = [];
+            if (ds_reports.Tables.Count >= 1 && ds_reports.Tables[0].Rows.Count > 0)
+            {
+                articles = Config_Application_Website.MapArticleList(ds_reports.Tables[0]);
+                model.Annual_sustainability_reports = articles;
+                if (ds_reports.Tables[1].Rows.Count > 0)
+                {
+                    articles = Config_Application_Website.MapArticleList(ds_reports.Tables[1]);
+                    foreach(var item in articles)
+                    {
+                        model.Annual_sustainability_reports.Add(item);
+                    }
+                }
+
+            }
+
+            return model;
+        }
 
 
     }

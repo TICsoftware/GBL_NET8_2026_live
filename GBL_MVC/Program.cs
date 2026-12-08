@@ -90,6 +90,7 @@ builder.Services.Configure<Microsoft.AspNetCore.Http.Features.FormOptions>(optio
 
 
 builder.Services.AddScoped<PartialViewRenderer>();
+builder.Services.AddScoped<GBL_MVC.Services.ProductFinderService>();
 
 var app = builder.Build();
 
@@ -221,6 +222,13 @@ var redirects = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
     { "^/Contact-Us$", "/contact-us" },
 
     { "^home$", "/" },
+
+    // Investors — old shareholder / general-meeting paths
+    { "^investors/shareholder-information/general-meeting/notice-of-meeting/?$", "/investors/general-meeting/notice-of-meeting" },
+    { "^investors/shareholder-information/general-meeting/outcome-of-meeting/?$", "/investors/general-meeting/outcome-of-meeting" },
+    { "^investors/shareholder-information/general-meeting/?$", "/investors/general-meeting/notice-of-meeting" },
+    { "^investors/shareholder-information/?$", "/investors" },
+    { "^investors/general-meeting/?$", "/investors/general-meeting/notice-of-meeting" },
 
     // Any other old .html URL → Home page
     { "^.*\\.html$", "/" }

@@ -42,17 +42,25 @@ $(document).ready(function () {
                     $("#Country").val("India");
                     $("#CountryCode").val("+91");
                     $(".enquiry-country__value").text("India");
+                    $(".enquiry-country__btn, .enquiry-phone__code-btn").removeClass("is-selected");
                     $(".enquiry-phone__code-value").text("+91");
-                    $(".enquiry-phone__flag").text("🇮🇳");
+                    $(".enquiry-phone__flag").html('<img src="/Assets/images/flags/in.svg" alt="" width="22" height="16">');
                     $('[data-valmsg-for]').text("");
 
                     $("#enquiryMessage").html(
                         '<div class="cu-form-alert cu-form-alert--success">' + response.message + "</div>"
                     );
 
-                    $("html, body").animate({
-                        scrollTop: $("#enquiryMessage").offset().top - 100
-                    }, 500);
+                    var $modalScroll = $("#enquiryMessage").closest(".enquiry-modal__scroll");
+                    if ($modalScroll.length) {
+                        $modalScroll.animate({
+                            scrollTop: Math.max(0, $("#enquiryMessage").position().top - 24)
+                        }, 400);
+                    } else {
+                        $("html, body").animate({
+                            scrollTop: $("#enquiryMessage").offset().top - 100
+                        }, 500);
+                    }
                 } else {
                     if (response && response.errors) {
                         $.each(response.errors, function (key, msg) {

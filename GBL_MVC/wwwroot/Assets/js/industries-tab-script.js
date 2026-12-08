@@ -17,11 +17,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var CARD_RISE = {
     y: 140,           /* start offset (px) below the rest position */
-    duration: 1.15,   /* rise length on the scrub timeline */
-    stagger: 0.28,    /* delay between cards in the same row */
-    scrub: 1.15,      /* catch-up so motion follows the scrollbar */
+    duration: 0.85,   /* rise length on the scrub timeline */
+    stagger: 0.1,    /* delay between cards in the same row */
+    scrub: 0.4,      /* catch-up so motion follows the scrollbar */
     listStart: "top 90%",
-    listEnd: "top 38%"
+    listEnd: "top 68%"
   };
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -57,7 +57,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     var wrapRect = tabsWrap.getBoundingClientRect();
     var tabRect = tab.getBoundingClientRect();
-    var x = tabRect.left - wrapRect.left;
+    /* + scrollLeft: on mobile the tab row scrolls sideways, and the thumb lives in the scrolled content */
+    var x = tabRect.left - wrapRect.left + tabsWrap.scrollLeft;
     var width = tabRect.width;
 
     if (!canAnimate || !animate) {
@@ -135,7 +136,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     var grid = panel.querySelector(".industry-product-grid");
     var cards = grid
-      ? Array.from(grid.querySelectorAll(".industry-product-card"))
+      ? Array.from(grid.querySelectorAll(".industry-product-card")).filter(function (card) {
+          return !card.hidden;
+        })
       : [];
     if (!cards.length) return;
 
@@ -188,6 +191,20 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   /** Show the panel that matches the clicked tab. */
+  /* Mobile: if the tab row scrolls sideways, centre the chosen tab in it.
+     Scrolls only the tab row (never the page), so it doesn't fight smooth-scroll. */
+  function revealTab(tab, animate) {
+    if (!tabsWrap || tabsWrap.scrollWidth <= tabsWrap.clientWidth + 1) return;
+    var target = tab.offsetLeft - (tabsWrap.clientWidth - tab.offsetWidth) / 2;
+    var max = tabsWrap.scrollWidth - tabsWrap.clientWidth;
+    target = Math.max(0, Math.min(max, target));
+    if (typeof tabsWrap.scrollTo === "function") {
+      tabsWrap.scrollTo({ left: target, behavior: animate ? "smooth" : "auto" });
+    } else {
+      tabsWrap.scrollLeft = target;
+    }
+  }
+
   function activateTab(tab, animate) {
     var id = tab.getAttribute("data-tab");
     var nextPanel = null;
@@ -206,6 +223,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     moveThumb(tab, animate);
+    revealTab(tab, animate);
 
     if (nextPanel && canAnimate) {
       requestAnimationFrame(function () {
@@ -215,8 +233,10 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   tabs.forEach(function (tab) {
-    tab.addEventListener("click", function () {
+    tab.addEventListener("click", function (event) {
+      if (tab.tagName === "A") return;
       if (tab.classList.contains("is-active")) return;
+      event.preventDefault();
       activateTab(tab, true);
     });
   });
@@ -226,6 +246,43 @@ document.addEventListener("DOMContentLoaded", function () {
   }) || tabs[0];
 
   if (startTab) activateTab(startTab, false);
+
+  /* Edge fades (CSS mask): flag each side that still has tabs scrolled out of view */
+  function updateTabFades() {
+    if (!tabsWrap) return;
+    var max = tabsWrap.scrollWidth - tabsWrap.clientWidth;
+    var left = tabsWrap.scrollLeft;
+    tabsWrap.classList.toggle("has-more-left", max > 1 && left > 2);
+    tabsWrap.classList.toggle("has-more-right", max > 1 && left < max - 2);
+  }
+
+  /* Arrow buttons on top of the fades (mobile only via CSS): tap to slide the tab row.
+     Convenience only — swipe and keyboard still work — so they stay out of the tab order. */
+  function addTabArrow(dir) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "industry-tabs__arrow industry-tabs__arrow--" + dir;
+    btn.setAttribute("aria-hidden", "true");
+    btn.tabIndex = -1;
+    btn.addEventListener("click", function () {
+      var step = Math.max(120, tabsWrap.clientWidth * 0.6) * (dir === "prev" ? -1 : 1);
+      if (typeof tabsWrap.scrollBy === "function") {
+        tabsWrap.scrollBy({ left: step, behavior: reduceMotion ? "auto" : "smooth" });
+      } else {
+        tabsWrap.scrollLeft += step;
+      }
+    });
+    if (dir === "prev") tabsWrap.insertBefore(btn, tabsWrap.firstChild);
+    else tabsWrap.appendChild(btn);
+  }
+
+  if (tabsWrap) {
+    addTabArrow("prev");
+    addTabArrow("next");
+    tabsWrap.addEventListener("scroll", updateTabFades, { passive: true });
+    window.addEventListener("resize", updateTabFades);
+    updateTabFades();
+  }
 
   window.addEventListener("load", refreshTriggers);
   window.setTimeout(refreshTriggers, 400);
@@ -296,15 +353,4 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   bindMediaParallax(activeProductPanel());
-
-  /* Rebind after tab AJAX injects product cards (images / animations). */
-  document.addEventListener("industryProductsLoaded", function (e) {
-    var panel = (e && e.detail && e.detail.panel) || activeProductPanel();
-    if (!panel) return;
-    requestAnimationFrame(function () {
-      bindProductRise(panel, true);
-      bindMediaParallax(panel);
-      refreshTriggers();
-    });
-  });
 });

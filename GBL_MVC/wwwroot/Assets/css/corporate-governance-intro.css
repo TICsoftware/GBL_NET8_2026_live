@@ -1,3 +1,63 @@
+
+.governance-copy {
+  max-width: min(75vw, 1100px);
+  width: 100%;
+  margin-inline: auto;
+  text-align: left;
+  color: var(--color-primary, #282b31);
+}
+
+.governance-copy p,
+.governance-copy li {
+  font-size: var(--text-p);
+  line-height: 1.55;
+  text-align: left;
+  color: inherit;
+}
+
+.governance-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.governance-copy .list-icon,
+.governance-copy ul {
+  width: 100%;
+  max-width: 100%;
+  margin: 1.25rem 0;
+  padding: 0;
+  text-align: left;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.governance-copy .list-icon li,
+.governance-copy ul li {
+  position: relative;
+  margin: 0;
+  padding-left: 1rem;
+  color: var(--color-primary, #282b31);
+}
+
+.governance-copy .list-icon li::before,
+.governance-copy ul li::before {
+  content: "";
+  position: absolute;
+  top: 0.65em;
+  left: 0;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--color-secondary, #67815a);
+}
+
+@media all and (max-width: 1179px) {
+  .governance-copy {
+    max-width: min(100vw, 1100px);
+  }
+}
+
 .cg-jump {
   position: sticky;
   top: var(--header-h, 88px);
@@ -25,35 +85,74 @@
 }
 
 .cg-jump__nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.85rem;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0;
+  max-width: 100%;
+  padding: 0.5rem;
+  border: 1px solid rgba(40, 43, 49, 0.16);
+  border-radius: 999px;
+  background: var(--color-white, #fff);
+  vertical-align: middle;
+}
+
+.cg-jump__thumb {
+  position: absolute;
+  top: 0.5rem;
+  left: 0;
+  z-index: 0;
+  height: calc(100% - 1rem);
+  border-radius: 999px;
+  background: var(--color-secondary, #67815a);
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), width 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
 }
 
 .cg-jump__btn {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3rem;
-  padding: 1rem 2rem;
-  background: var(--color-secondary, #67815a);
-  color: #fff;
-  font-size: var(--text-18, 18px);
-  line-height: 1.2;
+  min-height: 2.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-primary, #282b31);
+  font-size: var(--text-22);
+  font-weight: 400;
+  line-height: 1.15;
   text-decoration: none;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: color 0.35s ease;
 }
 
 .cg-jump__btn:hover,
-.cg-jump__btn:focus-visible,
+.cg-jump__btn:focus-visible {
+  background: transparent;
+  color: var(--color-primary, #282b31);
+}
+
 .cg-jump__btn.is-active {
-  background: var(--color-primary, #282b31);
+  background: var(--color-secondary, #67815a);
   color: #fff;
+}
+
+.cg-jump__nav.is-ready .cg-jump__btn.is-active {
+  background: transparent;
 }
 
 .cg-jump__btn:focus-visible {
   outline: 2px solid var(--color-primary, #282b31);
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cg-jump__thumb {
+    transition: none;
+  }
 }
 
 .cg-docs {
@@ -64,8 +163,39 @@
   margin: 0 0 1.6rem;
 }
 
+.cg-docs__head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem 1.5rem;
+  flex-wrap: wrap;
+  margin: 0 0 1.6rem;
+}
+
+.cg-docs__head .text-h2 {
+  margin: 0;
+  margin-right: auto;
+}
+
+.cg-docs__head .cg-year-filter {
+  margin-left: auto;
+}
+
+.cg-year-filter {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  position: relative;
+  z-index: 5;
+}
+
+.cg-year-filter .cselect-trigger,
+.cg-year-filter .cselect-native {
+  min-width: 12.5rem;
+}
+
 .fh-year-filter {
-  padding-block: clamp(2.25rem, 4vw, 3.5rem);
+  padding-block: clamp(1.5rem, 4vw, 1.5rem);
 }
 
 .fh-year-filter .container {
@@ -100,8 +230,9 @@
   display: none;
 }
 
-.cg-docs__grid > [hidden] {
-  display: none;
+.cg-docs__grid > [hidden],
+.cg-committees > [hidden] {
+  display: none !important;
 }
 
 .cg-docs__grid {
@@ -109,8 +240,33 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2rem;
   margin: 0;
-  padding: 0;
+  padding: 0 0 1.25rem;
   list-style: none;
+}
+
+.cg-docs__grid > .card-rise {
+  position: relative;
+  isolation: isolate;
+  /* padding-bottom: 22px; */
+}
+
+.cg-docs__grid > .card-rise > .cg-doc {
+  overflow: visible;
+}
+
+/* Shadow sits on the link, which is the piece that rises, so the
+   shadow stays under the card after Load More. */
+.cg-docs__grid > .card-rise > .cg-doc::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  width: 96%;
+  bottom: -22px;
+  z-index: -1;
+  height: 22px;
+  pointer-events: none;
+  background: url("../images/card-shadow.png") center / 100% 100% no-repeat;
+  opacity: 0.25;
 }
 
 .cg-doc {
@@ -118,14 +274,28 @@
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
+  position: relative;
+  overflow: hidden;
   min-height: 4.75rem;
   height: 100%;
   padding: 1rem 1.15rem;
   background: var(--color-gray, #f4f4f4);
   color: var(--color-primary, #282b31);
   text-decoration: none;
-  transform: scale(1);
-  transition: background-color 0.35s ease, color 0.35s ease, transform 0.35s ease;
+  --card-fill: var(--color-card);
+  transition:
+    color 0.45s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color 0.45s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.cg-doc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--card-card);
+  pointer-events: none;
+  clip-path: circle(0px at var(--hx, 50%) var(--hy, 50%));
 }
 
 .cg-docs--muted {
@@ -136,39 +306,39 @@
   background: #fff;
 }
 
-.cg-docs__grid > .card-rise:hover,
-.cg-docs__grid > .card-rise:focus-within {
-  position: relative;
-  z-index: 1;
-}
-
-.cg-doc:hover,
-.cg-doc:focus-visible,
-.cg-docs--muted .cg-doc:hover,
-.cg-docs--muted .cg-doc:focus-visible {
-  background: var(--color-secondary, #67815a);
-  color: #fff;
-  transform: scale(1.04);
-}
-
 .cg-doc:focus-visible {
   outline: 2px solid var(--color-primary, #282b31);
   outline-offset: 2px;
 }
 
+.cg-doc__title {
+  position: relative;
+  z-index: 2;
+}
+
 .cg-doc__icon {
+  position: relative;
+  z-index: 2;
   flex: 0 0 auto;
   width: 40px;
   height: 40px;
   background-color: #282b31;
   -webkit-mask: url("../images/investors/pdf-icon.svg") center / contain no-repeat;
   mask: url("../images/investors/pdf-icon.svg") center / contain no-repeat;
-  transition: background-color 0.35s ease;
+  transition: background-color 0.45s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
-.cg-doc:hover .cg-doc__icon,
-.cg-doc:focus-visible .cg-doc__icon {
-  background-color: #fff;
+.cg-docs .cg-doc:hover,
+.cg-docs .cg-doc:focus-visible,
+.cg-docs--muted .cg-doc:hover,
+.cg-docs--muted .cg-doc:focus-visible {
+  background: var(--color-card);
+}
+
+/* Keep the PDF mark the same colour when the card background changes. */
+.cg-docs .cg-doc:hover .cg-doc__icon,
+.cg-docs .cg-doc:focus-visible .cg-doc__icon {
+  filter: none;
 }
 
 .cg-committees {
@@ -177,16 +347,32 @@
   gap: 2rem;
   align-items: stretch;
   margin: 0;
-  padding: 0;
+  padding: 0 0 1.25rem;
   list-style: none;
 }
 
 .cg-committee {
   display: flex;
   flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
   height: 100%;
   background: var(--color-gray, #f4f4f4);
   padding: 1.35rem 1.4rem 0.65rem;
+}
+
+.cg-committee::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  width: 96%;
+  bottom: -20px;
+  z-index: -1;
+  height: 22px;
+  pointer-events: none;
+  background: url("../images/card-shadow.png") center / 100% 100% no-repeat;
+  opacity: 0.25;
 }
 
 .cg-committee--wide {
@@ -196,7 +382,7 @@
 .cg-committee h3 {
   margin: 0 0 1rem;
   font-size: var(--text-22, 22px);
- font-family: var(--font-uniNeueBold);
+  font-family: var(--font-uniNeueBold);
 }
 
 .cg-committee ul {
@@ -228,6 +414,14 @@
   color: var(--color-primary);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .cg-doc::before,
+  .cg-doc,
+  .cg-doc__icon {
+    transition: none;
+  }
+}
+
 .cg-committee__cols {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -249,6 +443,16 @@
   .fh-year-filter .container {
     flex-wrap: wrap;
     gap: 0.75rem;
+  }
+
+  .cg-docs__head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .cg-year-filter {
+    width: 100%;
+    justify-content: space-between;
   }
 
   .cg-jump__track {
@@ -292,10 +496,17 @@
     flex: 1;
     flex-wrap: nowrap;
     min-width: 0;
+    padding: 0.375rem;
     overflow-x: auto;
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+  }
+
+  .cg-jump__thumb {
+    top: 0.375rem;
+    height: calc(100% - 0.75rem);
   }
 
   .cg-jump__nav::-webkit-scrollbar {
@@ -307,6 +518,8 @@
     width: auto;
     scroll-snap-align: center;
     white-space: nowrap;
+    padding: 0.625rem 1.25rem;
+    font-size: 1rem;
   }
 
   .cg-docs__grid,

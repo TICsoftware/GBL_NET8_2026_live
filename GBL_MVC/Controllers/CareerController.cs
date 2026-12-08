@@ -43,23 +43,68 @@ public class CareerController : Controller
         }
     }
 
-    public IActionResult LearningDevelopment(string title)
+    /// <summary>
+    /// /careers/learning-and-development — dedicated action + BAL/DAL binding.
+    /// Shared LearningDevelopment action remains for social / alternate-split pages.
+    /// </summary>
+    public IActionResult LearningDevindex(string title)
     {
         try
         {
-            var data = _bal.GetLearningDevelopment_BAL(title, 1, 1);
-            return View(data);
+            var pageName = string.IsNullOrWhiteSpace(title)
+                ? "learning-and-development"
+                : title.Trim().TrimStart('/');
+
+            var data = _bal.GetLearningDevIndex_BAL(pageName, 1, 1);
+            return View("LearningDevelopment", data);
         }
         catch (Exception ex)
         {
-            FileLogger.LogError("/LearningDevelopment :", ex);
-            return View(new CareersModel());
+            FileLogger.LogError("/Career/LearningDevindex :", ex);
+            return View("LearningDevelopment", new CareersModel());
         }
         finally
         {
             _bal.Dispose();
         }
     }
+
+    public IActionResult LearningDevelopment(string title)
+    {
+        try
+        {
+            var pageName = string.IsNullOrWhiteSpace(title)
+                ? "learning-and-development"
+                : title.Trim().TrimStart('/');
+
+            var data = _bal.GetLearningDevelopment_BAL(pageName, 1, 1);
+
+            var slug = pageName.Split('/', StringSplitOptions.RemoveEmptyEntries).LastOrDefault() ?? pageName;
+
+            if (slug.Equals("social", StringComparison.OrdinalIgnoreCase))
+            {
+                return View("~/Views/Social/Index.cshtml", data);
+            }
+
+            if (IsSustainabilityAlternateSplitPage(slug))
+            {
+                return View("SustainabilityAlternateSplit", data);
+            }
+
+            // Other shared career inside pages keep the legacy layout.
+            return View("LearningDevelopmentLegacy", data);
+        }
+        catch (Exception ex)
+        {
+            FileLogger.LogError("/LearningDevelopment :", ex);
+            return View("LearningDevelopmentLegacy", new CareersModel());
+        }
+        finally
+        {
+            _bal.Dispose();
+        }
+    }
+
 
     public IActionResult WorkWithUs(string title)
     {
@@ -175,6 +220,24 @@ public class CareerController : Controller
                 message = "Something went wrong while submitting your enquiry."
             });
         }
+    }
+
+    private static bool IsSustainabilityAlternateSplitPage(string slug)
+    {
+        return slug.Equals("regenerative-processes", StringComparison.OrdinalIgnoreCase)
+            || slug.Equals("regenerative-process", StringComparison.OrdinalIgnoreCase)
+            || slug.Equals("health-and-safety", StringComparison.OrdinalIgnoreCase)
+            || slug.Equals("circular-products", StringComparison.OrdinalIgnoreCase)
+            || slug.Equals("diversity-and-inclusion", StringComparison.OrdinalIgnoreCase)
+            || slug.Equals("diversity", StringComparison.OrdinalIgnoreCase)
+            || slug.Equals("quality-and-safety", StringComparison.OrdinalIgnoreCase)
+            || slug.Equals("quality-safety", StringComparison.OrdinalIgnoreCase)
+            || slug.Equals("manufacturing", StringComparison.OrdinalIgnoreCase)
+            || slug.Equals("our-subsidiaries", StringComparison.OrdinalIgnoreCase)
+            || slug.Equals("subsidiaries", StringComparison.OrdinalIgnoreCase)
+            || slug.Equals("our-strategy", StringComparison.OrdinalIgnoreCase)
+            || slug.Equals("strategy", StringComparison.OrdinalIgnoreCase)
+            || slug.Equals("wellbeing-and-benefits", StringComparison.OrdinalIgnoreCase);
     }
 
     private string GetClientIpAddress()

@@ -18,6 +18,7 @@
        url('/Assets/fonts/unineue-bold-webfont.svg#uni_neuebold') format('svg');
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
@@ -30,6 +31,7 @@
        url('/Assets/fonts/unineue-light-webfont.svg#uni_neuelight') format('svg');
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
@@ -42,6 +44,7 @@
        url('/Assets/fonts/unineue-regular-webfont.svg#uni_neueregular') format('svg');
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
 
 @theme{
@@ -53,20 +56,20 @@
 --font-uniNeueLight: 'uni_neuelight', sans-serif;
 
 /* ── Font Scale ── */
---text-h1:  clamp(32px, calc(1.65rem + 2.82vw), 70px);      /* 40px → 70px */
+--text-h1:  clamp(32px, calc(1.65rem + 2.82vw), 64px);      /* 40px → 64px */
 --text-h2: clamp(1.5rem, 1.25rem + 1.14vw, 2.75rem);  /* 38px → 44px */
 --text-h3: clamp(1.25rem, 1rem + 0.65vw, 2.1875rem); /* 32px → 35px */
 --text-h4: clamp(1.25rem, 1rem + 0.52vw, 1.5rem);          /* 20px → 24px */
 --text-24: clamp(1.25rem, 1rem + 0.52vw, 1.5rem);          /* 20px → 24px */
 
 --text-h5: clamp(1.125rem, 1rem + 0.26vw, 1.25rem);        /* 18px → 20px */
---text-20: clamp(1rem, 0.875rem + 0.26vw, 1.25rem);        /* 18px → 20px */
---text-p: clamp(0.875rem, 0.65rem + 0.26vw, 1.125rem);  
---text-p: clamp(1rem, calc(0.375rem + 0.78125vw), 1.125rem);      /* 16px → 18px */
+--text-20: clamp(1.125rem, 1rem + 0.26vw, 1.25rem);        /* 18px → 20px */
+/* --text-p: clamp(0.875rem, 0.65rem + 0.26vw, 1.125rem);   */
+--text-p: clamp(1.15rem, calc(0.875rem + 0.78125vw), 1.125rem);     /* 16px → 18px */
 --text-small: 0.875rem;                                     /* 14px fixed, no scaling needed */
 --text-button: clamp(0.875rem, 0.65rem + 0.26vw, 1rem);   /* 16px → 16px */
 --text-intro: clamp(1.125rem, 1rem + 0.75vw, 1.375rem); /* 18px → 22px */
---text-22: clamp(1.125rem, 1rem + 0.75vw, 1.375rem); /* 18px → 22px */
+--text-22: 1.375rem; /* 22px on desktop */
 --text-base: 1rem;   
  
 /* ── Brand Colors ── */
@@ -75,6 +78,7 @@
 --color-gray: #F4F4F4;     /**third/ Gray**/
 --color-gray-dark: #565B65;
 --color-white: #ffffff; 
+--color-card: #a8c5540f; 
 
 --line: rgba(28,25,24,0.1);
 --ease:cubic-bezier(.22,1,.36,1);
@@ -92,6 +96,8 @@
 p { font-family: var(--font-body); font-size: var(--text-p); margin-bottom: 20px; line-height: 1.5;}
 /* p:first-child { margin-bottom: 0; } */
 p:last-child { margin-bottom: 0; }
+
+h1 span{ display:block !important;}
 
 
 
@@ -125,15 +131,17 @@ body {
 /* -----------------------------------------------
    TYPOGRAPHY BASE
 ------------------------------------------------- */
-h1, h2, h3, h4, h5 {font-weight: 700;}
+/* h1, h2, h3, h4, h5 {font-weight: 700;} */
 h1, h2, h3, h4, h5 {
-  font-family: var(--font-body);
+  font-family: var(--font-uniNeueBold);
   color: var(--color-primary);
-  line-height: 1.25;
+  line-height: 1.15 !important;
   margin-bottom: 1rem;
 }
+.whatsNew__card h3 { line-height: 1.5 !important; }
 
 p{ font-size: var(--text-p); margin-bottom: 1rem;}
+ strong,  b{ font-family: var(--font-uniNeueBold);}
 p:last-child { margin-bottom: 0; }
 
 /* h1, .text-h1{ font-size: var(--text-h1);}
@@ -204,9 +212,17 @@ Common
   .container-fluid{padding-left: 1.5pc; padding-right: 1.5pc;}
 }
 
+/* Laptop widths, and 125%/150% zoom on a desktop, through to mobile */
+@media (max-width: 1599px) {
+  :root {
+    --text-22: 1.25rem; /* 20px */
+    --text-p: 1rem;    
+  }
+}
+
 @media (max-width: 767px) {
   :root {
-    --text-p: 0.875rem;    
+    --text-p: 1.15rem;    
     --text-h1:32px;
   }
 }

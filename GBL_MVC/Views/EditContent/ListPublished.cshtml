@@ -16,6 +16,7 @@
             <thead class="table-dark">
                 <tr>
                     <th>Title</th>
+                    <th>Breadcrumb title</th>
                     <th>Parent title</th>
                     <th>Language</th>
                     <th>Created date</th>
@@ -30,6 +31,7 @@
                 {
                     <tr class="js-pagination-section-item">
                         <td>@Html.Raw(item.Title)</td>
+                        <td>@Html.Raw(item.Breadcrumb_title)</td>
                         <td>@Html.Raw(item.Parent_title)</td>
                         <td>@(item.Language)</td>
                         <td>@item.Created_date.ToString("dd-MMM-yyyy")</td>
@@ -44,9 +46,9 @@
                                 <a asp-action="Edit"
                                    asp-route-Id="@(Core_project_BusinessLogic.CryptoEngine.Encrypt(item.Id.ToString()))"
                                    class="btn btn-sm btn-outline-secondary">Edit</a>
-                                 <a  href="javascript:"
-                                   data-routeId="@(Core_project_BusinessLogic.CryptoEngine.Encrypt(item.Id.ToString()))"  data-contenttype="article"
-                                   class="btn btn-sm btn-outline-danger ms-2 delete-content">Delete</a>
+                                 @* <a  href="javascript:"
+                                   data-routeId="@(Core_project_BusinessLogic.CryptoEngine.Encrypt(item.Id.ToString()))"  data-contenttype="section"
+                                   class="btn btn-sm btn-outline-danger ms-2 delete-content">Delete</a> *@
                             }
                         </td>
                     </tr>

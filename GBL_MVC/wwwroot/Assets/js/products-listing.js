@@ -132,18 +132,30 @@
       $loadMore.toggle((currentPage * pageSize) < (total || 0));
     }
 
+    function refreshCardEffects() {
+      if (typeof window.refreshProductCardAnimation === "function") {
+        window.refreshProductCardAnimation();
+        return;
+      }
+      if (typeof window.bindProductCardHover === "function") {
+        window.bindProductCardHover();
+      }
+    }
+
     function renderGrid(items, total, append) {
       if (!append) $grid.empty();
       if (!items || !items.length) {
         if (!append) {
           $empty.prop("hidden", false);
           toggleLoadMore(0, 1);
+          refreshCardEffects();
         }
         return;
       }
       $empty.prop("hidden", true);
       $grid.append(items.map(buildCard).join(""));
       toggleLoadMore(total || 0, page);
+      refreshCardEffects();
     }
 
     function post(url, payload) {
@@ -252,7 +264,26 @@
 
     $loadMore.on("click", loadMore);
 
+    function openSelectedDropdown() {
+      var order = ["category", "application", "industry"];
+      var opened = false;
+      for (var i = 0; i < order.length; i++) {
+        var name = order[i];
+        var $wrap = $root.find('.pf-dropdown[data-filter-group="' + name + '"]');
+        if ($wrap.find("input[type='checkbox']:checked").length) {
+          openMenu($wrap);
+          opened = true;
+          break;
+        }
+      }
+      if (opened && window.matchMedia("(max-width: 1079px)").matches) {
+        $root.addClass("is-mobile-filter-open");
+        $("[data-open-mobile-filter]").attr("aria-expanded", "true");
+      }
+    }
+
     renderChips();
     updateDropdownState();
+    openSelectedDropdown();
   });
 })(jQuery);
