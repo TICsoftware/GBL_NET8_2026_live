@@ -30,6 +30,9 @@ CREATE OR ALTER PROCEDURE dbo.Product_Master_Insert
     @Banner_Image_Alt NVARCHAR(500) = NULL,
     @Thumbnail_Image_Alt NVARCHAR(500) = NULL,
     @Certification_Image_Alt NVARCHAR(500) = NULL,
+    @Window_Title NVARCHAR(2000) = NULL,
+    @Meta_Keywords NVARCHAR(2000) = NULL,
+    @Meta_Description NVARCHAR(2000) = NULL,
     @Language_Master_Id INT = NULL,
     @Sequence INT,
     @Status INT = 1,
@@ -58,6 +61,7 @@ BEGIN
         ProductName, Product_pagename, Intro, Content, Technical_Overview, Main_Application,
         Thumbnail_Image_media_id, Banner_Image_media_id, SafetyDataSheet_media_id, Certification_Image_media_id,
         Banner_Image_Alt, Thumbnail_Image_Alt, Certification_Image_Alt,
+        Window_Title, Meta_Keywords, Meta_Description,
         Language_Master_Id, DisplayOrder, [status], Create_UserId, CreatedDate
     )
     VALUES
@@ -65,6 +69,7 @@ BEGIN
         @ProductName, @Product_pagename, @Intro, @Content, @Technical_Overview, @Main_Application,
         @Thumbnail_Image_media_id, @Banner_Image_media_id, @SafetyDataSheet_media_id, @Certification_Image_media_id,
         @Banner_Image_Alt, @Thumbnail_Image_Alt, @Certification_Image_Alt,
+        @Window_Title, @Meta_Keywords, @Meta_Description,
         @Language_Master_Id, @Sequence, @Status, @Create_UserId, SYSUTCDATETIME()
     );
     SET @NewID = SCOPE_IDENTITY();
@@ -86,6 +91,9 @@ CREATE OR ALTER PROCEDURE dbo.Product_Master_Update
     @Banner_Image_Alt NVARCHAR(500) = NULL,
     @Thumbnail_Image_Alt NVARCHAR(500) = NULL,
     @Certification_Image_Alt NVARCHAR(500) = NULL,
+    @Window_Title NVARCHAR(2000) = NULL,
+    @Meta_Keywords NVARCHAR(2000) = NULL,
+    @Meta_Description NVARCHAR(2000) = NULL,
     @Language_Master_Id INT = NULL,
     @Sequence INT,
     @Status INT = 1,
@@ -123,6 +131,9 @@ BEGIN
         Banner_Image_Alt = @Banner_Image_Alt,
         Thumbnail_Image_Alt = @Thumbnail_Image_Alt,
         Certification_Image_Alt = @Certification_Image_Alt,
+        Window_Title = @Window_Title,
+        Meta_Keywords = @Meta_Keywords,
+        Meta_Description = @Meta_Description,
         Language_Master_Id = @Language_Master_Id,
         DisplayOrder = @Sequence,
         [status] = @Status,

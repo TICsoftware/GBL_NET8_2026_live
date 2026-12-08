@@ -58,6 +58,18 @@ IF COL_LENGTH('dbo.Product_Master', 'Certification_Image_Alt') IS NULL
     ALTER TABLE dbo.Product_Master ADD Certification_Image_Alt NVARCHAR(500) NULL;
 GO
 
+IF COL_LENGTH('dbo.Product_Master', 'Window_Title') IS NULL
+    ALTER TABLE dbo.Product_Master ADD Window_Title NVARCHAR(2000) NULL;
+GO
+
+IF COL_LENGTH('dbo.Product_Master', 'Meta_Keywords') IS NULL
+    ALTER TABLE dbo.Product_Master ADD Meta_Keywords NVARCHAR(2000) NULL;
+GO
+
+IF COL_LENGTH('dbo.Product_Master', 'Meta_Description') IS NULL
+    ALTER TABLE dbo.Product_Master ADD Meta_Description NVARCHAR(2000) NULL;
+GO
+
 IF OBJECT_ID(N'dbo.product_Industry_Mapping', N'U') IS NULL
 BEGIN
     CREATE TABLE dbo.product_Industry_Mapping
@@ -224,6 +236,9 @@ BEGIN
         p.Banner_Image_Alt,
         p.Thumbnail_Image_Alt,
         p.Certification_Image_Alt,
+        p.Window_Title,
+        p.Meta_Keywords,
+        p.Meta_Description,
         p.Intro,
         p.Content,
         p.Technical_Overview,
@@ -325,6 +340,9 @@ CREATE OR ALTER PROCEDURE dbo.Product_Master_Insert
     @Banner_Image_Alt NVARCHAR(500) = NULL,
     @Thumbnail_Image_Alt NVARCHAR(500) = NULL,
     @Certification_Image_Alt NVARCHAR(500) = NULL,
+    @Window_Title NVARCHAR(2000) = NULL,
+    @Meta_Keywords NVARCHAR(2000) = NULL,
+    @Meta_Description NVARCHAR(2000) = NULL,
     @Language_Master_Id INT = NULL,
     @Sequence INT,
     @Status INT = 1,
@@ -353,6 +371,7 @@ BEGIN
         ProductName, Product_pagename, Intro, Content, Technical_Overview, Main_Application,
         Thumbnail_Image_media_id, Banner_Image_media_id, SafetyDataSheet_media_id, Certification_Image_media_id,
         Banner_Image_Alt, Thumbnail_Image_Alt, Certification_Image_Alt,
+        Window_Title, Meta_Keywords, Meta_Description,
         Language_Master_Id, DisplayOrder, [status], Create_UserId, CreatedDate
     )
     VALUES
@@ -360,6 +379,7 @@ BEGIN
         @ProductName, @Product_pagename, @Intro, @Content, @Technical_Overview, @Main_Application,
         @Thumbnail_Image_media_id, @Banner_Image_media_id, @SafetyDataSheet_media_id, @Certification_Image_media_id,
         @Banner_Image_Alt, @Thumbnail_Image_Alt, @Certification_Image_Alt,
+        @Window_Title, @Meta_Keywords, @Meta_Description,
         @Language_Master_Id, @Sequence, @Status, @Create_UserId, SYSUTCDATETIME()
     );
     SET @NewID = SCOPE_IDENTITY();
@@ -381,6 +401,9 @@ CREATE OR ALTER PROCEDURE dbo.Product_Master_Update
     @Banner_Image_Alt NVARCHAR(500) = NULL,
     @Thumbnail_Image_Alt NVARCHAR(500) = NULL,
     @Certification_Image_Alt NVARCHAR(500) = NULL,
+    @Window_Title NVARCHAR(2000) = NULL,
+    @Meta_Keywords NVARCHAR(2000) = NULL,
+    @Meta_Description NVARCHAR(2000) = NULL,
     @Language_Master_Id INT = NULL,
     @Sequence INT,
     @Status INT = 1,
@@ -418,6 +441,9 @@ BEGIN
         Banner_Image_Alt = @Banner_Image_Alt,
         Thumbnail_Image_Alt = @Thumbnail_Image_Alt,
         Certification_Image_Alt = @Certification_Image_Alt,
+        Window_Title = @Window_Title,
+        Meta_Keywords = @Meta_Keywords,
+        Meta_Description = @Meta_Description,
         Language_Master_Id = @Language_Master_Id,
         DisplayOrder = @Sequence,
         [status] = @Status,
