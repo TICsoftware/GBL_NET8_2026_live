@@ -76,7 +76,7 @@ function validateSequence(seq) {
 }
 
 function setFieldError(input, errorElement, message) {
-    if (!input) return false;
+    if (!input) return !message;
     if (message) {
         input.classList.add("is-invalid");
         if (errorElement) {
@@ -91,6 +91,15 @@ function setFieldError(input, errorElement, message) {
         errorElement.classList.add("d-none");
     }
     return true;
+}
+
+function scrollToFirstInvalidField(form) {
+    const target = (form || document).querySelector(".is-invalid");
+    if (!target || typeof target.scrollIntoView !== "function") return;
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (typeof target.focus === "function") {
+        try { target.focus({ preventScroll: true }); } catch { target.focus(); }
+    }
 }
 
 function moveSelectedOptions(fromSel, toSel) {
@@ -616,9 +625,12 @@ function resetProductForm() {
     document.getElementById("productBannerImageAlt").value = "";
     document.getElementById("productThumbnailImageAlt").value = "";
     document.getElementById("productCertificationImageAlt").value = "";
-    document.getElementById("productWindowTitle").value = "";
-    document.getElementById("productMetaKeywords").value = "";
-    document.getElementById("productMetaDescription").value = "";
+    const windowTitleEl = document.getElementById("productWindowTitle");
+    const metaKeywordsEl = document.getElementById("productMetaKeywords");
+    const metaDescriptionEl = document.getElementById("productMetaDescription");
+    if (windowTitleEl) windowTitleEl.value = "";
+    if (metaKeywordsEl) metaKeywordsEl.value = "";
+    if (metaDescriptionEl) metaDescriptionEl.value = "";
     setImagePreview(document.getElementById("productBannerPreview"), "");
     setImagePreview(document.getElementById("productThumbPreview"), "");
     setImagePreview(document.getElementById("productSdsPreview"), "");
@@ -716,13 +728,13 @@ function buildProductPayload(status) {
         Banner_Image_Alt: (document.getElementById("productBannerImageAlt").value || "").trim(),
         Thumbnail_Image_Alt: (document.getElementById("productThumbnailImageAlt").value || "").trim(),
         Certification_Image_Alt: (document.getElementById("productCertificationImageAlt").value || "").trim(),
-        Window_Title: (document.getElementById("productWindowTitle").value || "").trim(),
-        Meta_Keywords: (document.getElementById("productMetaKeywords").value || "").trim(),
-        Meta_Description: (document.getElementById("productMetaDescription").value || "").trim(),
-        Intro: document.getElementById("productIntro").value || "",
-        Content: document.getElementById("productContent").value || "",
-        Technical_Overview: document.getElementById("productTechnicalOverview").value || "",
-        Main_Application: document.getElementById("productMainApplication").value || "",
+        Window_Title: (document.getElementById("productWindowTitle")?.value || "").trim(),
+        Meta_Keywords: (document.getElementById("productMetaKeywords")?.value || "").trim(),
+        Meta_Description: (document.getElementById("productMetaDescription")?.value || "").trim(),
+        Intro: document.getElementById("productIntro")?.value || "",
+        Content: document.getElementById("productContent")?.value || "",
+        Technical_Overview: document.getElementById("productTechnicalOverview")?.value || "",
+        Main_Application: document.getElementById("productMainApplication")?.value || "",
         Certificates: collectCertificates(),
         Status: saveStatus,
         ApplicationIds: getSelectValues(document.getElementById("selectedApplications")),
@@ -756,13 +768,14 @@ async function openProductModal(editId) {
         document.getElementById("productBannerImageAlt").value = pickValue(data, "banner_Image_Alt", "Banner_Image_Alt");
         document.getElementById("productThumbnailImageAlt").value = pickValue(data, "thumbnail_Image_Alt", "Thumbnail_Image_Alt");
         document.getElementById("productCertificationImageAlt").value = pickValue(data, "certification_Image_Alt", "Certification_Image_Alt");
-        document.getElementById("productWindowTitle").value = pickValue(data, "window_Title", "Window_Title");
-        document.getElementById("productMetaKeywords").value = pickValue(data, "meta_Keywords", "Meta_Keywords");
-        document.getElementById("productMetaDescription").value = pickValue(
-            data,
-            "meta_Description",
-            "Meta_Description"
-        );
+        const editWindowTitle = document.getElementById("productWindowTitle");
+        const editMetaKeywords = document.getElementById("productMetaKeywords");
+        const editMetaDescription = document.getElementById("productMetaDescription");
+        if (editWindowTitle) editWindowTitle.value = pickValue(data, "window_Title", "Window_Title");
+        if (editMetaKeywords) editMetaKeywords.value = pickValue(data, "meta_Keywords", "Meta_Keywords");
+        if (editMetaDescription) {
+            editMetaDescription.value = pickValue(data, "meta_Description", "Meta_Description");
+        }
         setImagePreview(document.getElementById("productBannerPreview"), pickValue(data, "banner_Image_Url", "Banner_Image_Url"));
         setImagePreview(document.getElementById("productThumbPreview"), pickValue(data, "thumbnail_Image_Url", "Thumbnail_Image_Url"));
         setImagePreview(document.getElementById("productCertPreview"), pickValue(data, "certification_Image_Url", "Certification_Image_Url"));
@@ -817,7 +830,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.querySelectorAll(".js-save-product").forEach((btn) => {
         btn.addEventListener("click", async function () {
-            if (!validateProductForm()) return;
+            const form = document.getElementById("productMasterForm");
+            if (!validateProductForm()) {
+                scrollToFirstInvalidField(form);
+                return;
+            }
             const status = parseInt(this.getAttribute("data-status") || "1", 10);
             const payload = buildProductPayload(status);
             const uniqueMessage = await checkNameUnique(payload.ProductName, payload.Language_Master_Id, payload.ProductId);
@@ -827,6 +844,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.getElementById("productNameError"),
                     uniqueMessage
                 );
+                scrollToFirstInvalidField(form);
                 return;
             }
             const pageUniqueMessage = await checkPageNameUnique(payload.Product_pagename, payload.ProductId);
@@ -836,12 +854,17 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.getElementById("productPageNameError"),
                     pageUniqueMessage
                 );
+                scrollToFirstInvalidField(form);
                 return;
             }
             const url = payload.ProductId > 0
                 ? "/Product_Master/UpdateAjax"
                 : "/Product_Master/AddAjax";
-            postMaster(url, payload);
+            try {
+                await postMaster(url, payload);
+            } catch (err) {
+                alert(err?.message || "Save failed.");
+            }
         });
     });
 
