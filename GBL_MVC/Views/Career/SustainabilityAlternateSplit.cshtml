@@ -103,6 +103,8 @@
 {
     <section class="left-right-section left-right-white section-spacing">
         <div class="container">
+             @if (HasText(header.Intro))
+                {
             <div class="ld-head">
                 @if (HasText(header.Title))
                 {
@@ -117,6 +119,26 @@
                     <p>@Html.Raw(header.Intro.CleanParagraphTags())</p>
                 }
             </div>
+            }
+            else
+            {
+                  <div class="ld-head ld-head-nointro__title">
+                @if (HasText(header.Title))
+                {
+                    <h2 class="text-h2">@Html.Raw(header.Title.CleanParagraphTags())</h2>
+                }
+                else
+                {
+                    <div></div>
+                }
+                @if (HasText(header.Intro))
+                {
+                    <p>@Html.Raw(header.Intro.CleanParagraphTags())</p>
+                }
+            </div>
+
+
+            }
         </div>
     </section>
 }
@@ -150,6 +172,24 @@
         <div class="container">
             @if (hasTitle || hasIntro)
             {
+                 if (!hasIntro && hasTitle)
+                 { 
+                    <div class="ld-head ld-head-nointro__title">
+                    @if (hasTitle)
+                    {
+                        <h2 class="text-h2">@Html.Raw(title.CleanParagraphTags())</h2>
+                    }
+                    else
+                    {
+                        <div></div>
+                    }
+                    @if (hasIntro)
+                    {
+                        <p>@Html.Raw(intro.CleanParagraphTags())</p>
+                    }
+                </div>
+                }
+                else{
                 <div class="ld-head">
                     @if (hasTitle)
                     {
@@ -164,6 +204,7 @@
                         <p>@Html.Raw(intro.CleanParagraphTags())</p>
                     }
                 </div>
+                }
             }
 
             @if (hasImage || hasBody)

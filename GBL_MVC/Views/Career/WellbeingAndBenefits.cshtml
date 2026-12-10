@@ -116,7 +116,10 @@ else if (!string.IsNullOrWhiteSpace(content?.Content))
             @* LD Horizons pattern: title/intro head, image left, gray content card right *@
             <section class="ld-horizons wb-split-section left-right-section left-right-white section-spacing">
                 <div class="container">
+                      @if (!string.IsNullOrWhiteSpace(lead))
+                        {
                     <div class="ld-head">
+
                         @if (!string.IsNullOrWhiteSpace(item.Title))
                         {
                             <h2 class="text-h2">@Html.Raw(item.Title.CleanParagraphTags())</h2>
@@ -130,6 +133,27 @@ else if (!string.IsNullOrWhiteSpace(content?.Content))
                             <p>@Html.Raw(lead.CleanParagraphTags())</p>
                         }
                     </div>
+                    }
+                    else
+                    {
+                           <div class="ld-head section-nointro__title">
+
+                        @if (!string.IsNullOrWhiteSpace(item.Title))
+                        {
+                            <h2 class="text-h2">@Html.Raw(item.Title.CleanParagraphTags())</h2>
+                        }
+                        else
+                        {
+                            <div></div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(lead))
+                        {
+                            <p>@Html.Raw(lead.CleanParagraphTags())</p>
+                        }
+                    </div>
+
+
+                    }
                     <div class="ld-split lr-row">
                         <figure class="ld-media lr-media parallax-wrap@(string.IsNullOrWhiteSpace(image) ? " ld-media--empty" : "")" data-parallax-travel="5">
                             @if (!string.IsNullOrWhiteSpace(image))
