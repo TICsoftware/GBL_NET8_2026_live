@@ -22,7 +22,8 @@
     var defaultThumbnail = "/uploads/thumbnail/godavari-biorefineries-q4-fy25-profit-rises-200-klpd-grain.webp";
     var thumbnailSrc = string.IsNullOrWhiteSpace(item.ThumbnailImage) ? defaultThumbnail : item.ThumbnailImage;
     var thumbnailAlt = string.IsNullOrWhiteSpace(item.ThumbnailAltText) ? item.Title : item.ThumbnailAltText;
-
+<a href="@linkUrl" target="@(isExternal ? "_blank" : "_self")"
+               rel="@(isExternal ? "noopener noreferrer" : null)">
     <article class="industry-product-card">
         <div class="industry-product-card__media">
             <img src="@thumbnailSrc"
@@ -62,7 +63,7 @@
 
             <h3 class="text-h5">@item.Title</h3>
 
-            <a href="@linkUrl" target="@(isExternal ? "_blank" : "_self")"
+            @* <a href="@linkUrl" target="@(isExternal ? "_blank" : "_self")"
                rel="@(isExternal ? "noopener noreferrer" : null)" class="site-btn site-btn--line">
                 <span class="site-btn__label">Learn more</span>
                 <span class="site-btn__arrow" aria-hidden="true">
@@ -71,8 +72,9 @@
                               stroke-linejoin="round" />
                     </svg>
                 </span>
-            </a>
+            </a> *@
 
         </div>
     </article>
+    </a>
 }
