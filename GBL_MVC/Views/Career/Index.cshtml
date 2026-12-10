@@ -103,7 +103,8 @@
       ? culture.ComponentThumbnailAltText
       : culture.Title;
 
-   <section class="peopleCulture" aria-labelledby="people-culture-title">
+   <section class="peopleCulture section-spacing" aria-labelledby="people-culture-title">
+      <div class="container">
       <div class="peopleCulture-layout">
          <div class="peopleCulture-copy">
             <h2 id="people-culture-title" class="text-h2">@culture.Title</h2>
@@ -118,6 +119,7 @@
                <img src="@cultureImage" alt="@cultureAlt">
             </div>
          }
+      </div>
       </div>
    </section>
 }
