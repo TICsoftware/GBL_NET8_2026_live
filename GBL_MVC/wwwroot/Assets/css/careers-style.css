@@ -470,7 +470,7 @@
   outline-offset: 2px;
 }
 
-/* Our People-Centric Culture — text panel + edge-to-edge portrait mosaic */
+/* Our People-Centric Culture — full-width background, text + portrait inside the page container */
 .peopleCulture {
   background: var(--color-card);
   overflow: hidden;
@@ -478,7 +478,7 @@
 
 .peopleCulture-layout {
   display: grid;
-  grid-template-columns: minmax(20rem, min(45vw, 45rem)) minmax(0, 1fr);
+  grid-template-columns: minmax(20rem, 45%) minmax(0, 1fr);
   align-items: stretch;
 }
 
@@ -486,8 +486,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(2.75rem, 6vw, 4.75rem) clamp(1.5rem, 3vw, 3rem);
-  padding-left: max(1.5rem, calc((100vw - min(90vw, 1680px)) / 2));
+  padding: clamp(2.75rem, 6vw, 4.75rem) clamp(1.5rem, 3.5vw, 3.5rem) clamp(2.75rem, 6vw, 4.75rem) 0;
 }
 
 .peopleCulture-copy h2 {
@@ -526,13 +525,18 @@
     grid-template-columns: 1fr;
   }
 
+  /* Top/bottom space comes from .section-spacing on the section, so no extra
+     top padding here; text lines up with the container edge, like the image */
   .peopleCulture-copy {
-    padding: 2.5rem 1.5rem 1.75rem;
+    padding: 0 0 1.75rem;
   }
 
+  /* Width follows the container; height comes from the ratio
+     (a min-height here forced the box wider than the screen) */
   .peopleCulture-mosaic {
-    min-height: 16rem;
-    aspect-ratio: 16 / 9;
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
   }
 }
 
