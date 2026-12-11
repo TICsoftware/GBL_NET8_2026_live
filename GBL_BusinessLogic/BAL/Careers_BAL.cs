@@ -60,11 +60,12 @@ namespace GBL_BusinessLogic.BAL
         /// <summary>
         /// Dedicated binding for /careers/learning-and-development only.
         /// Does not alter GetLearningDevelopment_BAL used by social and other shared routes.
-        /// CMS soft-template sequences on cont_id 537:
-        ///   1  Building Future (parent 93) — intro + cards
-        ///   5  A Culture of Knowledge Sharing (parent 97)
-        ///   7  Expanding Professional Horizons (parent 99)
-        ///   8  Our Learning Philosophy (parent 100)
+        /// CMS soft-template sequences:
+        ///   1  Building Future — intro + cards
+        ///   2  A Culture of Knowledge Sharing
+        ///   3  Expanding Professional Horizons
+        ///   4  Our Learning Philosophy
+        ///   5  Ready to Shape the Future (same CTA as /careers)
         /// </summary>
         public CareersModel GetLearningDevIndex_BAL(string pagename, int languageId, int geographyId)
         {
@@ -91,9 +92,11 @@ namespace GBL_BusinessLogic.BAL
                 model.Learning_Development_List = MapAllSequenceComponents(groupedData);
 
                 model.Empowering_Growth_List = MapComponents(groupedData, 1);
-                model.Knowledge_Sharing_List = MapComponents(groupedData, 5);
-                model.Expanding_Horizons_List = MapComponents(groupedData, 7);
-                model.Learning_Philosophy_List = MapComponents(groupedData, 8);
+                model.Knowledge_Sharing_List = MapComponents(groupedData, 2);
+                model.Expanding_Horizons_List = MapComponents(groupedData, 3);
+                model.Learning_Philosophy_List = MapComponents(groupedData, 4);
+                // Same Shape the Future CTA binding used by /careers (seq 5)
+                model.Career_CTA_List = MapComponents(groupedData, 5);
             }
 
             return model;
