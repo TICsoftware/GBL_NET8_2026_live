@@ -21,6 +21,15 @@ LEARNING & DEVELOPMENT PAGE
   color: var(--color-gray-dark);
 }
 
+/* Title only, no intro on the right: one full-width column, and the
+   title is not capped at 15.5em */
+.ld-head.ld-head-nointro__title {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ld-head.ld-head-nointro__title .text-h2 {
+  max-width: none;
+}
+
 .ld-media {
   position: relative;
   min-height: 26rem;

@@ -491,17 +491,17 @@
 
 .peopleCulture-copy h2 {
   margin: 0 0 1.15rem;
-  color: #14142b;
-  font-weight: 500;
-  line-height: 1.15 !important;
+  /* color: #14142b; */
+  /* font-weight: 500;
+  line-height: 1.15 !important; */
 }
 
 .peopleCulture-copy p {
   margin: 0;
   max-width: 34rem;
-  color: #14142b;
+  /* color: #14142b;
   font-size: clamp(1rem, 0.92rem + 0.28vw, 1.25rem);
-  line-height: 1.45;
+  line-height: 1.45; */
 }
 
 .peopleCulture-mosaic {
