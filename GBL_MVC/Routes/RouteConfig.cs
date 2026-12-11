@@ -297,12 +297,33 @@ app.MapControllerRoute(
                 }
             );
 
-            // Sectioned IR pages: CMS children become tabs (first 2 = articles + year filter).
-            // Point additional URLs at CorporateGovernance/Index to reuse this layout.
+            // general-meeting pages (notice / outcome) — year dropdown ON via NoticeMeeting view
+            app.MapControllerRoute(
+                name: "investor-general-meeting-notice",
+                pattern: "investors/general-meeting/notice-of-meeting",
+                defaults: new
+                {
+                    controller = "CorporateGovernance",
+                    action = "NoticeMeeting",
+                    title = "notice-of-meeting"
+                }
+            );
+
+            app.MapControllerRoute(
+                name: "investor-general-meeting-outcome",
+                pattern: "investors/general-meeting/outcome-of-meeting",
+                defaults: new
+                {
+                    controller = "CorporateGovernance",
+                    action = "NoticeMeeting",
+                    title = "outcome-of-meeting"
+                }
+            );
+
             app.MapControllerRoute(
                 name: "investor-general-meeting",
                 pattern: "investors/general-meeting/{*title}",
-                defaults: new { controller = "CorporateGovernance", action = "Index" }
+                defaults: new { controller = "CorporateGovernance", action = "NoticeMeeting" }
             );
 
             app.MapControllerRoute(
@@ -311,7 +332,7 @@ app.MapControllerRoute(
                 defaults: new
                 {
                     controller = "CorporateGovernance",
-                    action = "Index",
+                    action = "NoticeMeeting",
                     title = "notice-of-meeting"
                 }
             );
