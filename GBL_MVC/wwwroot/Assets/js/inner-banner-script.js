@@ -57,29 +57,48 @@ document.addEventListener("DOMContentLoaded", function () {
      comes into view, both scroll directions.
   --------------------------------------- */
   function wrapIntroWords(el) {
-    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    const walker = document.createTreeWalker(
+        el,
+        NodeFilter.SHOW_TEXT,
+        null
+    );
+
     const nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    while (walker.nextNode()) {
+        nodes.push(walker.currentNode);
+    }
 
     nodes.forEach(function (node) {
-      const text = node.nodeValue;
-      if (!text || !text.trim()) return;
 
-      const frag = document.createDocumentFragment();
-      text.split(/(\s+)/).forEach(function (part) {
-        if (!part) return;
-        if (/^\s+$/.test(part)) {
-          frag.appendChild(document.createTextNode(part));
-          return;
+        // Exclude button text and its children
+        if (node.parentElement.closest(".site-btn")) {
+            return;
         }
-        const span = document.createElement("span");
-        span.className = "page-intro-fill-word";
-        span.textContent = part;
-        frag.appendChild(span);
-      });
-      node.parentNode.replaceChild(frag, node);
+
+        const text = node.nodeValue;
+        if (!text || !text.trim()) return;
+
+        const frag = document.createDocumentFragment();
+
+        text.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+
+            if (/^\s+$/.test(part)) {
+                frag.appendChild(document.createTextNode(part));
+                return;
+            }
+
+            const span = document.createElement("span");
+            span.className = "page-intro-fill-word";
+            span.textContent = part;
+
+            frag.appendChild(span);
+        });
+
+        node.parentNode.replaceChild(frag, node);
     });
-  }
+}
 
   function initPageIntroFill() {
     const intros = document.querySelectorAll(".page-intro-inner");
