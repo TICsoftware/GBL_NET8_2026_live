@@ -10,6 +10,9 @@
         return;
     }
     var title = product.ProductName ?? "Product";
+    var windowTitle = string.IsNullOrWhiteSpace(product.WindowTitle) ? title : product.WindowTitle;
+    var metaKeywords = product.MetaKeywords ?? "";
+    var metaDescription = product.MetaDescription ?? "";
     var banner = product.BannerUrl ?? "";
     var bannerAlt = product.BannerAlt ?? title;
     var packaging = Model.Packaging ?? new List<Core_project_BusinessLogic.Entity.Product_Inside_Packaging>();
@@ -25,17 +28,38 @@
     var hasCertificates = certificates.Count > 0;
     var sdsName = title + "-SDS.pdf";
     var productPageName = product.Product_pagename ?? "";
+    var productUrl = string.IsNullOrWhiteSpace(productPageName) ? "/products" : "/Products/" + productPageName;
+    var canonicalUrl = $"{Context.Request.Scheme}://{Context.Request.Host}{productUrl}";
     var enquiryModel = new GBL_BusinessLogic.Entity.ProductEnquiryPageModel
     {
         ProductName = title,
         ProductPageName = productPageName,
-        ProductUrl = string.IsNullOrWhiteSpace(productPageName) ? "/products" : "/Products/" + productPageName
+        ProductUrl = productUrl
     };
-    ViewData["Title"] = title;
+    ViewData["Title"] = windowTitle;
 }
 
 @section head {
-    <title>@title</title>
+    <title>@windowTitle</title>
+
+    <meta content="@metaKeywords" name="keywords" />
+    <meta content="@metaDescription" name="description" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="" />
+    <meta name="twitter:title" content="@title" />
+    <meta name="twitter:description" content="@metaDescription" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Godavari Biorefineries" />
+    <meta property="og:title" content="@title" />
+    <meta property="og:description" content="@metaDescription" />
+    <meta property="og:url" content="@canonicalUrl" />
+    <meta property="og:image" content="@banner" />
+
+    <meta itemprop="name" content="Godavari Biorefineries" />
+    <meta itemprop="description" content="@metaDescription" />
+    <meta itemprop="image" content="@banner" />
 }
 
 @section Styles {

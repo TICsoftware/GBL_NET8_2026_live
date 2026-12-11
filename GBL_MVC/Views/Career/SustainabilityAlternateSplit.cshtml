@@ -9,8 +9,17 @@
         .ThenBy(x => x.IsBlock)
         .ToList();
 
-    var componentHeaders = all.Where(x => x.IsBlock == 0).ToList();
-    var blocks = all
+    // Background-image CTA (any sequence) — same Shape the Future binding as /careers
+    var backgroundCtaItems = all
+        .Where(x => !string.IsNullOrWhiteSpace(x.Componentbackground))
+        .OrderBy(x => x.Sequence)
+        .ThenBy(x => x.IsBlock)
+        .ToList();
+
+    var splitItems = all.Where(x => string.IsNullOrWhiteSpace(x.Componentbackground)).ToList();
+
+    var componentHeaders = splitItems.Where(x => x.IsBlock == 0).ToList();
+    var blocks = splitItems
         .Where(x => x.IsBlock == 1)
         .Where(x =>
             HasText(x.Title)
@@ -80,6 +89,7 @@
     <link rel="stylesheet" href="~/Assets/css/insidepage-style.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Assets/css/learning-development.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Assets/css/wellbeing-benefits.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Assets/css/careers-style.css" asp-append-version="true" />
 }
 
 @if (content != null && content.ContId > 0)
@@ -280,6 +290,12 @@
             }
         </div>
     </section>
+}
+
+@* Background image CTA — any sequence; same Shape the Future layout as /careers *@
+@if (backgroundCtaItems.Count > 0)
+{
+    @await Html.PartialAsync("~/Views/CommonComponent/_careers_CTA.cshtml", backgroundCtaItems)
 }
 
 @functions {

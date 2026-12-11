@@ -78,6 +78,9 @@
             || !string.IsNullOrWhiteSpace(philosophyContent)
             || !string.IsNullOrWhiteSpace(philosophyImage));
 
+    // Seq 5 — Ready to Shape the Future (same as /careers)
+    var hasCareerCta = Model?.Career_CTA_List != null && Model.Career_CTA_List.Any();
+
     var pageIntro = FirstText(content?.Cont_intro, content?.Cont_hmpg_intro);
 }
 
@@ -100,6 +103,7 @@
 @section Styles {
     <link rel="stylesheet" href="~/Assets/css/insidepage-style.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Assets/css/learning-development.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Assets/css/careers-style.css" asp-append-version="true" />
 }
 
 @if (content != null && content.ContId > 0)
@@ -289,6 +293,13 @@
         </div>
     </section>
 }
+
+<!--Ready to Shape the Future (seq 5) — same binding as /careers-->
+@if (hasCareerCta)
+{
+    @await Html.PartialAsync("~/Views/CommonComponent/_careers_CTA.cshtml", Model.Career_CTA_List)
+}
+<!--Ready to Shape the Future END-->
 
 @section Scripts {
     <script>

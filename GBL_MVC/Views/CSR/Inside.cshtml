@@ -4,7 +4,18 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
     var content = Model?.Content;
     var componentLists = Model?.ListComponents ?? new List<GBL_BusinessLogic.Entity.ComponentModel>();
-    var sections = componentLists.Where(x => x.IsBlock == 0).OrderBy(x => x.Sequence).ToList();
+
+    // Background-image CTA (any sequence) — same Shape the Future binding as /careers
+    var backgroundCtaItems = componentLists
+        .Where(x => !string.IsNullOrWhiteSpace(x.Componentbackground))
+        .OrderBy(x => x.Sequence)
+        .ToList();
+
+    var cardComponents = componentLists
+        .Where(x => string.IsNullOrWhiteSpace(x.Componentbackground))
+        .ToList();
+
+    var sections = cardComponents.Where(x => x.IsBlock == 0).OrderBy(x => x.Sequence).ToList();
 }
 
 
@@ -47,6 +58,7 @@
    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
    <link rel="stylesheet" href="~/Assets/css/sustainability-intro.css" asp-append-version="true" />
    <link rel="stylesheet" href="~/Assets/css/swiper-bundle.min.css" asp-append-version="true" />
+   <link rel="stylesheet" href="~/Assets/css/careers-style.css" asp-append-version="true" />
 }
 
 <!-- HERO BANNER -->
@@ -76,7 +88,7 @@
 
 @foreach (var itemsection in sections)
 {
-    var blocks = componentLists
+    var blocks = cardComponents
         .Where(x => x.IsBlock == 1 && x.context_parent_id == itemsection.context_parent_id)
         .OrderBy(x => x.Sequence)
         .ToList();
@@ -183,6 +195,12 @@
         
         </div>
     </section>
+}
+
+@* Background image CTA — any sequence; same Shape the Future layout as /careers *@
+@if (backgroundCtaItems.Count > 0)
+{
+    @await Html.PartialAsync("~/Views/CommonComponent/_careers_CTA.cshtml", backgroundCtaItems)
 }
 
 @* Card hover fill, card rise and mobile slider come from the same script as the Carbon-light circularity page *@
