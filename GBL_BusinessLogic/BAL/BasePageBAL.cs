@@ -118,7 +118,7 @@ namespace GBL_BusinessLogic.BAL
                     "product image",
                     "Product image");
 
-                // Fallback: first image-like media on the component (skips file-upload fields)
+                // Fallback: first image-like media on the component (skips file-upload + background fields)
                 if (string.IsNullOrWhiteSpace(thumbnail))
                 {
                     thumbnail = Config_Application_Website.GetFirstImagePath(
@@ -127,7 +127,8 @@ namespace GBL_BusinessLogic.BAL
                         {
                             "component fileupload1", "Component File Upload 1", "component file upload 1",
                             "component fileupload2", "Component File Upload 2", "component file upload 2",
-                            "File Upload", "file upload"
+                            "File Upload", "file upload",
+                            "Component Background image", "Background image", "background image"
                         });
                 }
 
@@ -144,8 +145,16 @@ namespace GBL_BusinessLogic.BAL
                     Content = Config_Application_Website.GetValue(dict, "Content", "Component Content"),
                     ComponentThumbnail = thumbnail,
                     ComponentThumbnailAltText = Config_Application_Website.GetValue(dict, "Component thumbnail image alt"),
-                    Componentbackground = Config_Application_Website.GetPath(group, "Component Background image"),
-                    ComponentbackgroundAltText = Config_Application_Website.GetValue(dict, "Component background image alt"),
+                    Componentbackground = Config_Application_Website.GetPath(
+                        group,
+                        "Component Background image",
+                        "Background image",
+                        "background image"),
+                    ComponentbackgroundAltText = Config_Application_Website.GetValue(
+                        dict,
+                        "Component background image alt",
+                        "Background image alt",
+                        "background image alt"),
                     ThumbnailImage = Config_Application_Website.GetPath(group, "Thumbnail Image"),
                     ThumbnailAltText = Config_Application_Website.GetValue(dict, "thumbnail image alt"),
                     MastheadImage = Config_Application_Website.GetPath(
