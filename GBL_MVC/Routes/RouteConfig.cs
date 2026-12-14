@@ -82,12 +82,12 @@ namespace GBL_MVC.Routes
            );
 app.MapControllerRoute(
                    name: "circular-products",
-                   pattern: "sustainability/carbon-light-circularity/circular-products",
+                   pattern: "sustainability/environment/circular-products",
                    defaults: new { controller = "Career", action = "LearningDevelopment", title = "sustainability/circular-products" }
            );
            app.MapControllerRoute(
                    name: "regenerative-processes",
-                   pattern: "sustainability/carbon-light-circularity/regenerative-processes",
+                   pattern: "sustainability/environment/regenerative-processes",
                    defaults: new { controller = "Career", action = "LearningDevelopment", title = "sustainability/regenerative-processes" }
            );
 
@@ -157,13 +157,13 @@ app.MapControllerRoute(
 
             app.MapControllerRoute(
                 name: "carbon-light-circularity",
-                pattern: "sustainability/carbon-light-circularity",
-                defaults: new { controller = "Sustainability", action = "CarbonLightCircularity", title = "carbon-light-circularity" }
+                pattern: "sustainability/environment",
+                defaults: new { controller = "Sustainability", action = "CarbonLightCircularity", title = "environment" }
             );
 
             app.MapControllerRoute(
                 name: "resource-circularity",
-                pattern: "sustainability/carbon-light-circularity/resource-circularity",
+                pattern: "sustainability/environment/resource-circularity",
                 defaults: new { controller = "ResourceCircularity", action = "Index", title = "resource-circularity" }
             );
 
