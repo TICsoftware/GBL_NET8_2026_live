@@ -87,7 +87,9 @@
 .blank-template-banner .innerbanner-title-heading .char.highlight.revealed {
   color: var(--color-secondary, #ED1C24);
 }
-
+.innerbanner-title-heading span {
+    display: inline-block !important;
+}
 .blank-template-banner .breadcrumb-nav ol {
   display: flex;
   align-items: center;

@@ -55,14 +55,14 @@ namespace Core_project_BusinessLogic
                 }
                 catch (SqlException ex)
                 {
-                    if (ex.ErrorCode == 2627)
+                    if (ex.Number == 2627)
                         throw new Exception("Already exist");
                     else
-                         throw new Exception("error", ex);
+                         throw new Exception(string.IsNullOrWhiteSpace(ex.Message) ? "error" : ex.Message, ex);
                 }
                 catch (Exception ex)
                 {
-                     throw new Exception("error", ex);
+                     throw new Exception(string.IsNullOrWhiteSpace(ex.Message) ? "error" : ex.Message, ex);
                 }
                 finally
                 {
@@ -102,15 +102,15 @@ namespace Core_project_BusinessLogic
                         }
                         catch (SqlException ex)
                         {
-                            if (ex.ErrorCode == 2627)
+                            if (ex.Number == 2627)
                                 throw new Exception("Already exist");
                             else
-                                 throw new Exception("error", ex);
+                                 throw new Exception(string.IsNullOrWhiteSpace(ex.Message) ? "error" : ex.Message, ex);
                         }
                         catch (Exception ex)
                         {
                             //cn.Close();
-                             throw new Exception("error", ex);
+                             throw new Exception(string.IsNullOrWhiteSpace(ex.Message) ? "error" : ex.Message, ex);
                         }
                         finally
                         {
@@ -122,7 +122,7 @@ namespace Core_project_BusinessLogic
             }
             catch (Exception ex)
             {
-                 throw new Exception("error", ex);
+                 throw new Exception(string.IsNullOrWhiteSpace(ex.Message) ? "error" : ex.Message, ex);
             }
         }
 

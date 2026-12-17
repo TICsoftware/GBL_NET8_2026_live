@@ -70,7 +70,7 @@
             <a href="/media/press-release" class="industry-tab@(isPress ? " is-active" : "")" id="tab-btn-PressRelease"
                role="tab" aria-selected="@(isPress ? "true" : "false")" aria-controls="tab-PressRelease"
                data-tab="PressRelease">
-               Press Release
+               Press Releases
             </a>
             <a href="/media/media-coverage" class="industry-tab@(!isPress ? " is-active" : "")"
                id="tab-btn-MediaCoverage" role="tab" aria-selected="@(!isPress ? "true" : "false")"
@@ -94,9 +94,9 @@
             <div class="news-filters-desktop">
 
                <div class="cselect">
-                  <label class="cselect-sr" for="filter-topic">Select Topic</label>
+                  <label class="cselect-sr" for="filter-topic">Topic</label>
                   <select id="filter-topic" name="topic" class="cselect-native">
-                     <option value="">Select Topic</option>
+                     <option value="">Topic</option>
                      @foreach (var tag in Model.Tag_List)
                      {
                         <option value="@tag.Value">@tag.Text</option>
@@ -105,9 +105,9 @@
                </div>
 
                <div class="cselect">
-                  <label class="cselect-sr" for="filter-month">Select Month</label>
+                  <label class="cselect-sr" for="filter-month">Month</label>
                   <select id="filter-month" name="month" class="cselect-native">
-                     <option value="">Select Month</option>
+                     <option value="">Month</option>
                      @for (int m = 1; m <= 12; m++)
                      {
                         <option value="@m">
@@ -117,9 +117,9 @@
                   </select>
                </div>
                <div class="cselect">
-                  <label class="cselect-sr" for="filter-year">Select Year</label>
+                  <label class="cselect-sr" for="filter-year">Year</label>
                   <select id="filter-year" name="year" class="cselect-native">
-                     <option value="">Select Year</option>
+                     <option value="">Year</option>
                      @foreach (var year in Model.Year_List)
                      {
                         <option value="@year.Value">@year.Text</option>

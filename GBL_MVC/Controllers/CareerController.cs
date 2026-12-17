@@ -43,6 +43,32 @@ public class CareerController : Controller
         }
     }
 
+    /// <summary>
+    /// /careers/learning-and-development — dedicated action + BAL/DAL binding.
+    /// Shared LearningDevelopment action remains for social / alternate-split pages.
+    /// </summary>
+    public IActionResult LearningDevindex(string title)
+    {
+        try
+        {
+            var pageName = string.IsNullOrWhiteSpace(title)
+                ? "learning-and-development"
+                : title.Trim().TrimStart('/');
+
+            var data = _bal.GetLearningDevIndex_BAL(pageName, 1, 1);
+            return View("LearningDevelopment", data);
+        }
+        catch (Exception ex)
+        {
+            FileLogger.LogError("/Career/LearningDevindex :", ex);
+            return View("LearningDevelopment", new CareersModel());
+        }
+        finally
+        {
+            _bal.Dispose();
+        }
+    }
+
     public IActionResult LearningDevelopment(string title)
     {
         try
@@ -54,18 +80,6 @@ public class CareerController : Controller
             var data = _bal.GetLearningDevelopment_BAL(pageName, 1, 1);
 
             var slug = pageName.Split('/', StringSplitOptions.RemoveEmptyEntries).LastOrDefault() ?? pageName;
-
-            if (slug.Equals("learning-and-development", StringComparison.OrdinalIgnoreCase)
-                || slug.Equals("learning-development", StringComparison.OrdinalIgnoreCase))
-            {
-                return View("LearningDevelopment", data);
-            }
-
-            // if (slug.Equals("wellbeing-and-benefits", StringComparison.OrdinalIgnoreCase)
-            //     || slug.Equals("wellbeing", StringComparison.OrdinalIgnoreCase))
-            // {
-            //     return View("WellbeingAndBenefits", data);
-            // }
 
             if (slug.Equals("social", StringComparison.OrdinalIgnoreCase))
             {

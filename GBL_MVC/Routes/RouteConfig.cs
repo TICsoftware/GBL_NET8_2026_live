@@ -55,7 +55,7 @@ namespace GBL_MVC.Routes
             app.MapControllerRoute(
                     name: "learning-and-development",
                     pattern: "careers/learning-and-development",
-                    defaults: new { controller = "Career", action = "LearningDevelopment", title = "learning-and-development" }
+                    defaults: new { controller = "Career", action = "LearningDevindex", title = "learning-and-development" }
             );
 
             // // Static design reference (same markup as careers LD; no CMS)
@@ -73,8 +73,7 @@ namespace GBL_MVC.Routes
     app.MapControllerRoute(
                    name: "diversity-and-inclusion",
                    pattern: "careers/diversity-and-inclusion",
-                      defaults: new { controller = "CSR", action = "Index", title = "diversity-and-inclusion"}
-               
+                   defaults: new { controller = "CSR", action = "Index", title = "diversity-and-inclusion" }
            );
  app.MapControllerRoute(
                    name: "wellbeing-and-benefits",
@@ -83,12 +82,12 @@ namespace GBL_MVC.Routes
            );
 app.MapControllerRoute(
                    name: "circular-products",
-                   pattern: "sustainability/circular-products",
+                   pattern: "sustainability/environment/circular-products",
                    defaults: new { controller = "Career", action = "LearningDevelopment", title = "sustainability/circular-products" }
            );
            app.MapControllerRoute(
                    name: "regenerative-processes",
-                   pattern: "sustainability/regenerative-processes",
+                   pattern: "sustainability/environment/regenerative-processes",
                    defaults: new { controller = "Career", action = "LearningDevelopment", title = "sustainability/regenerative-processes" }
            );
 
@@ -158,13 +157,13 @@ app.MapControllerRoute(
 
             app.MapControllerRoute(
                 name: "carbon-light-circularity",
-                pattern: "sustainability/carbon-light-circularity",
-                defaults: new { controller = "Sustainability", action = "CarbonLightCircularity", title = "carbon-light-circularity" }
+                pattern: "sustainability/environment",
+                defaults: new { controller = "Sustainability", action = "CarbonLightCircularity", title = "environment" }
             );
 
             app.MapControllerRoute(
                 name: "resource-circularity",
-                pattern: "sustainability/resource-circularity",
+                pattern: "sustainability/environment/resource-circularity",
                 defaults: new { controller = "ResourceCircularity", action = "Index", title = "resource-circularity" }
             );
 
@@ -297,12 +296,33 @@ app.MapControllerRoute(
                 }
             );
 
-            // Sectioned IR pages: CMS children become tabs (first 2 = articles + year filter).
-            // Point additional URLs at CorporateGovernance/Index to reuse this layout.
+            // general-meeting pages (notice / outcome) — year dropdown ON via NoticeMeeting view
+            app.MapControllerRoute(
+                name: "investor-general-meeting-notice",
+                pattern: "investors/general-meeting/notice-of-meeting",
+                defaults: new
+                {
+                    controller = "CorporateGovernance",
+                    action = "NoticeMeeting",
+                    title = "notice-of-meeting"
+                }
+            );
+
+            app.MapControllerRoute(
+                name: "investor-general-meeting-outcome",
+                pattern: "investors/general-meeting/outcome-of-meeting",
+                defaults: new
+                {
+                    controller = "CorporateGovernance",
+                    action = "NoticeMeeting",
+                    title = "outcome-of-meeting"
+                }
+            );
+
             app.MapControllerRoute(
                 name: "investor-general-meeting",
                 pattern: "investors/general-meeting/{*title}",
-                defaults: new { controller = "CorporateGovernance", action = "Index" }
+                defaults: new { controller = "CorporateGovernance", action = "NoticeMeeting" }
             );
 
             app.MapControllerRoute(
@@ -311,7 +331,7 @@ app.MapControllerRoute(
                 defaults: new
                 {
                     controller = "CorporateGovernance",
-                    action = "Index",
+                    action = "NoticeMeeting",
                     title = "notice-of-meeting"
                 }
             );

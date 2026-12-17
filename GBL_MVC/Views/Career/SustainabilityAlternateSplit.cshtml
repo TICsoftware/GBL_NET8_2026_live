@@ -9,8 +9,17 @@
         .ThenBy(x => x.IsBlock)
         .ToList();
 
-    var componentHeaders = all.Where(x => x.IsBlock == 0).ToList();
-    var blocks = all
+    // Background-image CTA (any sequence) — same Shape the Future binding as /careers
+    var backgroundCtaItems = all
+        .Where(x => !string.IsNullOrWhiteSpace(x.Componentbackground))
+        .OrderBy(x => x.Sequence)
+        .ThenBy(x => x.IsBlock)
+        .ToList();
+
+    var splitItems = all.Where(x => string.IsNullOrWhiteSpace(x.Componentbackground)).ToList();
+
+    var componentHeaders = splitItems.Where(x => x.IsBlock == 0).ToList();
+    var blocks = splitItems
         .Where(x => x.IsBlock == 1)
         .Where(x =>
             HasText(x.Title)
@@ -80,6 +89,7 @@
     <link rel="stylesheet" href="~/Assets/css/insidepage-style.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Assets/css/learning-development.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Assets/css/wellbeing-benefits.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Assets/css/careers-style.css" asp-append-version="true" />
 }
 
 @if (content != null && content.ContId > 0)
@@ -103,6 +113,8 @@
 {
     <section class="left-right-section left-right-white section-spacing">
         <div class="container">
+             @if (HasText(header.Intro))
+                {
             <div class="ld-head">
                 @if (HasText(header.Title))
                 {
@@ -117,6 +129,26 @@
                     <p>@Html.Raw(header.Intro.CleanParagraphTags())</p>
                 }
             </div>
+            }
+            else
+            {
+                  <div class="ld-head ld-head-nointro__title">
+                @if (HasText(header.Title))
+                {
+                    <h2 class="text-h2">@Html.Raw(header.Title.CleanParagraphTags())</h2>
+                }
+                else
+                {
+                    <div></div>
+                }
+                @if (HasText(header.Intro))
+                {
+                    <p>@Html.Raw(header.Intro.CleanParagraphTags())</p>
+                }
+            </div>
+
+
+            }
         </div>
     </section>
 }
@@ -150,6 +182,24 @@
         <div class="container">
             @if (hasTitle || hasIntro)
             {
+                 if (!hasIntro && hasTitle)
+                 { 
+                    <div class="ld-head ld-head-nointro__title">
+                    @if (hasTitle)
+                    {
+                        <h2 class="text-h2">@Html.Raw(title.CleanParagraphTags())</h2>
+                    }
+                    else
+                    {
+                        <div></div>
+                    }
+                    @if (hasIntro)
+                    {
+                        <p>@Html.Raw(intro.CleanParagraphTags())</p>
+                    }
+                </div>
+                }
+                else{
                 <div class="ld-head">
                     @if (hasTitle)
                     {
@@ -164,6 +214,7 @@
                         <p>@Html.Raw(intro.CleanParagraphTags())</p>
                     }
                 </div>
+                }
             }
 
             @if (hasImage || hasBody)
@@ -239,6 +290,12 @@
             }
         </div>
     </section>
+}
+
+@* Background image CTA — any sequence; same Shape the Future layout as /careers *@
+@if (backgroundCtaItems.Count > 0)
+{
+    @await Html.PartialAsync("~/Views/CommonComponent/_careers_CTA.cshtml", backgroundCtaItems)
 }
 
 @functions {

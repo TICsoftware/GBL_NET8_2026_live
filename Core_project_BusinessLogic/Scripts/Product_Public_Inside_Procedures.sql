@@ -35,7 +35,10 @@ BEGIN
         ISNULL(NULLIF(LTRIM(RTRIM(p.Banner_Image_Alt)), N''), p.ProductName) AS BannerAlt,
         mt.file_path AS ThumbnailUrl,
         ISNULL(NULLIF(LTRIM(RTRIM(p.Thumbnail_Image_Alt)), N''), p.ProductName) AS ThumbnailAlt,
-        ms.file_path AS SafetyDataSheetUrl
+        ms.file_path AS SafetyDataSheetUrl,
+        p.Window_Title,
+        p.Meta_Keywords,
+        p.Meta_Description
     FROM dbo.Product_Master p
     LEFT JOIN dbo.media mb ON mb.ID = p.Banner_Image_media_id
     LEFT JOIN dbo.media mt ON mt.ID = p.Thumbnail_Image_media_id

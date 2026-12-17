@@ -1517,3 +1517,29 @@ select.cf-field__control:valid ~ .cf-field__label {
     font-size: 15px;
   }
 }
+
+/* Keep cards in a row aligned when one group heading wraps to two lines
+   (e.g. "Registered and Corporate Office" at ~1440px): each group uses two
+   rows of the parent grid (heading, cards) via subgrid, so all headings in
+   a visual row share one height and every card starts on the same line. */
+@supports (grid-template-rows: subgrid) {
+  .office-row {
+    grid-auto-rows: auto;
+  }
+  .office-group {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;            /* heading-to-card spacing stays the title's own margin */
+  }
+  .office-group__title {
+    align-self: end;       /* one-line headings sit right above their card */
+  }
+}
+
+/* Let the heading's hairline shrink (it used to reserve 1rem gap + 2rem line),
+   so headings like "Registered and Corporate Office" stay on one line
+   wherever the text itself fits the column, e.g. at 1440px. */
+.office-group__title::after {
+  min-width: 0;
+}

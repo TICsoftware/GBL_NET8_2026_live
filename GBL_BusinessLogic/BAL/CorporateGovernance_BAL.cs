@@ -153,19 +153,42 @@ namespace GBL_BusinessLogic.BAL
         private static bool TryParseEmbeddedDate(string text, out DateTime date)
         {
             date = default;
+            const string monthToken =
+                @"Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?";
+
             var named = Regex.Match(
                 text,
-                @"\b(?<d>\d{1,2})\s+(?<m>Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(?<y>(?:19|20)\d{2})\b",
+                @"\b(?<d>\d{1,2})\s+(?<m>" + monthToken + @")\.?\s+(?<y>(?:19|20)\d{2})\b",
                 RegexOptions.IgnoreCase);
             if (named.Success
                 && DateTime.TryParseExact(
-                    named.Value.Replace(".", ""),
+                    named.Value.Replace(".", "").Replace("Sept", "Sep", StringComparison.OrdinalIgnoreCase),
                     new[] { "d MMM yyyy", "dd MMM yyyy", "d MMMM yyyy", "dd MMMM yyyy" },
                     CultureInfo.InvariantCulture,
                     DateTimeStyles.None,
                     out date))
             {
                 return true;
+            }
+
+            // e.g. "Intimation of Board Meeting - Sept 2026"
+            var monthYear = Regex.Match(
+                text,
+                @"\b(?<m>" + monthToken + @")\.?\s+(?<y>(?:19|20)\d{2})\b",
+                RegexOptions.IgnoreCase);
+            if (monthYear.Success)
+            {
+                var monthRaw = monthYear.Groups["m"].Value.Replace("Sept", "Sep", StringComparison.OrdinalIgnoreCase);
+                var value = "1 " + monthRaw + " " + monthYear.Groups["y"].Value;
+                if (DateTime.TryParseExact(
+                    value,
+                    new[] { "d MMM yyyy", "d MMMM yyyy" },
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.None,
+                    out date))
+                {
+                    return true;
+                }
             }
 
             var numeric = Regex.Match(

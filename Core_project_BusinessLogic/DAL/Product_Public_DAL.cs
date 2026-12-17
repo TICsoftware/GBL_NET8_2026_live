@@ -145,7 +145,10 @@ namespace Core_project_BusinessLogic.DAL
                 BannerAlt = ColStr(r, "BannerAlt"),
                 ThumbnailUrl = ColStr(r, "ThumbnailUrl"),
                 ThumbnailAlt = ColStr(r, "ThumbnailAlt"),
-                SafetyDataSheetUrl = ColStr(r, "SafetyDataSheetUrl")
+                SafetyDataSheetUrl = ColStr(r, "SafetyDataSheetUrl"),
+                WindowTitle = ColStr(r, "Window_Title"),
+                MetaKeywords = ColStr(r, "Meta_Keywords"),
+                MetaDescription = ColStr(r, "Meta_Description")
             };
         }
 

@@ -22,7 +22,7 @@
  
 
 
-                  
+         <a href="@linkUrl" target="@(isExternal ? "_blank" : "_self")" rel="@(isExternal ? "noopener noreferrer" : null)">     
     <article class="industry-product-card media-coverage-card">
         @* <div class="industry-product-card__media">
             @if (!string.IsNullOrWhiteSpace(item.Tag_list))
@@ -58,7 +58,7 @@
 
         <h3 class="text-h5">@item.Title</h3>
 
-        <a href="@linkUrl" target="@(isExternal ? "_blank" : "_self")" rel="@(isExternal ? "noopener noreferrer" : null)"
+        @* <a href="@linkUrl" target="@(isExternal ? "_blank" : "_self")" rel="@(isExternal ? "noopener noreferrer" : null)"
            class="site-btn site-btn--line">
             <span class="site-btn__label">Learn more</span>
             <span class="site-btn__arrow" aria-hidden="true">
@@ -67,7 +67,7 @@
                           stroke-linejoin="round" />
                 </svg>
             </span>
-        </a>
+        </a> *@
         
-    </article>
+    </article></a>    
 }

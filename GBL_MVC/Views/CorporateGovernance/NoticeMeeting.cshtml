@@ -1,0 +1,170 @@
+@using GBL_MVC.Helpers
+@using GBL_BusinessLogic.BAL
+@model GBL_BusinessLogic.Entity.CorporateGovernanceModel
+@{
+    ViewData["Title"] = Model?.Content?.ContTitle ?? "Investor Relations";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var content = Model?.Content;
+    var sections = Model?.Sections ?? new List<GBL_BusinessLogic.Entity.GovernanceSectionModel>();
+    const int pageSize = CorporateGovernance_BAL.PdfVisibleCount;
+}
+
+@section head {
+    <title>@(content?.cont_window_title)</title>
+    <meta content="@(content?.cont_metatag)" name="keywords" />
+    <meta content="@(content?.cont_metadesc)" name="description" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="@(content?.ContTitle)" />
+    <meta name="twitter:description" content="@(content?.cont_metadesc)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Godavari Biorefineries" />
+    <meta property="og:title" content="@(content?.ContTitle)" />
+    <meta property="og:description" content="@(content?.cont_metadesc)" />
+    <meta property="og:url" content="@(content?.CanonicalUrl)" />
+    <meta property="og:image" content="@(content?.cont_meta_image)" />
+    <link rel="canonical" href="@(content?.CanonicalUrl)" />
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/Assets/css/insidepage-style.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Assets/css/industries-filter.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Assets/css/corporate-governance-intro.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Assets/css/investor-pdf.css" asp-append-version="true" />
+}
+
+@if (Model?.Content != null)
+{
+    @await Html.PartialAsync("~/Views/CommonComponent/_page_banner.cshtml", Model.Content)
+}
+
+@if (sections.Count > 0)
+{
+    <div class="cg-page">
+        <div class="cg-jump-sentinel" aria-hidden="true"></div>
+        <section class="cg-jump" aria-label="Page sections">
+            <div class="container">
+                <div class="cg-jump__track">
+                    <button type="button" class="cg-jump__arrow cg-jump__arrow--prev" aria-label="Previous section">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <nav class="cg-jump__nav">
+                        <span class="cg-jump__thumb" aria-hidden="true"></span>
+                        @for (var i = 0; i < sections.Count; i++)
+                        {
+                            var tab = sections[i];
+                            <a class="cg-jump__btn@(i == 0 ? " is-active" : "")" href="#@(tab.Anchor)">@tab.Title</a>
+                        }
+                    </nav>
+                    <button type="button" class="cg-jump__arrow cg-jump__arrow--next" aria-label="Next section">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 6 15.5 12l-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        @for (var i = 0; i < sections.Count; i++)
+        {
+            var tab = sections[i];
+            var muted = i % 2 == 1;
+            var titleId = tab.Anchor + "-title";
+
+            // Always show year dropdown on notice/outcome pages when years can be derived.
+            var years = (tab.Years != null && tab.Years.Count > 0)
+                ? tab.Years
+                : tab.Articles
+                    .Select(a => CorporateGovernance_BAL.FinancialYearKey(a))
+                    .Where(k => !string.IsNullOrWhiteSpace(k))
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .OrderByDescending(k => k)
+                    .Select(k => new GBL_BusinessLogic.Entity.DropdownModel
+                    {
+                        Value = k,
+                        Text = CorporateGovernance_BAL.FinancialYearLabel(k)
+                    })
+                    .ToList();
+
+            var selectedYear = !string.IsNullOrWhiteSpace(tab.SelectedYear)
+                && years.Any(y => y.Value == tab.SelectedYear)
+                    ? tab.SelectedYear
+                    : (years.FirstOrDefault()?.Value ?? "");
+
+            var showYearFilter = !tab.IsCommitteeSection && years.Count > 0;
+
+            var matchingCount = tab.Articles.Count(a =>
+            {
+                if (!showYearFilter || string.IsNullOrWhiteSpace(selectedYear)) return true;
+                return CorporateGovernance_BAL.FinancialYearKey(a) == selectedYear;
+            });
+
+            <section class="cg-docs@(muted ? " cg-docs--muted" : "") section-spacing "
+                     id="@tab.Anchor"
+                     aria-labelledby="@titleId">
+                <div class="container">
+                    <div class="cg-docs__head">
+                        <h2 id="@titleId" class="text-h2 title-animation">@tab.Title</h2>
+                        @if (showYearFilter)
+                        {
+                            <div class="cg-year-filter">
+                                <label class="fh-year-filter__label" for="cg-year-@tab.Anchor">Filter by year</label>
+                                <div class="cselect">
+                                    <select id="cg-year-@tab.Anchor"
+                                            name="year"
+                                            class="cselect-native"
+                                            data-cg-year
+                                            data-cg-year-target="#@tab.Anchor">
+                                        @foreach (var year in years)
+                                        {
+                                            if (year.Value == selectedYear)
+                                            {
+                                                <option value="@year.Value" selected>@year.Text</option>
+                                            }
+                                            else
+                                            {
+                                                <option value="@year.Value">@year.Text</option>
+                                            }
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    @if (tab.IsCommitteeSection)
+                    {
+                        @await Html.PartialAsync("_cg_committees", tab.Committees)
+                    }
+                    else
+                    {
+                        <p class="fh-year-filter__empty" data-cg-empty @(tab.Articles.Count == 0 ? null : "hidden")>No documents found.</p>
+                        ViewData["PdfVisibleCount"] = pageSize;
+                        ViewData["PdfYear"] = showYearFilter ? selectedYear : null;
+                        <ul class="cg-docs__grid card-list-items"
+                            data-cg-docs-grid
+                            data-page-size="@pageSize"
+                            data-cg-year-value="@(showYearFilter ? selectedYear : "")">
+                            @await Html.PartialAsync("~/Views/Investors/_investor_pdf_list.cshtml", tab.Articles)
+                        </ul>
+                        ViewData.Remove("PdfVisibleCount");
+                        ViewData.Remove("PdfYear");
+                        <div class="news-load-more" data-cg-load-more-wrap @(matchingCount > pageSize ? null : "hidden")>
+                            <button type="button" class="site-btn site-btn--fill" data-cg-load-more>
+                                <span class="site-btn__label">Load More</span>
+                                <span class="site-btn__arrow" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none">
+                                        <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                              stroke-linejoin="round" />
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    }
+                </div>
+            </section>
+        }
+    </div>
+}
+
+@section Scripts {
+    <script src="~/Assets/js/card-animation.js" asp-append-version="true"></script>
+    <script src="~/Assets/js/corporate-governance.js" asp-append-version="true"></script>
+}

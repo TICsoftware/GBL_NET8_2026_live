@@ -114,7 +114,7 @@ namespace GBL_MVC.Controllers.Manage
             }
             catch (Exception ex)
             {
-                return BadRequest(new { message = ex.Message });
+                return BadRequest(new { message = GetExceptionMessage(ex) });
             }
         }
 
@@ -144,7 +144,7 @@ namespace GBL_MVC.Controllers.Manage
             }
             catch (Exception ex)
             {
-                return BadRequest(new { message = ex.Message });
+                return BadRequest(new { message = GetExceptionMessage(ex) });
             }
         }
 
@@ -202,6 +202,19 @@ namespace GBL_MVC.Controllers.Manage
         private string GetValidationMessage() =>
             string.Join(" ", ModelState.Values.SelectMany(v => v.Errors)
                 .Select(e => e.ErrorMessage).Where(m => !string.IsNullOrWhiteSpace(m)));
+
+        private static string GetExceptionMessage(Exception ex)
+        {
+            Exception current = ex;
+            while (current.InnerException != null)
+                current = current.InnerException;
+
+            if (!string.IsNullOrWhiteSpace(current.Message) &&
+                !string.Equals(current.Message, "error", StringComparison.OrdinalIgnoreCase))
+                return current.Message;
+
+            return string.IsNullOrWhiteSpace(ex.Message) ? "Save failed." : ex.Message;
+        }
 
         private int? GetCurrentUserId()
         {
