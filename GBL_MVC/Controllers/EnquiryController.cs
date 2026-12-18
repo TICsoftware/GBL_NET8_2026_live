@@ -58,9 +58,15 @@ public class EnquiryController : Controller
     {
         using var enquiryBal = new ProductEnquiry_BAL(_configuration);
 
-        model.Phone = NormalizePhone(model.Phone);
-        model.Mobile = NormalizePhone(model.Mobile);
-        model.Fax = NormalizePhone(model.Fax);
+        model.Phone = string.IsNullOrWhiteSpace(model.Phone) ? null : NormalizePhone(model.Phone);
+        model.Mobile = string.IsNullOrWhiteSpace(model.Mobile) ? null : NormalizePhone(model.Mobile);
+        model.Fax = string.IsNullOrWhiteSpace(model.Fax) ? null : NormalizePhone(model.Fax);
+        model.StreetAddress = string.IsNullOrWhiteSpace(model.StreetAddress) ? null : model.StreetAddress.Trim();
+        model.City = string.IsNullOrWhiteSpace(model.City) ? null : model.City.Trim();
+        model.State = string.IsNullOrWhiteSpace(model.State) ? null : model.State.Trim();
+        model.BusinessType = string.IsNullOrWhiteSpace(model.BusinessType) ? null : model.BusinessType.Trim();
+        model.EnquiryDetails = string.IsNullOrWhiteSpace(model.EnquiryDetails) ? null : model.EnquiryDetails.Trim();
+        model.Email = string.IsNullOrWhiteSpace(model.Email) ? model.Email : model.Email.Trim();
 
         ModelState.Clear();
         TryValidateModel(model);
@@ -161,13 +167,8 @@ public class EnquiryController : Controller
         if (string.IsNullOrWhiteSpace(value))
             return value;
 
-        var trimmed = value.Trim();
-        var hasPlus = trimmed.StartsWith('+');
-        var digits = new string(trimmed.Where(char.IsDigit).ToArray());
-        if (string.IsNullOrEmpty(digits))
-            return trimmed;
-
-        return hasPlus ? "+" + digits : digits;
+        var digits = new string(value.Where(char.IsDigit).ToArray());
+        return string.IsNullOrEmpty(digits) ? value.Trim() : digits;
     }
 
     private string GetClientIpAddress()

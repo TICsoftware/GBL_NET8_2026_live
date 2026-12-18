@@ -49,6 +49,11 @@ ENQUIRY — underline form
   min-width: 0;
 }
 
+.enquiry-form__columns > .enquiry-field--details,
+.enquiry-form__columns > .enquiry-field--area {
+  grid-column: 1 / -1;
+}
+
 .enquiry-field--area {
   display: flex;
   flex: 1 1 auto;

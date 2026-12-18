@@ -121,15 +121,12 @@
 
         document.addEventListener("click", closeAll);
 
-        // Restrict phone-like fields to digits / optional leading +
-        ["Phone", "Mobile", "Fax"].forEach(function (id) {
+        // Restrict phone-like fields to digits only, max 20
+        ["Phone", "Mobile"].forEach(function (id) {
             var el = document.getElementById(id);
             if (!el) return;
             el.addEventListener("input", function () {
-                var v = el.value || "";
-                var hasPlus = v.trim().charAt(0) === "+";
-                var digits = v.replace(/\D/g, "").slice(0, 15);
-                el.value = hasPlus ? "+" + digits : digits;
+                el.value = (el.value || "").replace(/\D/g, "").slice(0, 20);
             });
         });
     });

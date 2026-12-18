@@ -49,6 +49,11 @@ ENQUIRY — underline form
   min-width: 0;
 }
 
+.enquiry-form__columns > .enquiry-field--details,
+.enquiry-form__columns > .enquiry-field--area {
+  grid-column: 1 / -1;
+}
+
 .enquiry-field--area {
   display: flex;
   flex: 1 1 auto;
@@ -662,29 +667,23 @@ ENQUIRY — product popup
     "email business"
     "street city"
     "state country"
-    "phone fax"
-    "mobile mobile"
+    "phone mobile"
     "details details";
   column-gap: 0.85rem;
   row-gap: 0.55rem;
 }
 
-.enquiry-modal .enquiry-form__col {
-  display: contents;
-}
-
-.enquiry-modal .enquiry-form__col:first-child .enquiry-field:nth-child(1) { grid-area: name; }
-.enquiry-modal .enquiry-form__col:first-child .enquiry-field:nth-child(2) { grid-area: street; }
-.enquiry-modal .enquiry-form__col:first-child .enquiry-field:nth-child(3) { grid-area: city; }
-.enquiry-modal .enquiry-form__col:first-child .enquiry-field:nth-child(4) { grid-area: country; }
-.enquiry-modal .enquiry-form__col:first-child .enquiry-field:nth-child(5) { grid-area: fax; }
-.enquiry-modal .enquiry-form__col:first-child .enquiry-field:nth-child(6) { grid-area: email; }
-.enquiry-modal .enquiry-form__col:first-child .enquiry-field:nth-child(7) { grid-area: business; }
-.enquiry-modal .enquiry-form__col:last-child .enquiry-field:nth-child(1) { grid-area: company; }
-.enquiry-modal .enquiry-form__col:last-child .enquiry-field:nth-child(2) { grid-area: state; }
-.enquiry-modal .enquiry-form__col:last-child .enquiry-field:nth-child(3) { grid-area: phone; }
-.enquiry-modal .enquiry-form__col:last-child .enquiry-field:nth-child(4) { grid-area: mobile; }
-.enquiry-modal .enquiry-form__col:last-child .enquiry-field:nth-child(5) { grid-area: details; }
+.enquiry-modal .enquiry-field--name { grid-area: name; }
+.enquiry-modal .enquiry-field--company { grid-area: company; }
+.enquiry-modal .enquiry-field--email { grid-area: email; }
+.enquiry-modal .enquiry-field--business { grid-area: business; }
+.enquiry-modal .enquiry-field--street { grid-area: street; }
+.enquiry-modal .enquiry-field--city { grid-area: city; }
+.enquiry-modal .enquiry-field--state { grid-area: state; }
+.enquiry-modal .enquiry-field--country { grid-area: country; }
+.enquiry-modal .enquiry-field--phone { grid-area: phone; }
+.enquiry-modal .enquiry-field--mobile { grid-area: mobile; }
+.enquiry-modal .enquiry-field--details { grid-area: details; }
 
 .enquiry-modal .enquiry-phone {
   flex-wrap: nowrap;

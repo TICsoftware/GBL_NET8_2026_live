@@ -119,9 +119,15 @@ namespace GBL_BusinessLogic.BAL
                     : "") +
                 "<tr><td><strong>Name</strong></td><td>" + obj.FullName + "</td></tr>" +
                 "<tr><td><strong>Company Name</strong></td><td>" + obj.CompanyName + "</td></tr>" +
-                "<tr><td><strong>Street Address</strong></td><td>" + obj.StreetAddress + "</td></tr>" +
-                "<tr><td><strong>City</strong></td><td>" + obj.City + "</td></tr>" +
-                "<tr><td><strong>State</strong></td><td>" + obj.State + "</td></tr>" +
+                (!string.IsNullOrWhiteSpace(obj.StreetAddress)
+                    ? "<tr><td><strong>Street Address</strong></td><td>" + obj.StreetAddress + "</td></tr>"
+                    : "") +
+                (!string.IsNullOrWhiteSpace(obj.City)
+                    ? "<tr><td><strong>City</strong></td><td>" + obj.City + "</td></tr>"
+                    : "") +
+                (!string.IsNullOrWhiteSpace(obj.State)
+                    ? "<tr><td><strong>State</strong></td><td>" + obj.State + "</td></tr>"
+                    : "") +
                 "<tr><td><strong>Country</strong></td><td>" + obj.Country + "</td></tr>" +
                 (!string.IsNullOrWhiteSpace(obj.Phone)
                     ? "<tr><td><strong>Phone</strong></td><td>" + obj.Phone + "</td></tr>"
@@ -131,7 +137,9 @@ namespace GBL_BusinessLogic.BAL
                     ? "<tr><td><strong>Fax</strong></td><td>" + obj.Fax + "</td></tr>"
                     : "") +
                 "<tr><td><strong>Email</strong></td><td>" + obj.Email + "</td></tr>" +
-                "<tr><td><strong>Business Type</strong></td><td>" + obj.BusinessType + "</td></tr>" +
+                (!string.IsNullOrWhiteSpace(obj.BusinessType)
+                    ? "<tr><td><strong>Business Type</strong></td><td>" + obj.BusinessType + "</td></tr>"
+                    : "") +
                 (!string.IsNullOrWhiteSpace(obj.EnquiryDetails)
                     ? "<tr><td><strong>Enquiry Details</strong></td><td>" + obj.EnquiryDetails + "</td></tr>"
                     : "") +

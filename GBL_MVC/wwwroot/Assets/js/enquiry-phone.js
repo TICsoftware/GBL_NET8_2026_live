@@ -228,4 +228,12 @@
     var inCountry = countryRoot && countryRoot.contains(event.target);
     if (!inPhone && !inCountry) closeAll();
   });
+
+  ["Phone", "Mobile"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("input", function () {
+      el.value = (el.value || "").replace(/\D/g, "").slice(0, 20);
+    });
+  });
 })();

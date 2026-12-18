@@ -21,17 +21,14 @@ namespace GBL_MVC.Models
         [RegularExpression(@"^[^`\^~<>{}]*$", ErrorMessage = "Please enter valid characters")]
         public string? CompanyName { get; set; }
 
-        [Required(ErrorMessage = "Please enter street address")]
         [StringLength(500, ErrorMessage = "Street address cannot exceed 500 characters")]
         [RegularExpression(@"^[^`\^~<>{}]*$", ErrorMessage = "Please enter valid characters")]
         public string? StreetAddress { get; set; }
 
-        [Required(ErrorMessage = "Please enter city")]
         [StringLength(100, ErrorMessage = "City cannot exceed 100 characters")]
         [RegularExpression(@"^[^`\^~<>{}]*$", ErrorMessage = "Please enter valid characters")]
         public string? City { get; set; }
 
-        [Required(ErrorMessage = "Please enter state")]
         [StringLength(100, ErrorMessage = "State cannot exceed 100 characters")]
         [RegularExpression(@"^[^`\^~<>{}]*$", ErrorMessage = "Please enter valid characters")]
         public string? State { get; set; }
@@ -40,38 +37,35 @@ namespace GBL_MVC.Models
         [StringLength(100, ErrorMessage = "Country cannot exceed 100 characters")]
         public string? Country { get; set; }
 
-        /// <summary>Optional landline. Digits only, max 15 (international).</summary>
-        [StringLength(16, ErrorMessage = "Phone cannot exceed 15 digits")]
-        [RegularExpression(@"^$|^\+?[0-9]{1,15}$", ErrorMessage = "Enter a valid phone number (up to 15 digits)")]
+        /// <summary>Optional phone. Digits only, 10–20 characters when provided.</summary>
+        [StringLength(20, ErrorMessage = "Phone cannot exceed 20 digits")]
+        [RegularExpression(@"^$|^[0-9]{10,20}$", ErrorMessage = "Enter a valid phone number (10-20 digits)")]
         public string? Phone { get; set; }
 
         [StringLength(10, ErrorMessage = "Country code cannot exceed 10 characters")]
         [RegularExpression(@"^\+?[0-9]{1,4}$", ErrorMessage = "Enter a valid country code")]
         public string? CountryCode { get; set; }
 
-        /// <summary>Required mobile. Digits only, max 15 (international).</summary>
+        /// <summary>Required mobile. Digits only, 10–20 characters (international).</summary>
         [Required(ErrorMessage = "Please enter mobile number")]
-        [StringLength(16, ErrorMessage = "Mobile cannot exceed 15 digits")]
-        [RegularExpression(@"^\+?[0-9]{7,15}$", ErrorMessage = "Enter a valid mobile number (7–15 digits)")]
+        [StringLength(20, ErrorMessage = "Mobile cannot exceed 20 digits")]
+        [RegularExpression(@"^[0-9]{10,20}$", ErrorMessage = "Enter a valid mobile number (10-20 digits)")]
         public string? Mobile { get; set; }
 
-        [Required(ErrorMessage = "Please enter fax")]
-        [StringLength(16, ErrorMessage = "Fax cannot exceed 15 digits")]
-        [RegularExpression(@"^\+?[0-9]{1,15}$", ErrorMessage = "Enter a valid fax number (up to 15 digits)")]
+        [StringLength(20, ErrorMessage = "Fax cannot exceed 20 digits")]
+        [RegularExpression(@"^$|^[0-9]{1,20}$", ErrorMessage = "Enter a valid fax number")]
         public string? Fax { get; set; }
 
         [Required(ErrorMessage = "Please enter email")]
         [EmailAddress(ErrorMessage = "Enter a valid email address")]
         [StringLength(500, ErrorMessage = "Email cannot exceed 500 characters")]
-        [RegularExpression(@"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$", ErrorMessage = "Enter a valid email address")]
+        [RegularExpression(@"^[a-zA-Z0-9][a-zA-Z0-9._%+-]*[a-zA-Z0-9]@[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9](?:\.[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9])*\.[a-zA-Z]{2,}$", ErrorMessage = "Enter a valid email address")]
         public string? Email { get; set; }
 
-        [Required(ErrorMessage = "Please enter business type")]
         [StringLength(200, ErrorMessage = "Business type cannot exceed 200 characters")]
         [RegularExpression(@"^[^`\^~<>{}]*$", ErrorMessage = "Please enter valid characters")]
         public string? BusinessType { get; set; }
 
-        [Required(ErrorMessage = "Please enter enquiry details")]
         [RegularExpression(@"^[^`\^~<>{}]*$", ErrorMessage = "Please enter valid characters")]
         public string? EnquiryDetails { get; set; }
 

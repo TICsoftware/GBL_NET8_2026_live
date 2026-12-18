@@ -27,16 +27,16 @@ BEGIN
         ProductPageName     NVARCHAR(300)   NULL,
         FullName            NVARCHAR(100)   NOT NULL,
         CompanyName         NVARCHAR(200)   NOT NULL,
-        StreetAddress       NVARCHAR(500)   NOT NULL,
-        City                NVARCHAR(100)   NOT NULL,
-        State               NVARCHAR(100)   NOT NULL,
+        StreetAddress       NVARCHAR(500)   NULL,
+        City                NVARCHAR(100)   NULL,
+        State               NVARCHAR(100)   NULL,
         Country             NVARCHAR(100)   NOT NULL,
         Phone               NVARCHAR(20)    NULL,
         CountryCode         NVARCHAR(10)    NULL,
         Mobile              NVARCHAR(20)    NOT NULL,
         Fax                 NVARCHAR(20)    NULL,
         Email               NVARCHAR(500)   NOT NULL,
-        BusinessType        NVARCHAR(200)   NOT NULL,
+        BusinessType        NVARCHAR(200)   NULL,
         EnquiryDetails      NVARCHAR(MAX)   NULL,
         AcceptTerms         BIT             NOT NULL DEFAULT (0),
         NotRobot            BIT             NOT NULL DEFAULT (0),
@@ -57,6 +57,17 @@ BEGIN
 END
 GO
 
+-- Existing databases created with NOT NULL address / business type columns
+IF COL_LENGTH('dbo.ProductEnquiry', 'StreetAddress') IS NOT NULL
+    ALTER TABLE dbo.ProductEnquiry ALTER COLUMN StreetAddress NVARCHAR(500) NULL;
+IF COL_LENGTH('dbo.ProductEnquiry', 'City') IS NOT NULL
+    ALTER TABLE dbo.ProductEnquiry ALTER COLUMN City NVARCHAR(100) NULL;
+IF COL_LENGTH('dbo.ProductEnquiry', 'State') IS NOT NULL
+    ALTER TABLE dbo.ProductEnquiry ALTER COLUMN State NVARCHAR(100) NULL;
+IF COL_LENGTH('dbo.ProductEnquiry', 'BusinessType') IS NOT NULL
+    ALTER TABLE dbo.ProductEnquiry ALTER COLUMN BusinessType NVARCHAR(200) NULL;
+GO
+
 -- ============================================================
 -- SP: sp_AddProductEnquiry
 -- ============================================================
@@ -65,16 +76,16 @@ CREATE OR ALTER PROCEDURE dbo.sp_AddProductEnquiry
     @ProductPageName    NVARCHAR(300)   = NULL,
     @FullName           NVARCHAR(100),
     @CompanyName        NVARCHAR(200),
-    @StreetAddress      NVARCHAR(500),
-    @City               NVARCHAR(100),
-    @State              NVARCHAR(100),
+    @StreetAddress      NVARCHAR(500)   = NULL,
+    @City               NVARCHAR(100)   = NULL,
+    @State              NVARCHAR(100)   = NULL,
     @Country            NVARCHAR(100),
     @Phone              NVARCHAR(20)    = NULL,
     @CountryCode        NVARCHAR(10)    = NULL,
     @Mobile             NVARCHAR(20),
     @Fax                NVARCHAR(20)    = NULL,
     @Email              NVARCHAR(500),
-    @BusinessType       NVARCHAR(200),
+    @BusinessType       NVARCHAR(200)   = NULL,
     @EnquiryDetails     NVARCHAR(MAX)   = NULL,
     @AcceptTerms        BIT,
     @NotRobot           BIT,
