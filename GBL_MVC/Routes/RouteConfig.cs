@@ -241,6 +241,26 @@ app.MapControllerRoute(
                     title = "disclosures"
                 }
             );
+            app.MapControllerRoute(
+                name: "investors-disclosures-regulation-30",
+                pattern: "investors/disclosures-under-regulation-30",
+                defaults: new
+                {
+                    controller = "Investors",
+                    action = "Pdflisting",
+                    title = "disclosures-under-regulation-30"
+                }
+            );
+            app.MapControllerRoute(
+                name: "investors-disclosures-regulation-46",
+                pattern: "investors/disclosures-under-regulation-46",
+                defaults: new
+                {
+                    controller = "Investors",
+                    action = "Pdflisting",
+                    title = "disclosures-under-regulation-46"
+                }
+            );
  app.MapControllerRoute(
                 name: "postal-ballot",
                 pattern: "investors/postal-ballot",

@@ -105,17 +105,144 @@ function initPackagingSlider() {
 }
 
 function initSdsDownload() {
+  var modal = document.getElementById("sds-download-modal");
+  var form = document.getElementById("sdsDownloadForm");
   var links = document.querySelectorAll(".technical-Safety-outer [data-sds-download]");
-  if (!links.length) return;
 
   links.forEach(function (link) {
     link.addEventListener("click", function (event) {
+      if (modal) return;
       event.preventDefault();
       var url = link.getAttribute("href");
       var filename = link.getAttribute("download") || "SDS.pdf";
       if (!url || url === "#") return;
       downloadSdsFile(url, filename);
     });
+  });
+
+  if (!modal || !form || typeof modal.showModal !== "function") return;
+
+  var panel = modal.querySelector(".enquiry-modal__panel");
+  var backdrop = modal.querySelector(".enquiry-modal__backdrop");
+  var productLabel = modal.querySelector("[data-sds-product-label]");
+  var pendingUrl = "";
+  var pendingName = "SDS.pdf";
+  var closing = false;
+  var closeTimer = 0;
+
+  function lockPage() {
+    document.documentElement.style.overflow = "hidden";
+    if (window.lenis && typeof window.lenis.stop === "function") window.lenis.stop();
+  }
+
+  function unlockPage() {
+    if (window.lenis && typeof window.lenis.start === "function") window.lenis.start();
+    document.documentElement.style.overflow = "";
+  }
+
+  function finishClose() {
+    window.clearTimeout(closeTimer);
+    closing = false;
+    if (modal.open) modal.close();
+    modal.classList.remove("is-closing", "is-open");
+    if (panel) {
+      panel.style.transition = "";
+      panel.style.transform = "";
+      panel.style.zoom = "";
+    }
+    if (backdrop) backdrop.style.opacity = "";
+    unlockPage();
+  }
+
+  function openModal(trigger) {
+    pendingUrl = (trigger && trigger.getAttribute("data-sds-url")) || "";
+    pendingName = (trigger && trigger.getAttribute("data-sds-name")) || "SDS.pdf";
+    if (productLabel && trigger) {
+      productLabel.textContent = trigger.getAttribute("data-product-name") || productLabel.textContent;
+    }
+    window.clearTimeout(closeTimer);
+    closing = false;
+    if (!modal.open) {
+      modal.showModal();
+      lockPage();
+    }
+    modal.classList.remove("is-closing");
+    void modal.offsetWidth;
+    requestAnimationFrame(function () {
+      if (closing || !modal.open) return;
+      modal.classList.add("is-open");
+    });
+    var first = form.querySelector("input");
+    if (first) window.setTimeout(function () { first.focus(); }, 280);
+  }
+
+  function closeModal() {
+    if (!modal.open || closing) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !modal.classList.contains("is-open")) {
+      finishClose();
+      return;
+    }
+    closing = true;
+    modal.classList.add("is-closing");
+    modal.classList.remove("is-open");
+    closeTimer = window.setTimeout(finishClose, 320);
+  }
+
+  function setError(key, message) {
+    var slot = form.querySelector('[data-sds-error="' + key + '"]');
+    if (slot) slot.textContent = message || "";
+  }
+
+  function validate() {
+    var name = (form.FullName.value || "").trim();
+    var company = (form.CompanyName.value || "").trim();
+    var email = (form.CompanyEmail.value || "").trim();
+    var nameOk = /^(?=.*[a-zA-Z])[a-zA-Z][a-zA-Z\s.]*$/.test(name);
+    var emailOk = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email);
+
+    setError("name", name ? (nameOk ? "" : "Only alphabets, spaces and '.' are allowed") : "Please enter your name");
+    setError("company", company ? "" : "Please enter company name");
+    setError("email", email ? (emailOk ? "" : "Enter a valid company email ID") : "Please enter company email ID");
+
+    return !!(name && nameOk && company && email && emailOk);
+  }
+
+  document.addEventListener("click", function (event) {
+    var openBtn = event.target.closest("[data-sds-open]");
+    if (openBtn) {
+      event.preventDefault();
+      openModal(openBtn);
+      return;
+    }
+    var closeBtn = event.target.closest("[data-sds-close]");
+    if (closeBtn && modal.contains(closeBtn)) {
+      event.preventDefault();
+      closeModal();
+    }
+  });
+
+  modal.addEventListener("cancel", function (event) {
+    event.preventDefault();
+    closeModal();
+  });
+
+  modal.addEventListener("close", function () {
+    unlockPage();
+    modal.classList.remove("is-open", "is-closing");
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!validate()) return;
+    if (!pendingUrl || pendingUrl === "#") return;
+    var url = pendingUrl;
+    var filename = pendingName;
+    form.reset();
+    setError("name", "");
+    setError("company", "");
+    setError("email", "");
+    finishClose();
+    downloadSdsFile(url, filename);
   });
 }
 

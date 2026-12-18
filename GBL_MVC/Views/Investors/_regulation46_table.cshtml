@@ -1,0 +1,72 @@
+@{
+    var linkIcon = Url.Content("~/Assets/images/investors/link-icon.png");
+    var pdfIcon = Url.Content("~/Assets/images/investors/pdf-icon.svg");
+    var audioIcon = Url.Content("~/Assets/images/homepage/our-performance/voice-icon.svg");
+    var rows = new (string Title, string? Url, string Icon)[]
+    {
+        ("Secretarial Compliance report", null, "link"),
+        ("Details of business", "/businesses", "link"),
+        ("Memorandum of association and articles of association", "/investors/corporate-governance#policies", "pdf"),
+        ("Brief profile of Board of Directors", "/about-us/leadership", "link"),
+        ("Terms and conditions of appointment of the independent directors", "/investors/corporate-governance#policies", "pdf"),
+        ("Composition of committees", "/investors/corporate-governance#committees", "pdf"),
+        ("Code of conduct", "/investors/corporate-governance#code-of-conduct", "link"),
+        ("Vigil mechanism and whistle-blower policy", "/investors/corporate-governance#policies", "pdf"),
+        ("Remuneration policy for directors", "/investors/corporate-governance#policies", "pdf"),
+        ("Policy on materiality of related party transactions and on dealing with related party transaction", "/investors/corporate-governance#policies", "pdf"),
+        ("Policy for determining material subsidiaries", "/investors/corporate-governance#policies", "pdf"),
+        ("Familiarisation programme for independent directors", "/about-us/leadership", "link"),
+        ("Contact details", "/contact-us", "link"),
+        ("Notice of board meeting", "/investors/general-meeting/notice-of-meeting", "link"),
+        ("Financial result(s)", "/investors/quarterly-reports", "pdf"),
+        ("Annual report(s)", "/investors/annual-reports", "pdf"),
+        ("Shareholding pattern", "/investors/shareholding-pattern", "link"),
+        ("Schedule of analysts or institutional investors meet", null, "link"),
+        ("Presentations made to analysts or institutional investors", "/investors/quarterly-reports", "pdf"),
+        ("Audio and video recordings", "/investors/quarterly-reports", "audio"),
+        ("Transcripts of post earnings conference calls", "/investors/quarterly-reports", "pdf"),
+        ("Newspaper advertisement", "/investors/disclosures-under-regulation-30", "pdf"),
+        ("Credit rating", null, "link"),
+        ("Audited financial statements of subsidiaries", "/investors/subsidiaries", "pdf"),
+        ("Policy on determination and disclosure of materiality of events and information and web archival policy", "/investors/corporate-governance#policies", "pdf"),
+        ("Contact details of personnel authorised to determine materiality of event and information", "/contact-us", "link"),
+        ("Disclosure under regulation 30(8)", "/investors/disclosures-under-regulation-30", "link"),
+        ("Statement of deviation or variation", null, "link"),
+        ("Dividend distribution policy", "/investors/corporate-governance#policies", "pdf"),
+        ("Annual return", "/investors/annual-reports", "pdf"),
+        ("ESOP scheme", null, "pdf")
+    };
+}
+
+<div class="table-responsive reg46-table-wrap">
+    <table class="reg46-table">
+        <thead>
+            <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Links</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in rows)
+            {
+                <tr>
+                    <td>@row.Title</td>
+                    <td>
+                        @if (!string.IsNullOrWhiteSpace(row.Url))
+                        {
+                            var icon = row.Icon switch
+                            {
+                                "pdf" => pdfIcon,
+                                "audio" => audioIcon,
+                                _ => linkIcon
+                            };
+                            <a class="reg46-table__link reg46-table__link--@row.Icon" href="@row.Url" aria-label="Open @row.Title">
+                                <img src="@icon" alt="" width="22" height="22">
+                            </a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

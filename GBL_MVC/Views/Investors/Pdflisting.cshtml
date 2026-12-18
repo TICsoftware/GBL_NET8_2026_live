@@ -9,10 +9,22 @@
     var years = Model?.Year_List ?? new List<GBL_BusinessLogic.Entity.DropdownModel>();
     var selectedYear = Model?.SelectedYear ?? "";
     var sectionTitle = content?.ContTitle ?? "Documents";
+    var routeTitle = ViewContext.RouteData.Values["title"]?.ToString() ?? "";
+    var fallbackHeading = routeTitle switch
+    {
+        "disclosures-under-regulation-30" => "Disclosures under Regulation 30",
+        "disclosures-under-regulation-46" => "Disclosures under Regulation 46",
+        _ => sectionTitle
+    };
+    var isRegulation46 = routeTitle.Equals("disclosures-under-regulation-46", StringComparison.OrdinalIgnoreCase);
+    if (content == null || content.ContId <= 0)
+    {
+        ViewData["Title"] = fallbackHeading;
+    }
 }
 
 @section head {
-    <title>@(content?.cont_window_title)</title>
+    <title>@(string.IsNullOrWhiteSpace(content?.cont_window_title) ? fallbackHeading : content.cont_window_title)</title>
 
     <meta content="@(content?.cont_metatag)" name="keywords" />
     <meta content="@(content?.cont_metadesc)" name="description" />
@@ -43,12 +55,45 @@
     <link rel="stylesheet" href="~/Assets/css/investor-pdf.css" asp-append-version="true" />
 }
 
-@if (Model?.Content != null)
+@if (Model?.Content != null && Model.Content.ContId > 0)
 {
     @await Html.PartialAsync("~/Views/CommonComponent/_page_banner.cshtml", Model.Content)
 }
+else
+{
+    <section class="relative inside-banner-outer">
+        <div class="inside-banner-inner banner-animation relative">
+            <div class="overflow-hidden h-[75vh] sm:h-[700px] relative innerbanner-image-wrapper">
+                <picture>
+                    <source media="(min-width:1024px)" srcset="~/Assets/images/banners/investor-banner.webp">
+                    <img src="~/Assets/images/banners/investor-banner.webp" alt="@fallbackHeading"
+                         class="innerbanner-image absolute left-0 top-0 w-full h-full object-cover"
+                         loading="eager" fetchpriority="high">
+                </picture>
+                <div class="innerbanner-overlay"></div>
+            </div>
+            <div class="innerbanner-caption absolute inset-0 z-30 flex items-center">
+                <div class="container">
+                    <div class="max-w-4xl text-left">
+                        <h1 class="innerbanner-title text-h1 text-white title-animation">@fallbackHeading</h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
 
-<section class="cg-docs section-spacing bg-gray">
+@if (isRegulation46)
+{
+    <section class="cg-docs investor-docs section-spacing bg-gray">
+        <div class="container">
+            @await Html.PartialAsync("_regulation46_table")
+        </div>
+    </section>
+}
+else
+{
+<section class="cg-docs investor-docs section-spacing bg-gray">
     <div class="container">
         <div class="cg-docs__head justify-end">
             @* <h2 class="text-h2 title-animation">@sectionTitle</h2> *@
@@ -102,6 +147,7 @@
         </div>
     </div>
 </section>
+}
 
 @section Scripts {
     <script src="~/Assets/js/card-animation.js" asp-append-version="true"></script>

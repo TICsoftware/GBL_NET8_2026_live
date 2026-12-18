@@ -218,15 +218,19 @@
                   <div class="sds-panel__actions">
                      @if (hasSds)
                      {
-                     <a href="@product.SafetyDataSheetUrl"
-                        class="site-btn site-btn--fill"
-                        data-sds-download
-                        download="@sdsName">
+                     <button type="button"
+                             class="site-btn site-btn--fill"
+                             data-sds-open
+                             data-sds-url="@product.SafetyDataSheetUrl"
+                             data-sds-name="@sdsName"
+                             data-product-name="@title"
+                             aria-haspopup="dialog"
+                             aria-controls="sds-download-modal">
                         <span class="site-btn__label">Download (Pdf)</span>
                         <span class="site-btn__arrow" aria-hidden="true">
                            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </span>
-                     </a>
+                     </button>
                      }
                      <button type="button"
                              class="site-btn site-btn--outline"
@@ -264,6 +268,50 @@
             <p class="enquiry-modal__product" data-enquiry-product-label>@title</p>
          </div>
          @await Html.PartialAsync("~/Views/Enquiry/_EnquiryForm.cshtml", enquiryModel)
+      </div>
+   </div>
+</dialog>
+
+<dialog class="enquiry-modal sds-download-modal" id="sds-download-modal" aria-labelledby="sds-download-title">
+   <div class="enquiry-modal__backdrop" data-sds-close></div>
+   <div class="enquiry-modal__panel">
+      <button type="button" class="enquiry-modal__close" data-sds-close aria-label="Close download form">
+         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+         </svg>
+      </button>
+      <div class="enquiry-modal__scroll" data-lenis-prevent tabindex="-1">
+         <div class="enquiry-modal__head">
+            <h2 class="enquiry-modal__title" id="sds-download-title">Download Safety Data Sheet</h2>
+            <p class="enquiry-modal__product" data-sds-product-label>@title</p>
+         </div>
+         <form id="sdsDownloadForm" class="enquiry-form" novalidate>
+            <div class="enquiry-field">
+               <label class="enquiry-field__label" for="sdsFullName">Name</label>
+               <input type="text" id="sdsFullName" name="FullName" autocomplete="name" placeholder="Name*" maxlength="100" aria-required="true">
+               <span class="text-red-500 text-sm" data-sds-error="name"></span>
+            </div>
+            <div class="enquiry-field">
+               <label class="enquiry-field__label" for="sdsCompanyName">Company name</label>
+               <input type="text" id="sdsCompanyName" name="CompanyName" autocomplete="organization" placeholder="Company name*" maxlength="200" aria-required="true">
+               <span class="text-red-500 text-sm" data-sds-error="company"></span>
+            </div>
+            <div class="enquiry-field">
+               <label class="enquiry-field__label" for="sdsCompanyEmail">Company email ID</label>
+               <input type="email" id="sdsCompanyEmail" name="CompanyEmail" autocomplete="email" placeholder="Company email ID*" maxlength="500" aria-required="true">
+               <span class="text-red-500 text-sm" data-sds-error="email"></span>
+            </div>
+            <div class="enquiry-field">
+               <label class="enquiry-field__label" for="sdsLocation">Location</label>
+               <input type="text" id="sdsLocation" name="Location" autocomplete="address-level2" placeholder="Location" maxlength="200">
+            </div>
+            <button type="submit" class="site-btn site-btn--fill">
+               <span class="site-btn__label">Download (Pdf)</span>
+               <span class="site-btn__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+               </span>
+            </button>
+         </form>
       </div>
    </div>
 </dialog>
