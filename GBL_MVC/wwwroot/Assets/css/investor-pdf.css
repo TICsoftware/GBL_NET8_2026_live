@@ -1,11 +1,12 @@
 .investor-docs .cg-doc,
 .investor-docs.cg-docs--muted .cg-doc {
-  background: #f1f1f1;
+  background: var(--color-card);
 }
+
 
 .investor-docs .cg-doc:hover,
 .investor-docs .cg-doc:focus-visible {
-  background: var(--color-card);
+  background: #e9e9e9;
 }
 
 .cg-doc__title {
