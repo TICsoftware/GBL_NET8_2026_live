@@ -30,6 +30,12 @@ public class InvestorsController : Controller
                 ? string.Empty
                 : title.Trim().TrimStart('/');
 
+            // Regulation 30 uses the existing Disclosures document listing.
+            if (pageName.Equals("disclosures-under-regulation-30", StringComparison.OrdinalIgnoreCase))
+            {
+                pageName = "disclosures";
+            }
+
             var data = _bal.GetPdfListing_BAL(pageName, 1, 1);
             return View(data);
         }

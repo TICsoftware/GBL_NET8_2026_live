@@ -40,7 +40,7 @@
 
         var isHidden = !yearMatch || hideMore;
         <li class="card-rise " data-year="@yearKey" @(isHidden ? "hidden" : null)>
-            <a class="cg-doc bg-white"
+            <a class="cg-doc"
                href="@(string.IsNullOrWhiteSpace(href) ? "#" : href)"
                target="_blank"
                rel="noopener noreferrer">

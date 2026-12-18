@@ -49,6 +49,45 @@
     }
   }
 
+  // Disclosures is a dropdown only. Its CMS page link is not shown.
+  var disclosurePages = new (string Name, string Url)[]
+  {
+    ("Disclosures under Regulation 30", "/investors/disclosures-under-regulation-30"),
+    ("Disclosures under Regulation 46", "/investors/disclosures-under-regulation-46")
+  };
+  var disclosureParents = menus
+      .Where(x =>
+          string.Equals((x.MenuName ?? "").Trim(), "Disclosures", StringComparison.OrdinalIgnoreCase)
+          || (x.Url ?? "").Trim().TrimEnd('/').EndsWith("/disclosures", StringComparison.OrdinalIgnoreCase))
+      .ToList();
+  foreach (var disclosure in disclosureParents)
+  {
+    var childNames = new HashSet<string>(
+        menus.Where(x => x.ParentMenuId == disclosure.MenuId)
+             .Select(x => (x.MenuName ?? "").Trim()),
+        StringComparer.OrdinalIgnoreCase);
+    var childUrls = new HashSet<string>(
+        menus.Where(x => x.ParentMenuId == disclosure.MenuId)
+             .Select(x => (x.Url ?? "").Trim().TrimEnd('/').ToLowerInvariant()));
+    var disclosureSequence = menus.Where(x => x.ParentMenuId == disclosure.MenuId)
+                                  .Select(x => x.Sequence).DefaultIfEmpty(0).Max();
+    foreach (var page in disclosurePages)
+    {
+      if (!childNames.Add(page.Name)) continue;
+      if (!childUrls.Add(page.Url.Trim().TrimEnd('/').ToLowerInvariant())) continue;
+      menus.Add(new MenuHeader
+      {
+        MenuId = syntheticMenuId--,
+        ParentMenuId = disclosure.MenuId,
+        MenuCategory = disclosure.MenuCategory,
+        MenuName = page.Name,
+        Url = page.Url,
+        Target = "_self",
+        Sequence = ++disclosureSequence
+      });
+    }
+  }
+
   var parentMenus = menus
       .Where(x => x.ParentMenuId == null && x.MenuCategory == 3)
       .OrderBy(x => x.Sequence)
@@ -342,6 +381,13 @@
                                desktop click goes there (hover opens the submenu); on mobile a tap opens
                                the submenu, whose "Overview" link below goes to the page. *@
                             var childUrl = string.IsNullOrWhiteSpace(child.Url) ? "#" : child.Url.Trim();
+                            var isDisclosureParent = subChildren.Any()
+                                && (string.Equals(child.MenuName?.Trim(), "Disclosures", StringComparison.OrdinalIgnoreCase)
+                                    || childUrl.TrimEnd('/').EndsWith("/disclosures", StringComparison.OrdinalIgnoreCase));
+                            if (isDisclosureParent)
+                            {
+                                childUrl = "#";
+                            }
 
                             <li>
 

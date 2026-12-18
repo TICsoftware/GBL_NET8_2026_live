@@ -1,3 +1,13 @@
+.investor-docs .cg-doc,
+.investor-docs.cg-docs--muted .cg-doc {
+  background: #f1f1f1;
+}
+
+.investor-docs .cg-doc:hover,
+.investor-docs .cg-doc:focus-visible {
+  background: var(--color-card);
+}
+
 .cg-doc__title {
   flex: 1 1 auto;
   min-width: 0;
@@ -13,10 +23,9 @@
   mask: none !important;
 }
 
-.cg-doc:hover .cg-doc__icon,
-.cg-doc:focus-visible .cg-doc__icon {
-  background-color: transparent !important;
-  filter: brightness(0) invert(1);
+.investor-docs .cg-doc:hover .cg-doc__icon,
+.investor-docs .cg-doc:focus-visible .cg-doc__icon {
+  filter: none;
 }
 
 .cg-docs .news-load-more {
@@ -27,4 +36,84 @@
 
 .cg-docs .news-load-more[hidden] {
   display: none;
+}
+
+.reg46-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--color-white, #fff);
+  border: 1px solid #dfe5da;
+}
+
+.reg46-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--color-white, #fff);
+  line-height: 1.45;
+}
+
+.reg46-table th,
+.reg46-table td {
+  padding: 0.9rem 1.25rem;
+  text-align: left;
+  vertical-align: middle;
+  font-size: var(--text-p, 1rem);
+}
+
+.reg46-table thead th {
+  background: var(--color-secondary, #67815a);
+  color: var(--color-white, #fff);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.reg46-table thead th:last-child,
+.reg46-table tbody td:last-child {
+  width: 7.5rem;
+  text-align: center;
+}
+
+.reg46-table tbody td {
+  color: var(--color-primary, #282b31);
+  border-bottom: 1px solid #edf0ea;
+}
+
+.reg46-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.reg46-table tbody tr:nth-child(even) td {
+  background: #fafbf8;
+}
+
+.reg46-table tbody tr:hover td {
+  background: #f1f5ee;
+}
+
+.reg46-table__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+}
+
+.reg46-table__link img {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.reg46-table__link--pdf img,
+.reg46-table__link--audio img {
+  width: 28px;
+  height: 28px;
+}
+
+.reg46-table__link:hover img,
+.reg46-table__link:focus-visible img {
+  opacity: 0.65;
 }

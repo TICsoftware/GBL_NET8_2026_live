@@ -43,13 +43,16 @@
   }
 
   function isPdfGrid(list) {
-    return !!(list && list.classList.contains('cg-docs__grid'));
+    return !!(list && (
+      list.classList.contains('cg-docs__grid') ||
+      list.classList.contains('cg-committees')
+    ));
   }
 
   /*
-   * Investor PDF grids match the press-release rows: each row of 3 is its own
-   * scroll scrub, so it rises on the way down and travels back on the way up.
-   * The link moves; the grid cell stays put so rows cannot cover each other.
+   * Investor PDF grids: each row of 3 is its own scroll scrub, so it rises
+   * on the way down and travels back on the way up. The li is the card box
+   * that rises, not the title inside it.
    */
   var PDF_RISE = {
     y: 40,
@@ -62,9 +65,7 @@
   };
 
   function pdfTargets(row) {
-    return row.map(function (li) {
-      return li.querySelector('.cg-doc') || li;
-    });
+    return row.filter(function (li) { return li; });
   }
 
   function visiblePdfCards(list) {
@@ -74,7 +75,7 @@
   }
 
   function gridColumns(list) {
-    if (list && list.classList.contains('cg-docs__grid')) {
+    if (list && (list.classList.contains('cg-docs__grid') || list.classList.contains('cg-committees'))) {
       if (window.matchMedia('(max-width: 640px)').matches) return 1;
       if (window.matchMedia('(max-width: 900px)').matches) return 2;
       return 3;
@@ -407,6 +408,10 @@
     row.forEach(function (li) {
       gsap.killTweensOf(li);
       gsap.set(li, { clearProps: 'transform,opacity,visibility' });
+      li.querySelectorAll('.cg-doc, .cg-doc__title, .cg-doc__icon').forEach(function (el) {
+        gsap.killTweensOf(el);
+        gsap.set(el, { clearProps: 'transform,opacity,visibility' });
+      });
     });
     gsap.set(targets, { clearProps: 'transform,opacity,visibility' });
     return targets;
@@ -421,8 +426,8 @@
   }
 
   /**
-   * One scrubbed timeline per row of 3. The trigger is the li (stable).
-   * The animated node is the inner link, so a rising card cannot shift the grid.
+   * One scrubbed timeline per row of 3. The li is the card that rises,
+   * so the title and icon stay inside the box.
    * Rows already settled in view play in one after another, then the same
    * scrub stays attached so a later pass from the top plays them again.
    */
@@ -440,7 +445,7 @@
       targets.forEach(function (el, i) {
         releaseLinks(el);
         tl.fromTo(
-          motionNodes(el),
+          el,
           { y: PDF_RISE.y },
           {
             y: 0,
@@ -451,7 +456,7 @@
         );
       });
 
-      gsap.set(motionList(targets), { y: PDF_RISE.y, force3D: true });
+      gsap.set(targets, { y: PDF_RISE.y, force3D: true });
 
       var st = ScrollTrigger.create({
         id: 'card-rise-pdf-' + dynamicRiseId++,
@@ -487,7 +492,7 @@
       item.st.disable(false);
       item.tl.pause(0);
       item.tl.delay(delay);
-      gsap.set(motionList(item.targets), { y: PDF_RISE.y, force3D: true });
+      gsap.set(item.targets, { y: PDF_RISE.y, force3D: true });
       item.targets.forEach(releaseLinks);
       item.tl.play(0);
       item.tl.eventCallback('onComplete', function () {
