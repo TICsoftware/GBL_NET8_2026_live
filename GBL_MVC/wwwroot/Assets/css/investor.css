@@ -573,6 +573,24 @@
   .si-media {
     height: 260px;
   }
+
+  /* Subsidiaries uses a reversed two-column row. That rule is more
+     specific than .si-row, so it stayed side by side on mobile and
+     squeezed the download links. Stack it here only. */
+  .subsidiaries .si-row.reverse {
+    grid-template-columns: 1fr;
+  }
+
+  .subsidiaries .si-row.reverse .si-media,
+  .subsidiaries .si-row.reverse > .si-list {
+    order: 0;
+  }
+
+  .subsidiaries .si-media {
+    width: 100%;
+    min-height: 0;
+    height: 260px;
+  }
 }
 
 @media (max-width: 640px) {
@@ -734,7 +752,7 @@
 
 .coc-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
   align-items: stretch;
 }
@@ -776,6 +794,7 @@
 
 .coc-line {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: 0.55rem;
 }
@@ -786,6 +805,11 @@
   flex: 0 0 20px;
   margin-top: 0.1rem;
   object-fit: contain;
+}
+
+.coc-line a[href^="tel:"] {
+  white-space: nowrap;
+  flex: 0 0 auto;
 }
 
 /* Website line (CMS content has no icon/class) */
@@ -845,6 +869,12 @@
   .coc-card a:is([href^="mailto:"], [href^="http"]),
   .coc-card a:is([href^="mailto:"], [href^="http"])::after {
     transition: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .coc-row {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
