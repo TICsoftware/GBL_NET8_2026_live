@@ -87,7 +87,7 @@ else
 {
     <section class="cg-docs investor-docs section-spacing bg-gray">
         <div class="container">
-            @await Html.PartialAsync("_regulation46_table")
+            @await Html.PartialAsync("_regulation46_table", Model?.SectionArticles_List ?? new List<GBL_BusinessLogic.Entity.ArticleModel>())
         </div>
     </section>
 }
@@ -151,5 +151,8 @@ else
 
 @section Scripts {
     <script src="~/Assets/js/card-animation.js" asp-append-version="true"></script>
-    <script src="~/scripts/Investors/investor-pdf-listing.js" asp-append-version="true"></script>
+    @if (!isRegulation46)
+    {
+        <script src="~/scripts/Investors/investor-pdf-listing.js" asp-append-version="true"></script>
+    }
 }

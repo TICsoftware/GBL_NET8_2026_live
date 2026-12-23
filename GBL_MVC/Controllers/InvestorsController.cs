@@ -30,6 +30,14 @@ public class InvestorsController : Controller
                 ? string.Empty
                 : title.Trim().TrimStart('/');
 
+            // Regulation 46 is a title + link table from CMS children of content 538.
+            if (pageName.Equals("disclosures-under-regulation-46", StringComparison.OrdinalIgnoreCase)
+                || pageName.Equals("disclosure-under-regulation-46", StringComparison.OrdinalIgnoreCase))
+            {
+                var regulation46 = _bal.GetRegulation46_BAL(pageName, 1, 1);
+                return View(regulation46);
+            }
+
             // Regulation 30 uses the existing Disclosures document listing.
             if (pageName.Equals("disclosures-under-regulation-30", StringComparison.OrdinalIgnoreCase))
             {

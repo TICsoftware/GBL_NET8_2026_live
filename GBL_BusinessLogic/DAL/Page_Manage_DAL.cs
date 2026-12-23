@@ -208,6 +208,19 @@ namespace GBL_BusinessLogic.DAL
             return GetDataSet("Get_Investor_Section_Children", sqlParams);
         }
 
+        /// <summary>
+        /// /investors/disclosures-under-regulation-46 — parent page + children of cont_id 538.
+        /// </summary>
+        public DataSet Get_Regulation46_Disclosures_DAL(int contentId)
+        {
+            SqlParameter[] sqlParams =
+            {
+                new SqlParameter("@ContentId", contentId)
+            };
+
+            return GetDataSet("Get_Regulation46_Disclosures", sqlParams);
+        }
+
         public DataSet Get_Investor_Relations_Home_DAL(
             int contentId,
             int pressParentId = 3,

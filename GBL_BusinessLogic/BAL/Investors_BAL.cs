@@ -11,9 +11,60 @@ namespace GBL_BusinessLogic.BAL
     {
         public const int DefaultPageSize = 12;
         public const int AnnualReportPageSize = 8;
+        public const int Regulation46ParentId = 538;
 
         public Investors_BAL(IConfiguration configuration) : base(configuration)
         {
+        }
+
+        public InvestorsModel GetRegulation46_BAL(string pagename, int languageId, int geographyId)
+        {
+            var model = new InvestorsModel();
+            var contentId = Regulation46ParentId;
+
+            foreach (var pageName in GetRegulation46PageNames(pagename))
+            {
+                try
+                {
+                    var pageDs = GetContentComponentData_DAL(pageName, languageId, geographyId);
+                    if (pageDs == null || pageDs.Tables.Count == 0 || pageDs.Tables[0].Rows.Count == 0)
+                    {
+                        continue;
+                    }
+
+                    model.Content = MapContent(pageDs.Tables[0].Rows[0]);
+                    if ((model.Content?.ContId ?? 0) > 0)
+                    {
+                        contentId = model.Content.ContId;
+                        break;
+                    }
+                }
+                catch
+                {
+                    // Fall through to the dedicated Regulation 46 SP / parent id 538.
+                }
+            }
+
+            var ds = Get_Regulation46_Disclosures_DAL(contentId > 0 ? contentId : Regulation46ParentId);
+            if (ds == null || ds.Tables.Count == 0)
+            {
+                return model;
+            }
+
+            if ((model.Content?.ContId ?? 0) <= 0 && ds.Tables[0].Rows.Count > 0)
+            {
+                model.Content = MapContent(ds.Tables[0].Rows[0]);
+            }
+
+            if (ds.Tables.Count > 1 && ds.Tables[1].Rows.Count > 0)
+            {
+                model.SectionArticles_List = Config_Application_Website.MapArticleList(ds.Tables[1])
+                    .Select(NormalizeRegulation46Article)
+                    .ToList();
+            }
+
+            model.TotalCount = model.SectionArticles_List?.Count ?? 0;
+            return model;
         }
 
         public InvestorsModel GetPdfListing_BAL(string pagename, int languageId, int geographyId, int pageSize = DefaultPageSize)
@@ -295,6 +346,95 @@ namespace GBL_BusinessLogic.BAL
         {
             if (string.IsNullOrWhiteSpace(pagename)) return string.Empty;
             return pagename.Trim().TrimStart('/');
+        }
+
+        private static IEnumerable<string> GetRegulation46PageNames(string? pagename)
+        {
+            var requested = NormalizePageName(pagename);
+            if (!string.IsNullOrWhiteSpace(requested))
+            {
+                yield return requested;
+                if (!requested.StartsWith("investor-relations/", StringComparison.OrdinalIgnoreCase))
+                {
+                    yield return "investor-relations/" + requested;
+                }
+            }
+
+            yield return "disclosure-under-regulation-46";
+            yield return "disclosures-under-regulation-46";
+            yield return "investor-relations/disclosure-under-regulation-46";
+            yield return "investor-relations/disclosures-under-regulation-46";
+        }
+
+        private static ArticleModel NormalizeRegulation46Article(ArticleModel item)
+        {
+            if (string.IsNullOrWhiteSpace(item.Url))
+            {
+                item.Url = FirstNonEmptyUrl(item.ExternalUrl, item.MediafilePath);
+            }
+
+            if (!string.IsNullOrWhiteSpace(item.Url)
+                && !item.Url.StartsWith("/")
+                && !item.Url.StartsWith("http", StringComparison.OrdinalIgnoreCase)
+                && !item.Url.StartsWith("#"))
+            {
+                item.Url = "/" + item.Url.TrimStart('/');
+            }
+
+            item.Url = MapRegulation46Url(item.Url);
+
+            var isPdf = IsPdfPath(item.MediafilePath) || IsPdfPath(item.Url);
+            var isExternal = !string.IsNullOrWhiteSpace(item.ExternalUrl)
+                || (item.Url?.StartsWith("http", StringComparison.OrdinalIgnoreCase) ?? false);
+
+            item.UrlTarget = isPdf || isExternal ? "_blank" : "_self";
+            return item;
+        }
+
+        private static string FirstNonEmptyUrl(params string?[] values)
+        {
+            foreach (var value in values)
+            {
+                if (!string.IsNullOrWhiteSpace(value)) return value.Trim();
+            }
+            return "";
+        }
+
+        private static bool IsPdfPath(string? path)
+        {
+            if (string.IsNullOrWhiteSpace(path)) return false;
+            var clean = path.Split('?', '#')[0];
+            return clean.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static string MapRegulation46Url(string? url)
+        {
+            if (string.IsNullOrWhiteSpace(url)) return "";
+
+            var trimmed = url.Trim();
+            if (trimmed.Equals("/leaderships", StringComparison.OrdinalIgnoreCase)
+                || trimmed.Equals("/leaderships/", StringComparison.OrdinalIgnoreCase))
+            {
+                return "/about-us/leadership";
+            }
+
+            if (trimmed.StartsWith("/our-company-investors", StringComparison.OrdinalIgnoreCase))
+            {
+                if (trimmed.IndexOf("shareholding", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return "/investors/shareholding-pattern";
+                }
+
+                if (trimmed.IndexOf("investor_call", StringComparison.OrdinalIgnoreCase) >= 0
+                    || trimmed.IndexOf("subsidiar", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return "/investors/subsidiaries";
+                }
+
+                return "/investors";
+            }
+
+            return trimmed;
         }
     }
 }
