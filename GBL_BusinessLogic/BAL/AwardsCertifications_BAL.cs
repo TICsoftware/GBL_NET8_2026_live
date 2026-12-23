@@ -13,6 +13,60 @@ namespace GBL_BusinessLogic.BAL
         {
         }
 
+        public List<ComponentModel> GetAboutUsAwards_BAL(int topN, int languageId, int geographyId)
+        {
+            var list = new List<ComponentModel>();
+            if (topN < 1) topN = 6;
+
+            DataSet? ds;
+            try
+            {
+                ds = Get_AboutUs_Awards_DAL(topN, languageId, geographyId);
+            }
+            catch
+            {
+                return list;
+            }
+
+            if (ds == null || ds.Tables.Count == 0 || ds.Tables[0].Rows.Count == 0)
+            {
+                return list;
+            }
+
+            var order = new List<string>();
+            foreach (DataRow row in ds.Tables[0].Rows)
+            {
+                var groupId = Convert.ToString(row["context_group_id"]) ?? "";
+                if (!string.IsNullOrWhiteSpace(groupId) && !order.Contains(groupId, StringComparer.OrdinalIgnoreCase))
+                {
+                    order.Add(groupId);
+                }
+            }
+
+            var componentTable = ds.Tables.Count > 1 ? ds.Tables[1] : ds.Tables[0];
+            if (componentTable.Rows.Count == 0)
+            {
+                return list;
+            }
+
+            var grouped = GetGroupedComponents(componentTable);
+            var mapped = new List<ComponentModel>();
+            foreach (var contId in grouped.Select(g => g.cont_id).Distinct())
+            {
+                mapped.AddRange(MapAllComponents(grouped.Where(g => g.cont_id == contId).ToList()));
+            }
+
+            return mapped
+                .Where(x => !string.IsNullOrWhiteSpace(x.GroupId))
+                .OrderBy(x =>
+                {
+                    var idx = order.FindIndex(id => id.Equals(x.GroupId, StringComparison.OrdinalIgnoreCase));
+                    return idx < 0 ? int.MaxValue : idx;
+                })
+                .Take(topN)
+                .ToList();
+        }
+
         public AwardsCertificationsModel GetAwardsCertifications_BAL(string pagename, int languageId, int geographyId)
         {
             var model = new AwardsCertificationsModel();

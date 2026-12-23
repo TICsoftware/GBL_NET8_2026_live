@@ -43,10 +43,7 @@ public class AboutUsController : Controller
         var awardsBal = new AwardsCertifications_BAL(_configuration);
         try
         {
-            return awardsBal.GetAwardsCertifications_BAL("awards-and-certifications", 1, 1).Sections
-                .Where(s => !s.IsCertifications)
-                .SelectMany(s => s.Groups)
-                .SelectMany(g => g.Items)
+            return awardsBal.GetAboutUsAwards_BAL(AwardCardCount, 1, 1)
                 .Where(x => !string.IsNullOrWhiteSpace(x.ThumbnailImage) || !string.IsNullOrWhiteSpace(x.ComponentThumbnail))
                 .Take(AwardCardCount)
                 .ToList();

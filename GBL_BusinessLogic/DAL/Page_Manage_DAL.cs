@@ -176,6 +176,21 @@ namespace GBL_BusinessLogic.DAL
             return GetDataSet("Get_Awards_Certifications_Page", sqlParams);
         }
 
+        /// <summary>
+        /// /about-us awards carousel — latest award slides only.
+        /// </summary>
+        public DataSet Get_AboutUs_Awards_DAL(int topN, int languageId, int geographyId)
+        {
+            SqlParameter[] sqlParams =
+            {
+                new SqlParameter("@TopN", topN > 0 ? topN : 6),
+                new SqlParameter("@LanguageID", languageId > 0 ? languageId : 1),
+                new SqlParameter("@GeographyID", geographyId > 0 ? geographyId : 1)
+            };
+
+            return GetDataSet("Get_AboutUs_Awards", sqlParams);
+        }
+
         public DataSet Get_Annual_Reports_page_wise_DAL(int contentId, int page, int pageSize)
         {
             SqlParameter[] sqlParams =
