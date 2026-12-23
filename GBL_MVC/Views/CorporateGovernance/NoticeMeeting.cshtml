@@ -10,17 +10,25 @@
 
     // /investors/general-meeting/notice-of-meeting — tab order from Get_Investor_Section_Children:
     // Board Meetings (cont_sequence 1), then AGM / EGM (cont_sequence 2).
+    // /investors/general-meeting/outcome-of-meeting — same shift: Board first, then AGM/EOGM.
     var requestPath = (Context.Request.Path.Value ?? "").Trim().Trim('/');
+    var pageName = content?.PageName ?? "";
     var isNoticeOfMeeting = requestPath.Contains("notice-of-meeting", StringComparison.OrdinalIgnoreCase)
-        || (content?.PageName ?? "").Contains("notice-of-meeting", StringComparison.OrdinalIgnoreCase);
-    if (isNoticeOfMeeting && sections.Count > 1)
+        || pageName.Contains("notice-of-meeting", StringComparison.OrdinalIgnoreCase);
+    var isOutcomeOfMeeting = requestPath.Contains("outcome-of-meeting", StringComparison.OrdinalIgnoreCase)
+        || pageName.Contains("outcome-of-meeting", StringComparison.OrdinalIgnoreCase);
+    if ((isNoticeOfMeeting || isOutcomeOfMeeting) && sections.Count > 1)
     {
         sections = sections
             .OrderBy(s =>
             {
                 var blob = ((s.Anchor ?? "") + " " + (s.PageName ?? "") + " " + (s.Title ?? "")).ToLowerInvariant();
-                if (blob.Contains("board-meeting") || blob.Contains("board-meetings")
-                    || ((blob.Contains("board") && blob.Contains("meeting")) && !blob.Contains("prior")))
+                var isBoardTab = blob.Contains("board-meeting") || blob.Contains("board-meetings")
+                    || blob.Contains("board-outcome")
+                    || ((blob.Contains("board") && blob.Contains("meeting")) && !blob.Contains("prior"))
+                    || (isOutcomeOfMeeting && blob.Contains("board")
+                        && !blob.Contains("agm") && !blob.Contains("eogm") && !blob.Contains("egm"));
+                if (isBoardTab)
                     return 1;
                 if (blob.Contains("agm") || blob.Contains("eogm") || blob.Contains("egm"))
                     return 2;

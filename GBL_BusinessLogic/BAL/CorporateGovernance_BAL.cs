@@ -732,9 +732,10 @@ namespace GBL_BusinessLogic.BAL
             var merged = new List<GovernanceSectionModel>();
             var pageBlob = string.Join(" ", new[] { requested, resolvedPageName }
                 .Where(n => !string.IsNullOrWhiteSpace(n))).ToLowerInvariant();
-            var keepChildOrder = pageBlob.Contains("notice-of-meeting") && sections.Count > 0;
+            var keepChildOrder = (pageBlob.Contains("notice-of-meeting")
+                || pageBlob.Contains("outcome-of-meeting")) && sections.Count > 0;
 
-            // Notice of Meeting: keep Get_Investor_Section_Children order and titles.
+            // Notice / Outcome of Meeting: keep Get_Investor_Section_Children order and titles.
             if (keepChildOrder)
             {
                 var remainingKnown = known.ToList();
@@ -863,10 +864,12 @@ namespace GBL_BusinessLogic.BAL
 
             if (blob.Contains("outcome-of-meeting"))
             {
+                // Fallback order matches the notice-of-meeting tab shift:
+                // Board first, then AGM/EOGM.
                 return new List<KnownTab>
                 {
-                    new("AGM/EOGM", "agm-eogm-outcome", TabPageNames("agm-eogm-outcome", "outcome-of-meeting")),
-                    new("Board Outcome", "board-outcome", TabPageNames("board-outcome", "outcome-of-meeting"))
+                    new("Board Outcome", "board-outcome", TabPageNames("board-outcome", "outcome-of-meeting")),
+                    new("AGM/EOGM", "agm-eogm-outcome", TabPageNames("agm-eogm-outcome", "outcome-of-meeting"))
                 };
             }
 
