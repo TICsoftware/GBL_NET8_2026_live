@@ -42,6 +42,9 @@ namespace GBL_BusinessLogic.Entity
         public Dictionary<int, List<ComponentModel>> Component_Dictionary { get; set; } = new();
         public int TotalCount { get; set; }
 
+        // About us landing page: award cards, taken from the Awards & Certifications page
+        public List<ComponentModel> Awards_List { get; set; } = new();
+
     }
 
 

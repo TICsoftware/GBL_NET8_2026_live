@@ -465,6 +465,8 @@ body.is-news-filter-open {
     background: var(--color-secondary, #67815a);
     color: var(--color-white, #fff);
   }
+
+  .news-inside-outer .media-coverage-card{min-height: 0; padding: 1.25rem 1.25rem 2.25rem;}
 }
 
 @media (max-width: 767px), (hover: none) {

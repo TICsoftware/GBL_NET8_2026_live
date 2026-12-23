@@ -7,10 +7,14 @@ namespace GBL_MVC.Controllers;
 
 public class AboutUsController : Controller
 {
+    private const int AwardCardCount = 6;
+
     private readonly AboutUs_BAL _bal;
+    private readonly IConfiguration _configuration;
 
     public AboutUsController(IConfiguration configuration)
     {
+        _configuration = configuration;
         _bal = new AboutUs_BAL(configuration);
     }
 
@@ -19,6 +23,7 @@ public class AboutUsController : Controller
         try
         {
              var data = _bal.GetAboutUs_Index_BAL("about-us",1,1);
+             data.Awards_List = GetAwardCards();
              return View(data);
         }
         catch (Exception ex)
@@ -29,6 +34,31 @@ public class AboutUsController : Controller
         finally
         {
             _bal.Dispose();
+        }
+    }
+
+    // The page still renders without its award cards if they cannot be loaded.
+    private List<ComponentModel> GetAwardCards()
+    {
+        var awardsBal = new AwardsCertifications_BAL(_configuration);
+        try
+        {
+            return awardsBal.GetAwardsCertifications_BAL("awards-and-certifications", 1, 1).Sections
+                .Where(s => !s.IsCertifications)
+                .SelectMany(s => s.Groups)
+                .SelectMany(g => g.Items)
+                .Where(x => !string.IsNullOrWhiteSpace(x.ThumbnailImage) || !string.IsNullOrWhiteSpace(x.ComponentThumbnail))
+                .Take(AwardCardCount)
+                .ToList();
+        }
+        catch (Exception ex)
+        {
+            FileLogger.LogError("/AboutUs award cards :", ex);
+            return new List<ComponentModel>();
+        }
+        finally
+        {
+            awardsBal.Dispose();
         }
     }
 
