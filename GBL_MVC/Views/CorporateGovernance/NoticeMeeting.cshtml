@@ -7,6 +7,28 @@
     var content = Model?.Content;
     var sections = Model?.Sections ?? new List<GBL_BusinessLogic.Entity.GovernanceSectionModel>();
     const int pageSize = CorporateGovernance_BAL.PdfVisibleCount;
+
+    // /investors/general-meeting/notice-of-meeting — tab order from Get_Investor_Section_Children:
+    // Board Meetings (cont_sequence 1), then AGM / EGM (cont_sequence 2).
+    var requestPath = (Context.Request.Path.Value ?? "").Trim().Trim('/');
+    var isNoticeOfMeeting = requestPath.Contains("notice-of-meeting", StringComparison.OrdinalIgnoreCase)
+        || (content?.PageName ?? "").Contains("notice-of-meeting", StringComparison.OrdinalIgnoreCase);
+    if (isNoticeOfMeeting && sections.Count > 1)
+    {
+        sections = sections
+            .OrderBy(s =>
+            {
+                var blob = ((s.Anchor ?? "") + " " + (s.PageName ?? "") + " " + (s.Title ?? "")).ToLowerInvariant();
+                if (blob.Contains("board-meeting") || blob.Contains("board-meetings")
+                    || ((blob.Contains("board") && blob.Contains("meeting")) && !blob.Contains("prior")))
+                    return 1;
+                if (blob.Contains("agm") || blob.Contains("eogm") || blob.Contains("egm"))
+                    return 2;
+                return 3;
+            })
+            .ThenBy(s => s.Title)
+            .ToList();
+    }
 }
 
 @section head {

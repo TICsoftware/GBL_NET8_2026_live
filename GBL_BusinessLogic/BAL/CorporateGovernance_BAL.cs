@@ -509,7 +509,8 @@ namespace GBL_BusinessLogic.BAL
                         displayDate = Convert.ToDateTime(row["cont_displaydate"]);
                     }
 
-                    var sequence = 0;
+                    // Match Get_Investor_Section_Children: ISNULL(cont_sequence, 999999)
+                    var sequence = 999999;
                     if (table.Columns.Contains("cont_sequence") && row["cont_sequence"] != DBNull.Value)
                     {
                         sequence = Convert.ToInt32(row["cont_sequence"]);
@@ -528,7 +529,7 @@ namespace GBL_BusinessLogic.BAL
                     };
                 })
                 .Where(c => c.ContId > 0 || !string.IsNullOrWhiteSpace(c.PageName))
-                .OrderBy(c => c.Sequence > 0 ? c.Sequence : 999999)
+                .OrderBy(c => c.Sequence)
                 .ThenByDescending(c => c.DisplayDate.HasValue)
                 .ThenByDescending(c => c.DisplayDate)
                 .ThenByDescending(c => c.ContId)
@@ -729,6 +730,57 @@ namespace GBL_BusinessLogic.BAL
             var usedAnchors = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             var remaining = sections.ToList();
             var merged = new List<GovernanceSectionModel>();
+            var pageBlob = string.Join(" ", new[] { requested, resolvedPageName }
+                .Where(n => !string.IsNullOrWhiteSpace(n))).ToLowerInvariant();
+            var keepChildOrder = pageBlob.Contains("notice-of-meeting") && sections.Count > 0;
+
+            // Notice of Meeting: keep Get_Investor_Section_Children order and titles.
+            if (keepChildOrder)
+            {
+                var remainingKnown = known.ToList();
+                foreach (var existing in sections)
+                {
+                    var matchIndex = remainingKnown.FindIndex(tab =>
+                        SectionMatchesTab(existing, tab.Anchor, tab.Title));
+
+                    if (matchIndex >= 0)
+                    {
+                        var tab = remainingKnown[matchIndex];
+                        remainingKnown.RemoveAt(matchIndex);
+                        existing.Anchor = tab.Anchor;
+                        if (string.IsNullOrWhiteSpace(existing.Title)) existing.Title = tab.Title;
+                    }
+                    else
+                    {
+                        existing.Anchor = UniqueAnchor(existing.Anchor, existing.ContId, usedAnchors);
+                    }
+
+                    usedAnchors.Add(existing.Anchor);
+                    merged.Add(existing);
+                }
+
+                foreach (var tab in remainingKnown)
+                {
+                    var loaded = BuildSectionFromPageNames(
+                        tab.Title,
+                        tab.Anchor,
+                        tab.PageNames,
+                        languageId,
+                        geographyId,
+                        usedAnchors);
+                    if (loaded.Articles.Count == 0 && loaded.Committees.Count == 0)
+                    {
+                        continue;
+                    }
+
+                    loaded.Title = FirstNonEmpty(loaded.Title, tab.Title);
+                    loaded.Anchor = tab.Anchor;
+                    usedAnchors.Add(tab.Anchor);
+                    merged.Add(loaded);
+                }
+
+                return merged;
+            }
 
             foreach (var tab in known)
             {
@@ -820,10 +872,12 @@ namespace GBL_BusinessLogic.BAL
 
             if (blob.Contains("notice-of-meeting"))
             {
+                // Fallback order matches Get_Investor_Section_Children for notice-of-meeting:
+                // Board Meetings (cont_sequence 1), then AGM / EGM (cont_sequence 2).
                 return new List<KnownTab>
                 {
-                    new("AGM / EGM", "agm-eogm", TabPageNames("agm-eogm", "notice-of-meeting")),
-                    new("Board Meetings", "board-meetings", TabPageNames("board-meetings", "notice-of-meeting"))
+                    new("Board Meetings", "board-meetings", TabPageNames("board-meetings", "notice-of-meeting")),
+                    new("AGM / EGM", "agm-eogm", TabPageNames("agm-eogm", "notice-of-meeting"))
                 };
             }
 
