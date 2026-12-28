@@ -25,6 +25,8 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/Assets/css/insidepage-style.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Assets/css/industries-filter.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Assets/css/corporate-governance-intro.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Assets/css/quarterly-reports.css" asp-append-version="true" />
 }
 
@@ -64,32 +66,30 @@ else
         }
         else
         {
-            <div class="qr-years">
-                <button type="button" class="qr-years__arrow qr-years__arrow--prev" aria-label="Previous year">
-                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </button>
-                <div class="qr-years__viewport">
-                    <div class="qr-years__list" role="tablist" aria-label="Financial year">
-                        @for (var i = 0; i < years.Count; i++)
-                        {
-                            var year = years[i];
-                            var isActive = i == 0;
-                            <button type="button"
-                                    class="qr-years__btn@(isActive ? " is-active" : "")"
-                                    id="qr-tab-@year.Key"
-                                    role="tab"
-                                    aria-selected="@(isActive ? "true" : "false")"
-                                    aria-controls="qr-panel-@year.Key"
-                                    data-qr-year="@year.Key">
-                                <span class="qr-years__dot" aria-hidden="true"></span>
-                                <span class="qr-years__label">@year.Title</span>
-                            </button>
-                        }
+            <div class="cg-docs__head justify-end">
+                <div class="cg-year-filter">
+                    <label class="fh-year-filter__label" for="qr-year">Filter by year</label>
+                    <div class="cselect">
+                        <select id="qr-year" name="year" class="cselect-native" data-qr-year>
+                            @for (var i = 0; i < years.Count; i++)
+                            {
+                                var year = years[i];
+                                var fyKey = GBL_BusinessLogic.BAL.CorporateGovernance_BAL.FinancialYearKeyFromText(year.Title);
+                                var yearLabel = string.IsNullOrWhiteSpace(fyKey)
+                                    ? year.Title
+                                    : GBL_BusinessLogic.BAL.CorporateGovernance_BAL.FinancialYearLabel(fyKey);
+                                if (i == 0)
+                                {
+                                    <option value="@year.Key" selected>@yearLabel</option>
+                                }
+                                else
+                                {
+                                    <option value="@year.Key">@yearLabel</option>
+                                }
+                            }
+                        </select>
                     </div>
                 </div>
-                <button type="button" class="qr-years__arrow qr-years__arrow--next" aria-label="Next year">
-                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 6 15.5 12l-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </button>
             </div>
 
             @for (var i = 0; i < years.Count; i++)
@@ -97,8 +97,6 @@ else
                 var year = years[i];
                 <div class="qr-panel"
                      id="qr-panel-@year.Key"
-                     role="tabpanel"
-                     aria-labelledby="qr-tab-@year.Key"
                      data-qr-panel="@year.Key"
                      @(i == 0 ? null : "hidden")>
                     <div class="qr-table-wrap">
@@ -106,12 +104,12 @@ else
                             <caption class="sr-only">Quarterly reports for @year.Title</caption>
                             <thead>
                                 <tr>
-                                    <th scope="col">Date</th>
                                     <th scope="col">Quarter</th>
                                     <th scope="col">Financial Results</th>
+                                    <th scope="col">Press Release</th>
                                     <th scope="col">Results Presentation</th>
-                                    <th scope="col">Earning Call Transcript</th>
                                     <th scope="col">Earning Call Audio</th>
+                                    <th scope="col">Earning Call Transcript</th>
                                     <th scope="col">Download All</th>
                                 </tr>
                             </thead>
@@ -120,7 +118,6 @@ else
                                 {
                                     var quarterLabel = string.IsNullOrWhiteSpace(item.Title) ? "quarter" : item.Title;
                                     <tr>
-                                        <td>@item.PublishedOn</td>
                                         <td>
                                             @if (!string.IsNullOrWhiteSpace(item.QuarterCode))
                                             {
@@ -139,13 +136,16 @@ else
                                             @await Html.PartialAsync("_qr_file_link", (item.FinancialResultsUrl, $"Financial results, {quarterLabel} {year.Title}", "pdf"))
                                         </td>
                                         <td>
+                                            @await Html.PartialAsync("_qr_file_link", (item.PressReleaseUrl, $"Press release, {quarterLabel} {year.Title}", "pdf"))
+                                        </td>
+                                        <td>
                                             @await Html.PartialAsync("_qr_file_link", (item.ResultsPresentationUrl, $"Results presentation, {quarterLabel} {year.Title}", "pdf"))
                                         </td>
                                         <td>
-                                            @await Html.PartialAsync("_qr_file_link", (item.TranscriptUrl, $"Earning call transcript, {quarterLabel} {year.Title}", "pdf"))
+                                            @await Html.PartialAsync("_qr_file_link", (item.AudioUrl, $"Earning call audio, {quarterLabel} {year.Title}", "audio"))
                                         </td>
                                         <td>
-                                            @await Html.PartialAsync("_qr_file_link", (item.AudioUrl, $"Earning call audio, {quarterLabel} {year.Title}", "audio"))
+                                            @await Html.PartialAsync("_qr_file_link", (item.TranscriptUrl, $"Earning call transcript, {quarterLabel} {year.Title}", "pdf"))
                                         </td>
                                         <td>
                                             @await Html.PartialAsync("_qr_file_link", (item.DownloadAllUrl, $"Download all documents, {quarterLabel} {year.Title}", "zip"))

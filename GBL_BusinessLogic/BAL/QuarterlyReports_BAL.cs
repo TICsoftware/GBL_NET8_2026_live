@@ -239,6 +239,7 @@ namespace GBL_BusinessLogic.BAL
                 PublishedOn = published,
                 Sequence = Config_Application_Website.GetIntValue(dict, "Sequence"),
                 FinancialResultsUrl = GetFile(group, "Financial result pdf", "Financial results pdf", "Financial result", "Financial results"),
+                PressReleaseUrl = GetFile(group, "Pressrelease PDF", "Press release PDF", "Pressrelease", "Press release", "Press-release", "Press_release"),
                 ResultsPresentationUrl = GetFile(group, "Result presentation pdf", "Results presentation pdf", "Result presentataion pdf", "Result presentation", "Results presentation"),
                 TranscriptUrl = GetFile(group, "Earning call transcript", "Earnings call transcript", "Transcript"),
                 AudioUrl = GetFile(group, "Earning call audio", "Earnings call audio", "Audio"),
@@ -279,6 +280,7 @@ namespace GBL_BusinessLogic.BAL
         private static bool HasFile(QuarterlyReportItemModel item)
         {
             return !string.IsNullOrWhiteSpace(item.FinancialResultsUrl)
+                || !string.IsNullOrWhiteSpace(item.PressReleaseUrl)
                 || !string.IsNullOrWhiteSpace(item.ResultsPresentationUrl)
                 || !string.IsNullOrWhiteSpace(item.TranscriptUrl)
                 || !string.IsNullOrWhiteSpace(item.AudioUrl)

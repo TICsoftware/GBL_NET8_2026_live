@@ -10,6 +10,7 @@
     Result presentation pdf
     Earning call transcript
     Earning call audio
+    Pressrelease PDF
     Download all
 
   Example:

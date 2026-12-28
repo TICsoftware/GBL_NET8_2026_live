@@ -27,6 +27,7 @@ namespace GBL_BusinessLogic.Entity
         public string PublishedOn { get; set; } = "";
         public int Sequence { get; set; }
         public string FinancialResultsUrl { get; set; } = "";
+        public string PressReleaseUrl { get; set; } = "";
         public string ResultsPresentationUrl { get; set; } = "";
         public string TranscriptUrl { get; set; } = "";
         public string AudioUrl { get; set; } = "";
