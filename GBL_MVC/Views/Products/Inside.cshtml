@@ -26,6 +26,10 @@
     var hasOverview = !string.IsNullOrWhiteSpace(product.Technical_Overview);
     var hasSds = !string.IsNullOrWhiteSpace(product.SafetyDataSheetUrl);
     var hasCertificates = certificates.Count > 0;
+    var hasCertificationImage = !string.IsNullOrWhiteSpace(product.CertificationImageUrl);
+    var certificationAlt = string.IsNullOrWhiteSpace(product.CertificationImageAlt)
+        ? title + " certification"
+        : product.CertificationImageAlt;
     var sdsName = title + "-SDS.pdf";
     var productPageName = product.Product_pagename ?? "";
     var productUrl = string.IsNullOrWhiteSpace(productPageName) ? "/products" : "/Products/" + productPageName;
@@ -35,6 +39,11 @@
         ProductName = title,
         ProductPageName = productPageName,
         ProductUrl = productUrl
+    };
+    var sdsModel = new GBL_BusinessLogic.Entity.ProductSdsDownloadPageModel
+    {
+        ProductName = title,
+        ProductPageName = productPageName
     };
     ViewData["Title"] = windowTitle;
 }
@@ -166,7 +175,7 @@
    </section>
    }
 
-   @if (hasOverview || hasSds || hasCertificates)
+   @if (hasOverview || hasSds || hasCertificates || hasCertificationImage)
    {
    <section class="technical-Safety-outer section-pb">
      <div class="container">
@@ -214,6 +223,7 @@
                      <h2 class="text-h2 title-animation">Safety Data Sheet (SDS)</h2>
                </div>
                <div class="sds-panel">
+                  <div class="sds-panel__copy">
                   <p class="sds-panel__name">@title</p>
                   <div class="sds-panel__actions">
                      @if (hasSds)
@@ -245,6 +255,17 @@
                         </span>
                      </button>
                   </div>
+                  </div>
+                  @if (hasCertificationImage)
+                  {
+                  <figure class="sds-panel__cert">
+                     <img src="@product.CertificationImageUrl" alt="@certificationAlt">
+                     @if (!string.IsNullOrWhiteSpace(product.CertificationImageAlt))
+                     {
+                     <figcaption>@product.CertificationImageAlt</figcaption>
+                     }
+                  </figure>
+                  }
                </div>
            </div>
 
@@ -285,33 +306,7 @@
             <h2 class="enquiry-modal__title" id="sds-download-title">Download Safety Data Sheet</h2>
             <p class="enquiry-modal__product" data-sds-product-label>@title</p>
          </div>
-         <form id="sdsDownloadForm" class="enquiry-form" novalidate>
-            <div class="enquiry-field">
-               <label class="enquiry-field__label" for="sdsFullName">Name</label>
-               <input type="text" id="sdsFullName" name="FullName" autocomplete="name" placeholder="Name*" maxlength="100" aria-required="true">
-               <span class="text-red-500 text-sm" data-sds-error="name"></span>
-            </div>
-            <div class="enquiry-field">
-               <label class="enquiry-field__label" for="sdsCompanyName">Company name</label>
-               <input type="text" id="sdsCompanyName" name="CompanyName" autocomplete="organization" placeholder="Company name*" maxlength="200" aria-required="true">
-               <span class="text-red-500 text-sm" data-sds-error="company"></span>
-            </div>
-            <div class="enquiry-field">
-               <label class="enquiry-field__label" for="sdsCompanyEmail">Company email ID</label>
-               <input type="email" id="sdsCompanyEmail" name="CompanyEmail" autocomplete="email" placeholder="Company email ID*" maxlength="500" aria-required="true">
-               <span class="text-red-500 text-sm" data-sds-error="email"></span>
-            </div>
-            <div class="enquiry-field">
-               <label class="enquiry-field__label" for="sdsLocation">State</label>
-               <input type="text" id="sdsLocation" name="State" autocomplete="address-level2" placeholder="State" maxlength="200">
-            </div>
-            <button type="submit" class="site-btn site-btn--fill">
-               <span class="site-btn__label">Download (Pdf)</span>
-               <span class="site-btn__arrow" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-               </span>
-            </button>
-         </form>
+         @await Html.PartialAsync("_SdsDownloadForm", sdsModel)
       </div>
    </div>
 </dialog>

@@ -193,18 +193,49 @@ function initSdsDownload() {
     if (slot) slot.textContent = message || "";
   }
 
+  function sanitizeSdsValue(type, value) {
+    value = value || "";
+    if (type === "name") return value.replace(/[^A-Za-z\s.]/g, "");
+    if (type === "email") return value.replace(/[^A-Za-z0-9._%+\-@]/g, "");
+    return value.replace(/[`^~<>{}]/g, "");
+  }
+
+  function applySdsFilter(el) {
+    if (!el) return;
+    var type = el.getAttribute("data-sds-filter");
+    if (!type) return;
+    var next = sanitizeSdsValue(type, el.value);
+    if (el.value !== next) el.value = next;
+  }
+
+  form.querySelectorAll("[data-sds-filter]").forEach(function (el) {
+    el.addEventListener("input", function () { applySdsFilter(el); });
+    el.addEventListener("paste", function () {
+      window.setTimeout(function () { applySdsFilter(el); }, 0);
+    });
+  });
+
   function validate() {
+    form.querySelectorAll("[data-sds-filter]").forEach(applySdsFilter);
+
     var name = (form.FullName.value || "").trim();
     var company = (form.CompanyName.value || "").trim();
     var email = (form.CompanyEmail.value || "").trim();
+    var state = (form.State.value || "").trim();
     var nameOk = /^(?=.*[a-zA-Z])[a-zA-Z][a-zA-Z\s.]*$/.test(name);
-    var emailOk = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email);
+    var emailOk = /^[a-zA-Z0-9][a-zA-Z0-9._%+-]*[a-zA-Z0-9]@[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9](?:\.[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9])*\.[a-zA-Z]{2,}$/.test(email);
+    var blocked = /[`^~<>{}]/;
+    var termsOk = !!(form.AcceptTerms && form.AcceptTerms.checked);
+    var robotOk = !!(form.NotRobot && form.NotRobot.checked);
 
     setError("name", name ? (nameOk ? "" : "Only alphabets, spaces and '.' are allowed") : "Please enter your name");
-    setError("company", company ? "" : "Please enter company name");
+    setError("company", !company ? "Please enter company name" : (blocked.test(company) ? "Please enter valid characters." : ""));
     setError("email", email ? (emailOk ? "" : "Enter a valid company email ID") : "Please enter company email ID");
+    setError("state", state && blocked.test(state) ? "Please enter valid characters." : "");
+    setError("terms", termsOk ? "" : "Please accept the privacy policy and terms of use.");
+    setError("robot", robotOk ? "" : "Please confirm you are not a robot.");
 
-    return !!(name && nameOk && company && email && emailOk);
+    return !!(name && nameOk && company && !blocked.test(company) && email && emailOk && !(state && blocked.test(state)) && termsOk && robotOk);
   }
 
   document.addEventListener("click", function (event) {
@@ -234,15 +265,57 @@ function initSdsDownload() {
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     if (!validate()) return;
-    if (!pendingUrl || pendingUrl === "#") return;
-    var url = pendingUrl;
-    var filename = pendingName;
-    form.reset();
-    setError("name", "");
-    setError("company", "");
-    setError("email", "");
-    finishClose();
-    downloadSdsFile(url, filename);
+
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var tokenInput = form.querySelector('input[name="__RequestVerificationToken"]');
+    var body = new URLSearchParams(new FormData(form));
+    body.set("AcceptTerms", form.AcceptTerms && form.AcceptTerms.checked ? "true" : "false");
+    body.set("NotRobot", form.NotRobot && form.NotRobot.checked ? "true" : "false");
+    setError("form", "");
+    if (submitBtn) submitBtn.disabled = true;
+
+    fetch(form.getAttribute("action") || "/products/sds-download", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+        "RequestVerificationToken": tokenInput ? tokenInput.value : ""
+      },
+      body: body.toString()
+    })
+      .then(function (response) { return response.json(); })
+      .then(function (data) {
+        if (!data || !data.status) {
+          var errors = (data && data.errors) || {};
+          setError("name", errors.FullName || "");
+          setError("company", errors.CompanyName || "");
+          setError("email", errors.CompanyEmail || "");
+          setError("state", errors.State || "");
+          setError("terms", errors.AcceptTerms || "");
+          setError("robot", errors.NotRobot || "");
+          setError("form", (data && data.message) || "Something went wrong while submitting the download form.");
+          return;
+        }
+
+        var url = data.url || pendingUrl;
+        var filename = data.fileName || pendingName;
+        form.reset();
+        setError("name", "");
+        setError("company", "");
+        setError("email", "");
+        setError("state", "");
+        setError("terms", "");
+        setError("robot", "");
+        setError("form", "");
+        finishClose();
+        if (url && url !== "#") downloadSdsFile(url, filename);
+      })
+      .catch(function () {
+        setError("form", "Something went wrong while submitting the download form.");
+      })
+      .finally(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
   });
 }
 

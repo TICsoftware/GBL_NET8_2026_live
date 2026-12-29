@@ -1,0 +1,65 @@
+@model GBL_BusinessLogic.Entity.ProductSdsDownloadPageModel
+@{
+    var productName = Model?.ProductName ?? "Product";
+    var productPage = Model?.ProductPageName ?? "";
+}
+
+<form id="sdsDownloadForm"
+      class="enquiry-form"
+      method="post"
+      action="/products/sds-download"
+      novalidate>
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="ProductName" id="sdsProductName" value="@productName" />
+    <input type="hidden" name="ProductPageName" id="sdsProductPageName" value="@productPage" />
+    <div class="enquiry-field">
+        <label class="enquiry-field__label" for="sdsFullName">Name</label>
+        <input type="text" id="sdsFullName" name="FullName" autocomplete="name" placeholder="Name*" maxlength="100" aria-required="true" data-sds-filter="name">
+        <span class="text-red-500 text-sm" data-sds-error="name"></span>
+    </div>
+    <div class="enquiry-field">
+        <label class="enquiry-field__label" for="sdsCompanyName">Company name</label>
+        <input type="text" id="sdsCompanyName" name="CompanyName" autocomplete="organization" placeholder="Company name*" maxlength="200" aria-required="true" data-sds-filter="text">
+        <span class="text-red-500 text-sm" data-sds-error="company"></span>
+    </div>
+    <div class="enquiry-field">
+        <label class="enquiry-field__label" for="sdsCompanyEmail">Company email ID</label>
+        <input type="email" id="sdsCompanyEmail" name="CompanyEmail" autocomplete="email" placeholder="Company email ID*" maxlength="500" aria-required="true" data-sds-filter="email">
+        <span class="text-red-500 text-sm" data-sds-error="email"></span>
+    </div>
+    <div class="enquiry-field">
+        <label class="enquiry-field__label" for="sdsLocation">State</label>
+        <input type="text" id="sdsLocation" name="State" autocomplete="address-level2" placeholder="State" maxlength="200" data-sds-filter="text">
+        <span class="text-red-500 text-sm" data-sds-error="state"></span>
+    </div>
+    <div class="enquiry-consent">
+        <label class="enquiry-agree" for="sdsAcceptTerms">
+            <input type="checkbox" name="AcceptTerms" id="sdsAcceptTerms" value="true" aria-required="true">
+            <span>I agree and accept the <a href="/privacy-policy" target="_blank" rel="noopener">Privacy policy</a> and the <a href="/terms-of-use" target="_blank" rel="noopener">Terms of use</a> of this website<span aria-hidden="true">*</span></span>
+        </label>
+        <div class="enquiry-recaptcha">
+            <label class="enquiry-recaptcha__box">
+                <input type="checkbox" name="NotRobot" id="sdsNotRobot" value="true" aria-required="true">
+                <span class="enquiry-recaptcha__label">I'm not a robot</span>
+                <span class="enquiry-recaptcha__brand">
+                    <svg viewBox="0 0 64 64" aria-hidden="true">
+                        <path fill="#1c3aa9" d="M32 6a26 26 0 0 1 22.2 12.5l-7.2 4.2A17.2 17.2 0 0 0 32 14.8V6z"/>
+                        <path fill="#4285f4" d="M54.2 18.5A26 26 0 0 1 32 58v-8.8a17.2 17.2 0 0 0 14.8-25.2l7.4-5.5z"/>
+                        <path fill="#ababab" d="M32 58A26 26 0 0 1 9.8 18.5l7.4 4.3A17.2 17.2 0 0 0 32 49.2V58z"/>
+                        <path fill="#1a73e8" d="M12.4 16.2 19.6 21A17.2 17.2 0 0 1 32 14.8V6a26 26 0 0 0-19.6 10.2z"/>
+                    </svg>
+                    <span>reCAPTCHA</span>
+                </span>
+            </label>
+        </div>
+    </div>
+    <span class="text-red-500 text-sm" data-sds-error="terms"></span>
+    <span class="text-red-500 text-sm" data-sds-error="robot"></span>
+    <p class="text-red-500 text-sm" data-sds-error="form"></p>
+    <button type="submit" class="site-btn site-btn--fill">
+        <span class="site-btn__label">Download (Pdf)</span>
+        <span class="site-btn__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+    </button>
+</form>

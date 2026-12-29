@@ -148,7 +148,9 @@ namespace Core_project_BusinessLogic.DAL
                 SafetyDataSheetUrl = ColStr(r, "SafetyDataSheetUrl"),
                 WindowTitle = ColStr(r, "Window_Title"),
                 MetaKeywords = ColStr(r, "Meta_Keywords"),
-                MetaDescription = ColStr(r, "Meta_Description")
+                MetaDescription = ColStr(r, "Meta_Description"),
+                CertificationImageUrl = ColStr(r, "CertificationImageUrl"),
+                CertificationImageAlt = ColStr(r, "CertificationImageAlt")
             };
         }
 

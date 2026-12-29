@@ -549,6 +549,12 @@ app.MapControllerRoute(
             );
 
             app.MapControllerRoute(
+                name: "products-sds-download",
+                pattern: "products/sds-download",
+                defaults: new { controller = "Products", action = "SubmitSdsDownload" }
+            );
+
+            app.MapControllerRoute(
                 name: "products-inside",
                 pattern: "Products/{title}",
                 defaults: new { controller = "Products", action = "Inside" }

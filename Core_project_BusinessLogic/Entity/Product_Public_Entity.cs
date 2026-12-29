@@ -29,6 +29,8 @@ namespace Core_project_BusinessLogic.Entity
         public string? WindowTitle { get; set; }
         public string? MetaKeywords { get; set; }
         public string? MetaDescription { get; set; }
+        public string? CertificationImageUrl { get; set; }
+        public string? CertificationImageAlt { get; set; }
     }
 
     public class Product_Inside_Packaging

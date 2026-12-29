@@ -168,6 +168,8 @@ BEGIN
         mt.file_path AS ThumbnailUrl,
         ISNULL(NULLIF(LTRIM(RTRIM(p.Thumbnail_Image_Alt)), N''), p.ProductName) AS ThumbnailAlt,
         ms.file_path AS SafetyDataSheetUrl,
+        mc.file_path AS CertificationImageUrl,
+        NULLIF(LTRIM(RTRIM(p.Certification_Image_Alt)), N'') AS CertificationImageAlt,
         p.Window_Title,
         p.Meta_Keywords,
         p.Meta_Description
@@ -175,6 +177,7 @@ BEGIN
     LEFT JOIN dbo.media mb ON mb.ID = p.Banner_Image_media_id
     LEFT JOIN dbo.media mt ON mt.ID = p.Thumbnail_Image_media_id
     LEFT JOIN dbo.media ms ON ms.ID = p.SafetyDataSheet_media_id
+    LEFT JOIN dbo.media mc ON mc.ID = p.Certification_Image_media_id
     WHERE ISNULL(p.[status], 0) = 2
       AND (p.Language_Master_Id IS NULL OR p.Language_Master_Id = @LanguageId)
       AND LOWER(LTRIM(RTRIM(p.Product_pagename))) = LOWER(LTRIM(RTRIM(@PageName)))
