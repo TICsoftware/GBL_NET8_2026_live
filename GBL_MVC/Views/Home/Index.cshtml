@@ -88,10 +88,10 @@
     @await Html.PartialAsync("_at_a_glance", Model.AtAGlance_List)
 }
 
-@if (Model?.SoilToTable_List != null && Model.SoilToTable_List.Any())
+@* @if (Model?.SoilToTable_List != null && Model.SoilToTable_List.Any())
 {
     @await Html.PartialAsync("_soil_to_table", Model.SoilToTable_List)
-}
+} *@
 
 @if (Model?.GiveBack_List != null && Model.GiveBack_List.Any())
 {
@@ -107,7 +107,7 @@
 
 @await Html.PartialAsync("_latest_at_gbl", Model)
 
-@await Html.PartialAsync("_stories_of_change", Model)
+@* @await Html.PartialAsync("_stories_of_change", Model) *@
 
 @if (Model?.GlobalStandards_List != null && Model.GlobalStandards_List.Any())
 {
